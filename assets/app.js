@@ -644,3 +644,6 @@ $("#il-download").addEventListener("click",function(){if(!outBlob)return;var a=d
 
 /* Tool category tabs */
 document.querySelectorAll("[data-tool-filter]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("[data-tool-filter]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var f=b.getAttribute("data-tool-filter");document.querySelectorAll("#tool-grid .tool-card").forEach(function(c){var cats=(c.getAttribute("data-cat")||"").split(" ");c.style.display=(f==="featured"?cats.indexOf("featured")>-1:cats.indexOf(f)>-1)?"":"none"})})});
+
+/* Scroll reveal */
+(function(){var els=document.querySelectorAll(".reveal");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
