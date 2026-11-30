@@ -641,3 +641,6 @@ $("#il-generate").addEventListener("click",function(){if(recording)return;if(!vi
 $("#il-download").addEventListener("click",function(){if(!outBlob)return;var a=document.createElement("a");a.href=URL.createObjectURL(outBlob);a.download="creative-hub-illusion.webm";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);toast("Illusion video downloaded")});
 ["il-intensity","il-overlay","il-prompt","il-mode"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",drawFrame)});
 })();
+
+/* Tool category tabs */
+$$("[data-tool-filter]").forEach(function(b){b.addEventListener("click",function(){$$("[data-tool-filter]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var f=b.getAttribute("data-tool-filter");$$("#tool-grid .tool-card").forEach(function(c){var cats=(c.getAttribute("data-cat")||"").split(" ");c.style.display=(f==="featured"?cats.indexOf("featured")>-1:cats.indexOf(f)>-1)?"":"none"})})});

@@ -34,11 +34,12 @@ DROPS = {
 
 def header(active, title, desc, extra=""):
     mega = """<div class="mega">
-<div class="mega-col"><h4>Image</h4><a href="studio.html#ai">AI Image Generator</a><a href="studio.html">Image Editor</a><a href="studio.html#ai">Image Upscaler</a><a href="studio.html#ai">Background Remover</a><a href="studio.html#ai">AI Photo Enhancer</a><a href="studio.html#logo">AI Logo Generator</a></div>
-<div class="mega-col"><h4>Video</h4><a href="illusion.html">Illusion — Video Swap</a><a href="studio.html#ai">Video Generator <span class="pill amber">Soon</span></a><a href="studio.html#ai">Video Upscaler <span class="pill amber">Soon</span></a><a href="studio.html#ai">Clip Editor <span class="pill amber">Soon</span></a></div>
-<div class="mega-col"><h4>Audio</h4><a href="studio.html#ai">Text to Speech <span class="pill amber">Soon</span></a><a href="studio.html#ai">Music Generator <span class="pill amber">Soon</span></a></div>
-<div class="mega-col"><h4>3D</h4><a href="studio.html#ai">3D Generator <span class="pill amber">Soon</span></a><a href="studio.html#ai">3D Scenes <span class="pill amber">Soon</span></a></div>
-<div class="mega-col"><h4>Workspaces</h4><a href="projects.html">Projects</a><a href="projects.html">Saved Creations</a><a href="builders.html">Builders</a><a href="login.html">My Account</a></div>
+<div class="mega-col"><h4>Image</h4><a href="studio.html#ai">AI Image Generator</a><a href="studio.html">Image Editor</a><a href="studio.html#ai">Image Upscaler</a><a href="studio.html#ai">Image Extender</a><a href="studio.html#ai">Background Remover</a><a href="studio.html#ai">Relight</a><a href="studio.html#ai">Image Variations</a><a href="studio.html#ai">Camera Angle Changer</a></div>
+<div class="mega-col"><h4>Video</h4><a href="studio.html#ai">AI Video Generator</a><a href="illusion.html">Video Project Editor</a><a href="studio.html#ai">Video Upscaler</a><a href="studio.html#ai">Video Relight</a><a href="illusion.html">Video Editing Tools</a></div>
+<div class="mega-col"><h4>Audio</h4><a href="studio.html#ai">Text to Speech</a><a href="studio.html#ai">Voice Tools</a><a href="studio.html#ai">Sound Effect Generator</a><a href="studio.html#ai">Music Generator</a></div>
+<div class="mega-col"><h4>3D</h4><a href="studio.html#ai">3D Scene Generator</a><a href="studio.html#ai">3D Asset Generator</a><a href="studio.html#ai">360 Visuals</a></div>
+<div class="mega-col"><h4>Workspaces</h4><a href="projects.html">Creative Projects</a><a href="studio.html">Design Workspace</a><a href="projects.html">AI Workflow Studio</a><a href="login.html">Team Collaboration</a></div>
+<div class="mega-col"><h4>Ecosystem</h4><a href="models.html">AI Agents</a><a href="api.html">Integrations</a><a href="api.html">Plugins</a><a href="api.html">API</a><a href="docs.html">Documentation</a></div>
 </div>"""
     def drop(name, url, items):
         sub = "".join(f'<a href="{su}">{sn}</a>' for sn, su in items)
@@ -46,15 +47,13 @@ def header(active, title, desc, extra=""):
         return f'<div class="nav-item has-drop"><a href="{url}" class="{cls}">{name}<span class="caret">▾</span></a><div class="drop-menu">{sub}</div></div>'
     cls_studio = "active" if active == "studio.html" else ""
     links = (
-        f'<div class="nav-item"><a href="index.html" class="{"active" if active=="index.html" else ""}">Explore</a></div>'
-        f'<div class="nav-item has-mega"><a href="studio.html" class="{cls_studio}">AI Tools<span class="caret">▾</span></a>{mega}</div>'
-        + drop("Image", "library.html", [("PNG & Vector Library","library.html"),("Image Tools","studio.html"),("Free Fonts","fonts.html")])
-        + f'<div class="nav-item"><a href="studio.html#ai">Video</a></div>'
-        + drop("Design Assets", "library.html", [("PNG Assets","library.html"),("Vectors","library.html"),("Fonts","fonts.html"),("Templates","library.html?q=template")])
-        + f'<div class="nav-item"><a href="library.html?q=template">Templates</a></div>'
-        + drop("Community", "community.html", [("Community","community.html"),("Marketplace","marketplace.html"),("Earn & Grow","earn.html"),("Blog & Tutorials","blog.html")])
+        f'<div class="nav-item has-mega"><a href="studio.html" class="{cls_studio}">Creative Suite<span class="caret">▾</span></a>{mega}</div>'
+        + drop("Stock", "library.html", [("All Images","library.html"),("Photos","library.html?q=photo"),("Vectors","library.html?q=vector"),("Illustrations","library.html?q=illustration"),("Icons","library.html?q=icon"),("3D Assets","library.html?q=3d"),("Videos","illusion.html"),("Video Templates","library.html?q=template"),("Motion Graphics","library.html?q=motion"),("Sound Effects","studio.html#ai"),("Music","studio.html#ai"),("Templates","library.html?q=template"),("Mockups","portfolio.html"),("Fonts","fonts.html"),("PSD Resources","library.html?q=template")])
+        + drop("Resources", "blog.html", [("About","about.html"),("Blog","blog.html"),("Tutorials","blog.html"),("Help Centre","help.html"),("Contact","contact.html")])
+        + f'<div class="nav-item"><a href="illusion.html" class="{"active" if active=="illusion.html" else ""}">Illusion</a></div>'
+        + f'<div class="nav-item"><a href="pricing.html" class="{"active" if active=="pricing.html" else ""}">Pricing</a></div>'
     )
-    drawer = "".join(f'<a href="{u}">{n}</a>' for n,u in FULL_NAV) + '<a href="projects.html">Projects</a>'
+    drawer = "".join(f'<a href="{u}">{n}</a>' for n,u in FULL_NAV) + '<a href="projects.html">Projects</a><a href="pricing.html">Pricing</a><a href="help.html">Help Centre</a><a href="docs.html">Documentation</a><a href="api.html">API</a><a href="models.html">AI Models</a><a href="sitemap.html">Sitemap</a>'
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -64,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=14">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=15">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -72,8 +71,8 @@ def header(active, title, desc, extra=""):
 <div class="nav-cta">
 <div class="searchbar"><span class="si">⌕</span><input type="search" placeholder="Search or create…" aria-label="Search"><div class="search-results"></div></div>
 <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">◐</button>
-<a class="btn sm ghost light" href="login.html">Sign In</a>
-<a class="btn sm" href="login.html">Get Started</a>
+<a class="btn sm ghost light" href="login.html">Login</a>
+<a class="btn sm" href="login.html">Start Creating</a>
 <button class="icon-btn burger" data-drawer-open aria-label="Menu">☰</button>
 </div></div></div>
 </header>
@@ -86,9 +85,10 @@ def header(active, title, desc, extra=""):
 
 def footer():
     cols = {
-      "Platform": [("AI Creative Studio","studio.html"),("Projects","projects.html"),("PNG & Vector Library","library.html"),("Free Fonts","fonts.html"),("CV Builder","builders.html"),("Website Builder","builders.html#website")],
-      "Company": [("About Us","about.html"),("Services","services.html"),("Portfolio","portfolio.html"),("Blog & Tutorials","blog.html"),("Contact Us","contact.html")],
-      "Community": [("Marketplace","marketplace.html"),("Community","community.html"),("Earn & Grow","earn.html"),("Referral & Rewards","rewards.html"),("Login / Register","login.html")],
+      "Products": [("Image Tools","studio.html"),("Video Tools","illusion.html"),("Audio Tools","studio.html#ai"),("3D Tools","studio.html#ai"),("Creative Workspaces","projects.html"),("Stock Library","library.html")],
+      "AI Tools": [("Image Generator","studio.html#ai"),("Image Editor","studio.html"),("Upscaler","studio.html#ai"),("Background Remover","studio.html#ai"),("Video Generator","studio.html#ai"),("AI Models","models.html")],
+      "Resources": [("Fonts","fonts.html"),("Templates","library.html?q=template"),("Vectors","library.html?q=vector"),("PNG Assets","library.html?q=png"),("Documentation","docs.html"),("Blog","blog.html"),("Help Centre","help.html")],
+      "Company": [("About","about.html"),("Contact","contact.html"),("Pricing","pricing.html"),("Terms","legal.html"),("Privacy","legal.html"),("Affiliate Programme","rewards.html")],
     }
     colhtml = "".join("<div><h4>"+k+"</h4>"+"".join(f'<a href="{u}">{n}</a>' for n,u in v)+"</div>" for k,v in cols.items())
     return f"""<footer class="site"><div class="wrap">
@@ -106,7 +106,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=14"></script><script src="assets/app.js?v=14"></script>
+<script src="assets/data.js?v=15"></script><script src="assets/app.js?v=15"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -677,6 +677,57 @@ illusion_body = phead("Illusion","Change what's in your video","Upload a video, 
 </div></section>
 """
 
+
+pricing_body = phead("Pricing","Start free. Upgrade when ready.","Paid plans are not active until payments, credits and cloud providers are connected. No fake prices are shown.") + """
+<section class="sec"><div class="wrap"><div class="grid g4">
+<div class="card"><span class="pill green">Active</span><h3>Free</h3><p>Browser tools, library previews, font downloads, local projects and builders.</p><a class="btn sm" href="studio.html">Start Free</a></div>
+<div class="card"><span class="pill amber">Not active</span><h3>Creator</h3><p>Planned cloud credits and expanded storage after provider connection.</p></div>
+<div class="card"><span class="pill amber">Not active</span><h3>Professional</h3><p>Planned advanced workflows after billing is connected.</p></div>
+<div class="card"><span class="pill amber">Not active</span><h3>Team</h3><p>Planned shared workspaces after accounts and billing are connected.</p></div>
+</div><p class="notice" style="margin-top:22px">Administrators manage plan status from the admin panel. Subscriptions open only when payment integration is live.</p></div></section>
+"""
+
+help_body = phead("Help Centre","Get help with Creative Hub","Guides for tools, downloads, projects, accounts and support.") + """
+<section class="sec"><div class="wrap"><div class="grid g3">
+<div class="card"><h3>Tools</h3><p>Open Studio for browser tools and provider status.</p><a class="btn sm ghost" href="studio.html">Open Studio</a></div>
+<div class="card"><h3>Downloads</h3><p>Library and font downloads include licence notes where relevant.</p><a class="btn sm ghost" href="library.html">Open Library</a></div>
+<div class="card"><h3>Support</h3><p>Contact Creative Hub for account, project or service help.</p><a class="btn sm ghost" href="contact.html">Contact</a></div>
+</div></div></section>
+"""
+
+docs_body = phead("Documentation","Creative Hub documentation","Route map, integration status and developer notes for the Creative Hub platform.") + """
+<section class="sec"><div class="wrap"><div class="grid g3">
+<div class="card"><h3>Route Map</h3><p>Every public Creative Hub route in one place.</p><a class="btn sm ghost" href="sitemap.html">View Sitemap</a></div>
+<div class="card"><h3>API Status</h3><p>Public API access opens after provider keys and endpoints are live.</p><a class="btn sm ghost" href="api.html">API Status</a></div>
+<div class="card"><h3>Model Status</h3><p>See which AI capabilities are active or waiting for providers.</p><a class="btn sm ghost" href="models.html">Model Status</a></div>
+</div></div></section>
+"""
+
+api_body = phead("API","Creative Hub API status","The public API is not connected yet. This page will publish endpoints only when they are live.") + """
+<section class="sec"><div class="wrap"><div class="grid g3">
+<div class="card"><span class="pill amber">Coming soon</span><h3>Image API</h3><p>Generation and editing endpoints after provider connection.</p></div>
+<div class="card"><span class="pill amber">Coming soon</span><h3>Video API</h3><p>Video generation and transformation endpoints after provider connection.</p></div>
+<div class="card"><span class="pill amber">Coming soon</span><h3>Audio API</h3><p>Speech and sound endpoints after provider connection.</p></div>
+</div></div></section>
+"""
+
+models_body = phead("AI Models","AI model status","Creative Hub lists only real availability. Cloud providers are marked not connected until keys are added in admin.") + """
+<section class="sec"><div class="wrap"><div class="grid g3">
+<div class="card"><span class="pill green">Active</span><h3>Browser Engine</h3><p>Canvas image tools, logo maker, local Illusion, QR and palette tools.</p><a class="btn sm ghost" href="studio.html">Open Tools</a></div>
+<div class="card"><span class="pill amber">Not connected</span><h3>Cloud Image</h3><p>Text-to-image, upscaling and background removal after provider connection.</p></div>
+<div class="card"><span class="pill amber">Not connected</span><h3>Cloud Video / Audio / 3D</h3><p>Generation tools activate after the matching providers are connected.</p></div>
+</div></div></section>
+"""
+
+sitemap_body = phead("Sitemap","Creative Hub sitemap","Every public Creative Hub route.") + """
+<section class="sec"><div class="wrap"><div class="grid g3">
+<div class="card"><h3>Create</h3><p><a href="studio.html">Studio</a><br><a href="illusion.html">Illusion</a><br><a href="projects.html">Projects</a><br><a href="builders.html">Builders</a></p></div>
+<div class="card"><h3>Stock</h3><p><a href="library.html">Library</a><br><a href="fonts.html">Fonts</a><br><a href="portfolio.html">Portfolio</a><br><a href="blog.html">Blog</a></p></div>
+<div class="card"><h3>Platform</h3><p><a href="pricing.html">Pricing</a><br><a href="models.html">Models</a><br><a href="api.html">API</a><br><a href="help.html">Help</a><br><a href="docs.html">Docs</a></p></div>
+</div></div></section>
+"""
+
+
 PAGES = {
  "index.html": page("index.html","Home","Creative Hub — AI-powered graphic designer digital hub, creative marketplace and earning platform.", home_body),
  "about.html": page("about.html","About Us","About Creative Hub Creative Hub.", about_body),
@@ -696,6 +747,12 @@ PAGES = {
  "legal.html": page("legal.html","Legal & Policies","Creative Hub privacy, terms and licensing.", legal_body),
  "projects.html": page("projects.html","Projects","Creative Hub projects workspace.", projects_body),
  "illusion.html": page("illusion.html","Illusion","Creative Hub Illusion video studio.", illusion_body),
+ "pricing.html": page("pricing.html","Pricing","Creative Hub pricing and plan status.", pricing_body),
+ "help.html": page("help.html","Help Centre","Creative Hub help centre.", help_body),
+ "docs.html": page("docs.html","Documentation","Creative Hub documentation.", docs_body),
+ "api.html": page("api.html","API","Creative Hub API status.", api_body),
+ "models.html": page("models.html","AI Models","Creative Hub AI model status.", models_body),
+ "sitemap.html": page("sitemap.html","Sitemap","Creative Hub sitemap.", sitemap_body),
 }
 for name, html in PAGES.items():
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(html)
