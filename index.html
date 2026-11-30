@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&family=Playfair+Display:wght@600;700&family=Poppins:wght@500;600;700&family=Montserrat:wght@600;700;800&family=Oswald:wght@500;600&family=Pacifico&family=Cormorant+Garamond:wght@600&family=Amiri&family=Gulzar&family=Bebas+Neue&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=15"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=16"></head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -33,66 +33,134 @@
 <p style="margin-top:18px"><a class="btn block" href="login.html">Login / Register</a></p>
 </div></div>
 
-<section class="hero3"><div class="wrap hero3-in">
-<span class="eyebrow">Creative Hub · AI Creative Platform</span>
-<h1>Create anything.<br><span class="grad-text">In one place.</span></h1>
-<p class="hero3-sub">Pick your starting point. Every tool, every format, every project — image, video, fonts, templates and design resources in one workspace.</p>
-<form class="promptbar" id="hero-search-form"><input id="hero-q" type="search" placeholder="Search PNGs, vectors, templates, fonts…"><button class="btn sm" type="submit">Search</button></form>
-<div class="start-chips"><a href="studio.html#ai">Image Generator</a><a href="illusion.html">Illusion Video</a><a href="fonts.html">Fonts</a><a href="library.html">PNG Library</a><a href="projects.html">Projects</a><a href="studio.html#logo">Logo Maker</a></div>
+<section class="hero5"><div class="hero5-bg"></div><div class="wrap hero5-in">
+<span class="hero5-badge">AI Creative Platform</span>
+<h1>Create anything.<br><span>Make it unforgettable.</span></h1>
+<p>Design, generate and refine images, videos and brand assets in one clean creative workspace.</p>
+<div class="hero-cta center-cta"><a class="btn lg" href="studio.html">Start Creating</a><a class="btn lg ghost light" href="library.html">Explore Library</a></div>
+<form class="promptbar glass" id="hero-search-form"><input id="hero-q" type="search" placeholder="Search PNGs, vectors, templates, fonts…"><button class="btn sm" type="submit">Search</button></form>
+<div class="hero5-chips"><a href="studio.html#ai">Image Generator</a><a href="illusion.html">Illusion Video</a><a href="fonts.html">Fonts</a><a href="library.html">PNG Library</a><a href="projects.html">Projects</a></div>
+<div class="hero5-visual"><img class="main" src="assets/img/ai-art.jpg" alt="Creative Hub cinematic artwork"><img class="mini m1" src="assets/img/motion.jpg" alt="Video artwork"><img class="mini m2" src="assets/img/branding.jpg" alt="Branding artwork"><div class="hero5-note"><b>One workspace</b><span>Tools · Stock · Projects</span></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Showcase</span><h2>Sample creative projects</h2><p>Clearly labelled examples made with Creative Hub visuals and tools.</p></div>
 <div class="media-wall">
-<a href="studio.html"><img src="assets/img/ai-art.jpg" alt="AI art"><span>AI Art</span></a>
-<a href="illusion.html"><img src="assets/img/motion.jpg" alt="Video creation"><span>Video</span></a>
-<a href="library.html"><img src="assets/img/library.jpg" alt="Design assets"><span>Assets</span></a>
-<a href="fonts.html"><img src="assets/img/fonts.jpg" alt="Fonts"><span>Fonts</span></a>
-<a href="portfolio.html"><img src="assets/img/branding.jpg" alt="Branding"><span>Branding</span></a>
-<a href="projects.html"><img src="assets/img/studio.jpg" alt="Projects"><span>Projects</span></a>
-</div>
+<a href="portfolio.html"><img src="assets/img/branding.jpg" alt="Branding example"><span>Branding example</span></a>
+<a href="illusion.html"><img src="assets/img/motion.jpg" alt="Video example"><span>Video example</span></a>
+<a href="library.html"><img src="assets/img/library.jpg" alt="Asset example"><span>Asset example</span></a>
+<a href="fonts.html"><img src="assets/img/fonts.jpg" alt="Font example"><span>Font example</span></a>
+<a href="portfolio.html"><img src="assets/img/packaging.jpg" alt="Packaging example"><span>Packaging example</span></a>
+<a href="projects.html"><img src="assets/img/studio.jpg" alt="Project example"><span>Project example</span></a>
+</div></div></section>
+
+<section class="sec alt" id="suite"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">One place</span><h2>One place to create anything</h2><p>Pick a starting point — suite, stock, tools or workspace.</p></div>
+<div data-tabs><div class="tabs center-tabs"><button class="tab on">Creative Suite</button><button class="tab">Stock Library</button><button class="tab">AI Tools</button><button class="tab">Workspaces</button></div>
+<div class="panel on suite-panel"><img src="assets/img/studio.jpg" alt="Creative Suite"><div><h3>Creative Suite</h3><p>Generate, edit and refine in one studio. Browser tools work now; cloud AI shows its connection status honestly.</p><a class="btn sm" href="studio.html">Open Studio</a></div></div>
+<div class="panel suite-panel"><img src="assets/img/library.jpg" alt="Stock Library"><div><h3>Stock Library</h3><p>Search PNGs, vectors, templates and fonts with previews, licence notes and real downloads.</p><a class="btn sm" href="library.html">Browse Library</a></div></div>
+<div class="panel suite-panel"><img src="assets/img/ai-art.jpg" alt="AI Tools"><div><h3>AI Tools</h3><p>Image, video, audio and 3D tools organised by workflow, with provider status shown before use.</p><a class="btn sm" href="models.html">View Model Status</a></div></div>
+<div class="panel suite-panel"><img src="assets/img/web.jpg" alt="Workspaces"><div><h3>Workspaces</h3><p>Save projects, references and creations, then return to them from your project workspace.</p><a class="btn sm" href="projects.html">Open Projects</a></div></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Production</span><h2>Professional creative production</h2></div>
+<div class="prod-grid">
+<a class="prod-card" href="studio.html"><b>Image</b><span>Generate, edit, resize, upscale and refine images.</span></a>
+<a class="prod-card" href="illusion.html"><b>Video</b><span>Transform clips, apply reference looks and export video.</span></a>
+<a class="prod-card" href="studio.html#ai"><b>Audio</b><span>Speech, voice and sound tools — provider status shown in Studio.</span></a>
+<a class="prod-card" href="studio.html#ai"><b>3D</b><span>3D scenes and visual assets — provider status shown in Studio.</span></a>
+<a class="prod-card" href="projects.html"><b>Spaces</b><span>Organise projects, connect tools and repeat workflows.</span></a>
+</div></div></section>
+
+<section class="sec alt"><div class="wrap feature-split">
+<div><span class="eyebrow">Workspace</span><h2>Your creative workspace</h2><p>Saved projects, generated images, uploaded references and creative history stay organised in one place.</p><div class="hero-cta"><a class="btn lg" href="projects.html">Open Projects</a><a class="btn lg ghost" href="login.html">My Account</a></div></div>
+<img src="assets/img/web.jpg" alt="Creative Hub workspace">
 </div></section>
 
 <section class="sec"><div class="wrap">
-<div class="sec-head"><span class="eyebrow">Start simple</span><h2>Scale when you are ready</h2><p>From a single tool to a complete creative workflow, at your own pace.</p></div>
+<div class="sec-head left"><span class="eyebrow">Ecosystem</span><h2>AI integrations and API</h2><p>Only active integrations are presented as active. Cloud providers connect from the admin panel.</p></div>
 <div class="grid g3">
-<a class="feature-card" href="studio.html"><img src="assets/img/studio.jpg" alt="Tools"><b>Every tool, ready to go</b><span>Image, video, fonts and builders — open what you need and start creating.</span></a>
-<a class="feature-card" href="projects.html"><img src="assets/img/web.jpg" alt="Projects"><b>One place, whole project</b><span>Save creations, references and project files together in your workspace.</span></a>
-<a class="feature-card" href="builders.html"><img src="assets/img/cv.jpg" alt="Workflow"><b>Workflow in one click</b><span>Build a CV, generate a website and export real files without extra setup.</span></a>
+<div class="card"><span class="pill green">Active</span><h3>Browser Tools</h3><p>Image editing, logo maker, QR, palette and local Illusion run in your browser.</p><a class="btn sm ghost" href="studio.html">Open Tools</a></div>
+<div class="card"><span class="pill amber">Not connected</span><h3>Cloud AI Providers</h3><p>Image, video, audio and 3D generation activate after provider keys are connected.</p><a class="btn sm ghost" href="models.html">Model Status</a></div>
+<div class="card"><span class="pill amber">Coming soon</span><h3>Developer API</h3><p>API access and plugins are documented as planned until keys and endpoints are live.</p><a class="btn sm ghost" href="api.html">API Status</a></div>
 </div></div></section>
 
 <section class="sec alt"><div class="wrap">
-<div class="sec-head left"><span class="eyebrow">AI Tools</span><h2>Pick a tool, start creating</h2><p>Generate, edit, enhance and transform. Browser tools run instantly; cloud AI activates with a connected provider.</p></div>
-<div class="tool-show">
-<a class="tool-card big" href="studio.html#ai"><img src="assets/img/ai-art.jpg" alt="AI Image Generator"><span class="tool-tag">AI Image Generator</span><span class="tool-desc">Text-to-image creation with style presets</span></a>
-<a class="tool-card" href="studio.html"><img src="assets/img/studio.jpg" alt="AI Image Editor"><span class="tool-tag">AI Image Editor</span><span class="tool-desc">Compress, convert, resize instantly</span></a>
-<a class="tool-card" href="illusion.html"><img src="assets/img/motion.jpg" alt="Illusion"><span class="tool-tag">Illusion</span><span class="tool-desc">Change what is in your video — free</span></a>
-<a class="tool-card" href="studio.html#ai"><img src="assets/img/hero.jpg" alt="Image Upscaler"><span class="tool-tag">Image Upscaler</span><span class="tool-desc">Enhance image quality</span></a>
-<a class="tool-card" href="studio.html#logo"><img src="assets/img/logo.jpg" alt="AI Logo Generator"><span class="tool-tag">AI Logo Generator</span><span class="tool-desc">Logo concepts with SVG export</span></a>
-<a class="tool-card" href="library.html"><img src="assets/img/library.jpg" alt="Image to PNG"><span class="tool-tag">Image to PNG</span><span class="tool-desc">2,000+ design assets</span></a>
-<a class="tool-card" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Font Library"><span class="tool-tag">Font Library</span><span class="tool-desc">2,100+ fonts, direct download</span></a>
-<a class="tool-card" href="projects.html"><img src="assets/img/packaging.jpg" alt="Projects"><span class="tool-tag">Projects</span><span class="tool-desc">Save and organise creations</span></a>
-</div></div></section>
-
-<section class="sec"><div class="wrap feature-split">
-<div><span class="eyebrow">For brands</span><h2>From product shot to campaign</h2><p>Product visuals, social posts, packaging and brand assets — built with the same workspace, from first idea to final export.</p><div class="hero-cta"><a class="btn lg" href="services.html">Explore Services</a><a class="btn lg ghost" href="portfolio.html">View Portfolio</a></div></div>
-<img src="assets/img/packaging.jpg" alt="Product campaign design">
-</div></section>
-
-<section class="sec alt"><div class="wrap">
-<div class="sec-head left"><span class="eyebrow">Gallery</span><h2>Made with Creative Hub</h2></div>
-<div class="gallery">
-<a class="gal-item tall" href="studio.html"><img src="assets/img/ai-art.jpg" alt="Neon City"><span class="gal-meta"><b>Neon City</b><small>AI Art · Creative Hub Studio</small></span></a>
-<a class="gal-item" href="studio.html"><img src="assets/img/branding.jpg" alt="Brand Identity"><span class="gal-meta"><b>Brand Identity</b><small>Branding · Creative Hub Studio</small></span></a>
-<a class="gal-item" href="illusion.html"><img src="assets/img/motion.jpg" alt="Motion Poster"><span class="gal-meta"><b>Motion Poster</b><small>Video · Creative Hub Studio</small></span></a>
-<a class="gal-item" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Type Poster"><span class="gal-meta"><b>Type Poster</b><small>Fonts · Creative Hub Studio</small></span></a>
-<a class="gal-item wide" href="projects.html"><img src="assets/img/studio.jpg" alt="Studio Session"><span class="gal-meta"><b>Studio Session</b><small>Projects · Creative Hub Studio</small></span></a>
+<div class="sec-head left"><span class="eyebrow">Stock</span><h2>Creative asset library</h2><p>Original Creative Hub resources with search, filters, previews and downloads.</p></div>
+<div class="stock-cats">
+<a href="library.html?q=photo">Photos</a><a href="library.html?q=vector">Vectors</a><a href="library.html?q=illustration">Illustrations</a><a href="library.html?q=icon">Icons</a><a href="library.html?q=3d">3D</a><a href="illusion.html">Videos</a><a href="library.html?q=template">Templates</a><a href="portfolio.html">Mockups</a><a href="fonts.html">Fonts</a><a href="library.html?q=png">PNG Assets</a>
 </div></div></section>
 
 <section class="sec"><div class="wrap">
-<div class="sec-head left"><span class="eyebrow">Resources</span><h2>Design Resource Library</h2><p>Searchable PNGs, vectors, templates and fonts — with real downloads.</p></div>
+<div class="sec-head left"><span class="eyebrow">Models</span><h2>AI model showcase</h2><p>Availability is shown clearly. Unavailable integrations are never advertised as active.</p></div>
+<div class="model-strip"><span>Browser Engine · Active</span><span>Cloud Image · Not connected</span><span>Cloud Video · Not connected</span><span>Cloud Audio · Not connected</span><span>Cloud 3D · Not connected</span></div>
+<p style="margin-top:18px"><a class="btn sm ghost" href="models.html">View all model status</a></p>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Workflow</span><h2>From prompt to final export</h2></div>
+<div class="flow">
+<div class="flow-step"><span class="flow-n">1</span><b>Prompt</b><p>Start with an idea</p></div><span class="flow-arrow">→</span>
+<div class="flow-step"><span class="flow-n">2</span><b>Generate</b><p>Create the first version</p></div><span class="flow-arrow">→</span>
+<div class="flow-step"><span class="flow-n">3</span><b>Edit</b><p>Refine the result</p></div><span class="flow-arrow">→</span>
+<div class="flow-step"><span class="flow-n">4</span><b>Remove BG</b><p>Clean the subject</p></div><span class="flow-arrow">→</span>
+<div class="flow-step"><span class="flow-n">5</span><b>Export</b><p>Download final files</p></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Tools</span><h2>Pick a tool, start creating</h2></div>
+<div class="tabs" data-tool-tabs><button class="tab on" data-tool-filter="featured">Featured</button><button class="tab" data-tool-filter="image">Image</button><button class="tab" data-tool-filter="video">Video</button><button class="tab" data-tool-filter="audio">Audio</button><button class="tab" data-tool-filter="3d">3D</button></div>
+<div class="tool-show" id="tool-grid">
+<a class="tool-card big" data-cat="image featured" href="studio.html#ai"><img src="assets/img/ai-art.jpg" alt="AI Image Generator"><span class="tool-tag">AI Image Generator</span><span class="tool-desc">Open Tool</span></a>
+<a class="tool-card" data-cat="image featured" href="studio.html"><img src="assets/img/studio.jpg" alt="Image Editor"><span class="tool-tag">Image Editor</span><span class="tool-desc">Open Tool</span></a>
+<a class="tool-card" data-cat="video featured" href="illusion.html"><img src="assets/img/motion.jpg" alt="Illusion"><span class="tool-tag">Illusion</span><span class="tool-desc">Open Tool</span></a>
+<a class="tool-card" data-cat="image" href="studio.html#logo"><img src="assets/img/logo.jpg" alt="Logo Generator"><span class="tool-tag">Logo Generator</span><span class="tool-desc">Open Tool</span></a>
+<a class="tool-card" data-cat="image featured" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Font Studio"><span class="tool-tag">Font Studio</span><span class="tool-desc">Open Tool</span></a>
+<a class="tool-card" data-cat="video" href="studio.html#ai"><img src="assets/img/hero.jpg" alt="Video Generator"><span class="tool-tag">Video Generator</span><span class="tool-desc">Provider status</span></a>
+<a class="tool-card" data-cat="audio" href="studio.html#ai"><img src="assets/img/social.jpg" alt="Audio Tools"><span class="tool-tag">Audio Tools</span><span class="tool-desc">Provider status</span></a>
+<a class="tool-card" data-cat="3d" href="studio.html#ai"><img src="assets/img/print.jpg" alt="3D Tools"><span class="tool-tag">3D Tools</span><span class="tool-desc">Provider status</span></a>
+</div></div></section>
+
+<section class="sec alt"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Use cases</span><h2>Built for every creative job</h2></div>
+<div class="cat-grid">
+<a class="cat-tile" href="services.html"><img src="assets/img/social.jpg" alt="Advertising"><span>Advertising</span></a>
+<a class="cat-tile" href="portfolio.html"><img src="assets/img/packaging.jpg" alt="Product Photography"><span>Product Photography</span></a>
+<a class="cat-tile" href="portfolio.html"><img src="assets/img/branding.jpg" alt="Brand Campaigns"><span>Brand Campaigns</span></a>
+<a class="cat-tile" href="library.html?q=social"><img src="assets/img/social.jpg" alt="Social Media"><span>Social Media</span></a>
+<a class="cat-tile" href="services.html"><img src="assets/img/print.jpg" alt="Graphic Design"><span>Graphic Design</span></a>
+<a class="cat-tile" href="illusion.html"><img src="assets/img/motion.jpg" alt="Filmmaking"><span>Filmmaking</span></a>
+<a class="cat-tile" href="marketplace.html"><img src="assets/img/web.jpg" alt="E-commerce"><span>E-commerce</span></a>
+<a class="cat-tile" href="earn.html"><img src="assets/img/team.jpg" alt="Marketing Content"><span>Marketing Content</span></a>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Originals</span><h2>Creative Originals</h2><p>Demonstration projects created with Creative Hub tools and visuals.</p></div>
+<div class="gallery">
+<a class="gal-item tall" href="portfolio.html"><img src="assets/img/ai-art.jpg" alt="Neon City"><span class="gal-meta"><b>Neon City</b><small>AI Art · Creative Hub Studio · Demonstration</small></span></a>
+<a class="gal-item" href="portfolio.html"><img src="assets/img/branding.jpg" alt="Brand Identity"><span class="gal-meta"><b>Brand Identity</b><small>Branding · Creative Hub Studio · Demonstration</small></span></a>
+<a class="gal-item" href="illusion.html"><img src="assets/img/motion.jpg" alt="Motion Poster"><span class="gal-meta"><b>Motion Poster</b><small>Video · Creative Hub Studio · Demonstration</small></span></a>
+<a class="gal-item" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Type Poster"><span class="gal-meta"><b>Type Poster</b><small>Fonts · Creative Hub Studio · Demonstration</small></span></a>
+<a class="gal-item wide" href="projects.html"><img src="assets/img/studio.jpg" alt="Studio Session"><span class="gal-meta"><b>Studio Session</b><small>Projects · Creative Hub Studio · Demonstration</small></span></a>
+</div></div></section>
+
+<section class="sec alt"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Pricing</span><h2>Start free. Upgrade when ready.</h2><p>Paid plans activate only when payments and credits are connected.</p></div>
 <div class="grid g4">
-<a class="res-card" href="library.html?q=png"><img src="assets/img/library.jpg" alt="PNG assets"><b>PNG Assets</b><span>Transparent, ready to use</span></a>
-<a class="res-card" href="library.html?q=vector"><img src="assets/img/logo.jpg" alt="Vectors"><b>Vector Resources</b><span>Scalable SVG artwork</span></a>
-<a class="res-card" href="library.html?q=template"><img src="assets/img/social.jpg" alt="Templates"><b>Design Templates</b><span>Posters & social layouts</span></a>
-<a class="res-card" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Fonts"><b>Fonts</b><span>2,100+ typefaces</span></a>
-</div>
+<div class="card"><span class="pill green">Active</span><h3>Free</h3><p>Browser tools, library previews, font downloads and local projects.</p><a class="btn sm" href="studio.html">Start Free</a></div>
+<div class="card"><span class="pill amber">Not active</span><h3>Creator</h3><p>Planned for cloud credits and expanded project storage.</p><a class="btn sm ghost" href="pricing.html">View Status</a></div>
+<div class="card"><span class="pill amber">Not active</span><h3>Professional</h3><p>Planned for advanced workflows and priority generation.</p><a class="btn sm ghost" href="pricing.html">View Status</a></div>
+<div class="card"><span class="pill amber">Not active</span><h3>Team</h3><p>Planned for shared workspaces and team project organisation.</p><a class="btn sm ghost" href="pricing.html">View Status</a></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap faq-wrap">
+<div class="sec-head"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
+<details><summary>How does Creative Hub work?</summary><p>Open a tool, create or upload your work, save it to Projects, and export the final files. Browser tools run instantly; cloud AI tools show provider status.</p></details>
+<details><summary>Are AI credits active?</summary><p>Not yet. Credits activate only after cloud providers and payments are connected.</p></details>
+<details><summary>Can I download files?</summary><p>Yes. Library assets, fonts, logos, CVs, website ZIPs and Illusion videos download where the tool supports export.</p></details>
+<details><summary>Can I use downloads commercially?</summary><p>Check each asset or font licence note before commercial use.</p></details>
+<details><summary>How do I get support?</summary><p>Use the Help Centre or contact Creative Hub from the Contact page.</p></details>
 <div class="cta-band"><h2>Start creating today.</h2><a class="btn lg light" href="studio.html">Open Creative Hub</a></div>
 </div></section>
 <footer class="site"><div class="wrap">
@@ -110,6 +178,6 @@
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=15"></script><script src="assets/app.js?v=15"></script>
+<script src="assets/data.js?v=16"></script><script src="assets/app.js?v=16"></script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 </body></html>
