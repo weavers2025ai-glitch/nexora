@@ -35,7 +35,7 @@ DROPS = {
 def header(active, title, desc, extra=""):
     mega = """<div class="mega">
 <div class="mega-col"><h4>Image</h4><a href="studio.html#ai">AI Image Generator</a><a href="studio.html">Image Editor</a><a href="studio.html#ai">Image Upscaler</a><a href="studio.html#ai">Background Remover</a><a href="studio.html#ai">AI Photo Enhancer</a><a href="studio.html#logo">AI Logo Generator</a></div>
-<div class="mega-col"><h4>Video</h4><a href="studio.html#ai">Video Generator <span class="pill amber">Soon</span></a><a href="studio.html#ai">Video Upscaler <span class="pill amber">Soon</span></a><a href="studio.html#ai">Clip Editor <span class="pill amber">Soon</span></a></div>
+<div class="mega-col"><h4>Video</h4><a href="illusion.html">Illusion — Video Swap</a><a href="studio.html#ai">Video Generator <span class="pill amber">Soon</span></a><a href="studio.html#ai">Video Upscaler <span class="pill amber">Soon</span></a><a href="studio.html#ai">Clip Editor <span class="pill amber">Soon</span></a></div>
 <div class="mega-col"><h4>Audio</h4><a href="studio.html#ai">Text to Speech <span class="pill amber">Soon</span></a><a href="studio.html#ai">Music Generator <span class="pill amber">Soon</span></a></div>
 <div class="mega-col"><h4>3D</h4><a href="studio.html#ai">3D Generator <span class="pill amber">Soon</span></a><a href="studio.html#ai">3D Scenes <span class="pill amber">Soon</span></a></div>
 <div class="mega-col"><h4>Workspaces</h4><a href="projects.html">Projects</a><a href="projects.html">Saved Creations</a><a href="builders.html">Builders</a><a href="login.html">My Account</a></div>
@@ -64,7 +64,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=11">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=12">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -106,7 +106,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=11"></script><script src="assets/app.js?v=11"></script>
+<script src="assets/data.js?v=12"></script><script src="assets/app.js?v=12"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -182,7 +182,7 @@ home_body = f"""
 <a class="tool-card" href="studio.html#ai"><img src="assets/img/social.jpg" alt="Background Remover"><span class="tool-tag">Background Remover</span><span class="tool-desc">Clean transparent PNGs</span></a>
 <a class="tool-card" href="studio.html#logo"><img src="assets/img/logo.jpg" alt="AI Logo Generator"><span class="tool-tag">AI Logo Generator</span><span class="tool-desc">Logo concepts with SVG export</span></a>
 <a class="tool-card" href="library.html"><img src="assets/img/library.jpg" alt="Image to PNG"><span class="tool-tag">Image to PNG</span><span class="tool-desc">2,000+ design assets</span></a>
-<a class="tool-card" href="portfolio.html"><img src="assets/img/packaging.jpg" alt="Mockups"><span class="tool-tag">Mockups</span><span class="tool-desc">Presentation-ready design work</span></a>
+<a class="tool-card" href="illusion.html"><img src="assets/img/motion.jpg" alt="Illusion"><span class="tool-tag">Illusion</span><span class="tool-desc">Change what is in your video — free</span></a>
 <a class="tool-card" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Font Library"><span class="tool-tag">Font Library</span><span class="tool-desc">2,100+ fonts with live preview</span></a>
 </div></div></section>
 
@@ -634,6 +634,59 @@ projects_body = phead("Projects","Your creative projects","Create projects, save
 </div></section>
 """
 
+illusion_body = phead("Illusion","Change what's in your video","Upload a video, add a reference image, and create a new version — free in your browser. Full AI character swap activates when a video AI provider is connected.") + """
+<section class="sec"><div class="wrap"><div class="ws">
+<aside class="ws-side">
+<h3>How it works</h3>
+<p class="small muted">1. Upload your video<br>2. Add a reference image (character, outfit, product or look)<br>3. Choose Creative or Precision, then generate your version</p>
+<h3 style="margin-top:20px">Modes</h3>
+<p class="small muted"><b>Creative</b> — the new look applies to the whole video.<br><br><b>Precision</b> — the look applies only between your start and end times.</p>
+<h3 style="margin-top:20px">Status</h3>
+<p class="small muted">Browser Illusion runs locally and is free for everyone. True AI character replacement needs a connected video model — connect one in the <a href="admin/admin.html" style="text-decoration:underline">admin panel</a>.</p>
+</aside>
+<main class="ws-main"><div class="work">
+<h3>Illusion Studio</h3>
+<div class="grid g2" style="gap:14px;margin-top:14px">
+<div><label class="f">Your video (MP4/WebM, up to 30s)</label><input class="input" type="file" id="il-video-file" accept="video/*"></div>
+<div><label class="f">Reference image</label><input class="input" type="file" id="il-ref-file" accept="image/*"></div>
+</div>
+<div class="field" style="margin-top:14px"><label class="f">Prompt (optional caption)</label><input class="input" id="il-prompt" placeholder="e.g. New look: purple studio style"></div>
+<div class="grid g3" style="gap:10px">
+<div><label class="f">Mode</label><select class="input" id="il-mode"><option value="creative">Creative — whole video</option><option value="precision">Precision — time range</option></select></div>
+<div><label class="f">Start (sec)</label><input class="input" type="number" id="il-start" value="0" min="0" step="0.5"></div>
+<div><label class="f">End (sec)</label><input class="input" type="number" id="il-end" value="5" min="0" step="0.5"></div>
+<div><label class="f">Look intensity</label><input class="input" type="range" id="il-intensity" min="0" max="1" step="0.05" value="0.55"></div>
+<div><label class="f">Reference overlay</label><label class="check"><input type="checkbox" id="il-overlay" checked> Show reference in corner</label></div>
+<div><label class="f">Output</label><select class="input" id="il-size"><option value="720">720p</option><option value="480">480p Draft</option><option value="1080">1080p</option></select></div>
+</div>
+<video id="il-video" style="display:none" muted playsinline></video>
+<canvas class="preview" id="il-canvas" width="1280" height="720" style="width:100%;margin-top:16px"></canvas>
+<div class="progress" style="margin-top:12px"><i id="il-progress" style="width:0%"></i></div>
+<p class="small muted" id="il-status" style="margin-top:8px">Upload a video to begin. Processing happens on your device — nothing is uploaded to a server.</p>
+<div class="chips" style="margin-top:14px"><button class="btn sm" id="il-generate">Generate Version</button><button class="btn sm ghost hidden" id="il-download">Download Video</button></div>
+</div></main>
+<aside class="ws-settings">
+<h3>Reference</h3>
+<img id="il-ref-preview" alt="Reference preview" style="width:100%;border-radius:12px;display:none">
+<p class="small muted" id="il-ref-note">Your reference image preview will appear here. Its colours guide the new look.</p>
+<h3 style="margin-top:20px">Free for everyone</h3>
+<p class="small muted">No credits are charged for Browser Illusion. Export is WebM video you can share or convert anywhere.</p>
+</aside>
+</div></div></section>
+<section class="sec alt"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Use cases</span><h2>Ask for the change, get your version</h2></div>
+<div class="grid g3">
+<div class="card"><h3>Change the look</h3><p>Apply a reference image's colour mood across your whole clip.</p></div>
+<div class="card"><h3>Product moments</h3><p>Use Precision mode to highlight a product shot at the exact moment.</p></div>
+<div class="card"><h3>Outfit & style tests</h3><p>Preview new colour directions before a full reshoot.</p></div>
+</div>
+<div class="card" style="margin-top:22px"><h3>Questions</h3>
+<p><b>Is it free?</b><br>Yes — Browser Illusion runs on your device at no cost.</p>
+<p style="margin-top:10px"><b>Does it swap characters with AI?</b><br>Not yet. Real AI character replacement needs a connected video model (admin panel). Until then, Illusion applies reference-guided looks and overlays locally — no fake results.</p>
+<p style="margin-top:10px"><b>Which videos can I use?</b><br>Your own footage, or videos you have the rights to use. Keep clips under 30 seconds for smooth processing.</p></div>
+</div></section>
+"""
+
 PAGES = {
  "index.html": page("index.html","Home","Creative Hub — AI-powered graphic designer digital hub, creative marketplace and earning platform.", home_body),
  "about.html": page("about.html","About Us","About Creative Hub Creative Hub.", about_body),
@@ -641,7 +694,7 @@ PAGES = {
  "portfolio.html": page("portfolio.html","Portfolio","Creative Hub design portfolio.", portfolio_body),
  "studio.html": page("studio.html","AI Creative Studio","Working creative tools and AI integrations at Creative Hub.", studio_body, '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>'),
  "library.html": page("library.html","Resource Library","PNG, vector and template library at Creative Hub.", lib_body),
- "fonts.html": page("fonts.html","Free Fonts","Font library with live preview at Creative Hub.", fonts_body),
+ "fonts.html": page("fonts.html","Free Fonts","Font library with live preview at Creative Hub.", fonts_body, '<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>'),
  "builders.html": page("builders.html","Builders","CV builder and website generator with ZIP export at Creative Hub.", builders_body, '<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>'),
  "marketplace.html": page("marketplace.html","Marketplace","Design marketplace at Creative Hub.", market_body),
  "community.html": page("community.html","Community","Creative Hub designer community.", community_body),
@@ -652,6 +705,7 @@ PAGES = {
  "login.html": page("login.html","Login","Login or register at Creative Hub.", login_body),
  "legal.html": page("legal.html","Legal & Policies","Creative Hub privacy, terms and licensing.", legal_body),
  "projects.html": page("projects.html","Projects","Creative Hub projects workspace.", projects_body),
+ "illusion.html": page("illusion.html","Illusion","Creative Hub Illusion video studio.", illusion_body),
 }
 for name, html in PAGES.items():
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(html)
