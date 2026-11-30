@@ -64,7 +64,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=13">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=14">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -106,7 +106,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=13"></script><script src="assets/app.js?v=13"></script>
+<script src="assets/data.js?v=14"></script><script src="assets/app.js?v=14"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -157,66 +157,56 @@ tools = [("ai-art.jpg","AI Image Tools","Generate & enhance visuals","studio.htm
 toolcards = "".join(f'<a class="card reveal" href="{u}"><img class="card-img" src="assets/img/{i}" alt="{n}" loading="lazy"><h3>{n}</h3><p>{d}</p></a>' for i,n,d,u in tools)
 
 home_body = f"""
-<section class="hero2"><div class="wrap hero2-grid">
-<div>
-<span class="eyebrow">Your Creative Workspace</span>
-<h1>Imagine More.<br><span class="grad-text">Create</span> Better.</h1>
-<p class="hero-sub">Generate, edit, enhance and transform your creative ideas with powerful AI tools and professional design resources — all in one workspace.</p>
-<div class="hero-cta"><a class="btn lg" href="studio.html">Start Creating</a><a class="btn lg ghost light" href="studio.html">Explore AI Tools</a></div>
-<form class="hero-search" id="hero-search-form"><input id="hero-q" type="search" placeholder="Search PNGs, vectors, templates, fonts…"><button class="btn sm" type="submit">Search</button></form>
-<div class="trend"><span>Trending:</span><a href="library.html?q=islamic">Islamic</a><a href="library.html?q=car">Car</a><a href="library.html?q=wedding">Wedding</a><a href="library.html?q=logo">Logo</a><a href="fonts.html">Fonts</a></div>
-</div>
-<div class="hero-visual">
-<img class="hv-main" src="assets/img/ai-art.jpg" alt="AI generated artwork">
-<img class="hv-card hv-a" src="assets/img/branding.jpg" alt="Branding design">
-<img class="hv-card hv-b" src="assets/img/packaging.jpg" alt="Packaging design">
+<section class="hero3"><div class="wrap hero3-in">
+<span class="eyebrow">Creative Hub · AI Creative Platform</span>
+<h1>Create anything.<br><span class="grad-text">In one place.</span></h1>
+<p class="hero3-sub">Pick your starting point. Every tool, every format, every project — image, video, fonts, templates and design resources in one workspace.</p>
+<form class="promptbar" id="hero-search-form"><input id="hero-q" type="search" placeholder="Search PNGs, vectors, templates, fonts…"><button class="btn sm" type="submit">Search</button></form>
+<div class="start-chips"><a href="studio.html#ai">Image Generator</a><a href="illusion.html">Illusion Video</a><a href="fonts.html">Fonts</a><a href="library.html">PNG Library</a><a href="projects.html">Projects</a><a href="studio.html#logo">Logo Maker</a></div>
+<div class="media-wall">
+<a href="studio.html"><img src="assets/img/ai-art.jpg" alt="AI art"><span>AI Art</span></a>
+<a href="illusion.html"><img src="assets/img/motion.jpg" alt="Video creation"><span>Video</span></a>
+<a href="library.html"><img src="assets/img/library.jpg" alt="Design assets"><span>Assets</span></a>
+<a href="fonts.html"><img src="assets/img/fonts.jpg" alt="Fonts"><span>Fonts</span></a>
+<a href="portfolio.html"><img src="assets/img/branding.jpg" alt="Branding"><span>Branding</span></a>
+<a href="projects.html"><img src="assets/img/studio.jpg" alt="Projects"><span>Projects</span></a>
 </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-<div class="sec-head left"><span class="eyebrow">AI Tools</span><h2>Everything You Need to Create</h2><p>Professional tools in one workspace. Browser tools run instantly; cloud AI activates with a connected provider.</p></div>
+<div class="sec-head"><span class="eyebrow">Start simple</span><h2>Scale when you are ready</h2><p>From a single tool to a complete creative workflow, at your own pace.</p></div>
+<div class="grid g3">
+<a class="feature-card" href="studio.html"><img src="assets/img/studio.jpg" alt="Tools"><b>Every tool, ready to go</b><span>Image, video, fonts and builders — open what you need and start creating.</span></a>
+<a class="feature-card" href="projects.html"><img src="assets/img/web.jpg" alt="Projects"><b>One place, whole project</b><span>Save creations, references and project files together in your workspace.</span></a>
+<a class="feature-card" href="builders.html"><img src="assets/img/cv.jpg" alt="Workflow"><b>Workflow in one click</b><span>Build a CV, generate a website and export real files without extra setup.</span></a>
+</div></div></section>
+
+<section class="sec alt"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">AI Tools</span><h2>Pick a tool, start creating</h2><p>Generate, edit, enhance and transform. Browser tools run instantly; cloud AI activates with a connected provider.</p></div>
 <div class="tool-show">
 <a class="tool-card big" href="studio.html#ai"><img src="assets/img/ai-art.jpg" alt="AI Image Generator"><span class="tool-tag">AI Image Generator</span><span class="tool-desc">Text-to-image creation with style presets</span></a>
 <a class="tool-card" href="studio.html"><img src="assets/img/studio.jpg" alt="AI Image Editor"><span class="tool-tag">AI Image Editor</span><span class="tool-desc">Compress, convert, resize instantly</span></a>
-<a class="tool-card" href="studio.html#ai"><img src="assets/img/hero.jpg" alt="Image Upscaler"><span class="tool-tag">Image Upscaler</span><span class="tool-desc">2× and 4× enhancement</span></a>
-<a class="tool-card" href="studio.html#ai"><img src="assets/img/social.jpg" alt="Background Remover"><span class="tool-tag">Background Remover</span><span class="tool-desc">Clean transparent PNGs</span></a>
+<a class="tool-card" href="illusion.html"><img src="assets/img/motion.jpg" alt="Illusion"><span class="tool-tag">Illusion</span><span class="tool-desc">Change what is in your video — free</span></a>
+<a class="tool-card" href="studio.html#ai"><img src="assets/img/hero.jpg" alt="Image Upscaler"><span class="tool-tag">Image Upscaler</span><span class="tool-desc">Enhance image quality</span></a>
 <a class="tool-card" href="studio.html#logo"><img src="assets/img/logo.jpg" alt="AI Logo Generator"><span class="tool-tag">AI Logo Generator</span><span class="tool-desc">Logo concepts with SVG export</span></a>
 <a class="tool-card" href="library.html"><img src="assets/img/library.jpg" alt="Image to PNG"><span class="tool-tag">Image to PNG</span><span class="tool-desc">2,000+ design assets</span></a>
-<a class="tool-card" href="illusion.html"><img src="assets/img/motion.jpg" alt="Illusion"><span class="tool-tag">Illusion</span><span class="tool-desc">Change what is in your video — free</span></a>
-<a class="tool-card" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Font Library"><span class="tool-tag">Font Library</span><span class="tool-desc">2,100+ fonts with live preview</span></a>
+<a class="tool-card" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Font Library"><span class="tool-tag">Font Library</span><span class="tool-desc">2,100+ fonts, direct download</span></a>
+<a class="tool-card" href="projects.html"><img src="assets/img/packaging.jpg" alt="Projects"><span class="tool-tag">Projects</span><span class="tool-desc">Save and organise creations</span></a>
 </div></div></section>
+
+<section class="sec"><div class="wrap feature-split">
+<div><span class="eyebrow">For brands</span><h2>From product shot to campaign</h2><p>Product visuals, social posts, packaging and brand assets — built with the same workspace, from first idea to final export.</p><div class="hero-cta"><a class="btn lg" href="services.html">Explore Services</a><a class="btn lg ghost" href="portfolio.html">View Portfolio</a></div></div>
+<img src="assets/img/packaging.jpg" alt="Product campaign design">
+</div></section>
 
 <section class="sec alt"><div class="wrap">
-<div class="sec-head left"><span class="eyebrow">Explore</span><h2>Creative Categories</h2></div>
-<div class="cat-grid">
-<a class="cat-tile" href="library.html?q=art"><img src="assets/img/ai-art.jpg" alt="AI Art"><span>AI Art</span></a>
-<a class="cat-tile" href="library.html?q=photo"><img src="assets/img/hero.jpg" alt="Photography"><span>Photography</span></a>
-<a class="cat-tile" href="library.html?q=product"><img src="assets/img/packaging.jpg" alt="Product Design"><span>Product Design</span></a>
-<a class="cat-tile" href="library.html?q=logo"><img src="assets/img/branding.jpg" alt="Branding"><span>Branding</span></a>
-<a class="cat-tile" href="library.html?q=social"><img src="assets/img/social.jpg" alt="Social Media"><span>Social Media</span></a>
-<a class="cat-tile" href="library.html?q=illustration"><img src="assets/img/motion.jpg" alt="Illustrations"><span>Illustrations</span></a>
-<a class="cat-tile" href="portfolio.html"><img src="assets/img/web.jpg" alt="Mockups"><span>Mockups</span></a>
-<a class="cat-tile" href="library.html?q=background"><img src="assets/img/print.jpg" alt="Backgrounds"><span>Backgrounds</span></a>
-</div></div></section>
-
-<section class="sec"><div class="wrap">
-<div class="sec-head left"><span class="eyebrow">Gallery</span><h2>Featured AI Creations</h2></div>
+<div class="sec-head left"><span class="eyebrow">Gallery</span><h2>Made with Creative Hub</h2></div>
 <div class="gallery">
 <a class="gal-item tall" href="studio.html"><img src="assets/img/ai-art.jpg" alt="Neon City"><span class="gal-meta"><b>Neon City</b><small>AI Art · Creative Hub Studio</small></span></a>
 <a class="gal-item" href="studio.html"><img src="assets/img/branding.jpg" alt="Brand Identity"><span class="gal-meta"><b>Brand Identity</b><small>Branding · Creative Hub Studio</small></span></a>
-<a class="gal-item" href="studio.html"><img src="assets/img/packaging.jpg" alt="Packaging Suite"><span class="gal-meta"><b>Packaging Suite</b><small>Product · Creative Hub Studio</small></span></a>
-<a class="gal-item" href="studio.html"><img src="assets/img/motion.jpg" alt="Motion Poster"><span class="gal-meta"><b>Motion Poster</b><small>Social · Creative Hub Studio</small></span></a>
-<a class="gal-item wide" href="studio.html"><img src="assets/img/studio.jpg" alt="Studio Session"><span class="gal-meta"><b>Studio Session</b><small>Photography · Creative Hub Studio</small></span></a>
-</div></div></section>
-
-<section class="sec alt"><div class="wrap">
-<div class="sec-head"><span class="eyebrow">Workflow</span><h2>From Idea to Final Creation</h2></div>
-<div class="flow">
-<div class="flow-step"><span class="flow-n">1</span><b>Generate</b><p>Create an image from your idea</p></div><span class="flow-arrow">→</span>
-<div class="flow-step"><span class="flow-n">2</span><b>Edit</b><p>Refine colours and composition</p></div><span class="flow-arrow">→</span>
-<div class="flow-step"><span class="flow-n">3</span><b>Remove BG</b><p>Isolate your subject cleanly</p></div><span class="flow-arrow">→</span>
-<div class="flow-step"><span class="flow-n">4</span><b>Upscale</b><p>Enhance to print quality</p></div><span class="flow-arrow">→</span>
-<div class="flow-step"><span class="flow-n">5</span><b>Export</b><p>Download the final artwork</p></div>
+<a class="gal-item" href="illusion.html"><img src="assets/img/motion.jpg" alt="Motion Poster"><span class="gal-meta"><b>Motion Poster</b><small>Video · Creative Hub Studio</small></span></a>
+<a class="gal-item" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Type Poster"><span class="gal-meta"><b>Type Poster</b><small>Fonts · Creative Hub Studio</small></span></a>
+<a class="gal-item wide" href="projects.html"><img src="assets/img/studio.jpg" alt="Studio Session"><span class="gal-meta"><b>Studio Session</b><small>Projects · Creative Hub Studio</small></span></a>
 </div></div></section>
 
 <section class="sec"><div class="wrap">
@@ -227,7 +217,7 @@ home_body = f"""
 <a class="res-card" href="library.html?q=template"><img src="assets/img/social.jpg" alt="Templates"><b>Design Templates</b><span>Posters & social layouts</span></a>
 <a class="res-card" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Fonts"><b>Fonts</b><span>2,100+ typefaces</span></a>
 </div>
-<div class="cta-band"><h2>Your Next Great Creation Starts Here.</h2><a class="btn lg light" href="studio.html">Explore Creative Hub</a></div>
+<div class="cta-band"><h2>Start creating today.</h2><a class="btn lg light" href="studio.html">Open Creative Hub</a></div>
 </div></section>
 """
 
