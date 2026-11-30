@@ -138,11 +138,18 @@ grid.addEventListener("click",function(e){var b=e.target.closest("[data-poster],
  var name=b.getAttribute("data-poster");loadCss([{name:name}]);
  var draw=function(){var c=document.createElement("canvas");c.width=1200;c.height=800;var x=c.getContext("2d");var g=x.createLinearGradient(0,0,1200,800);g.addColorStop(0,"#101426");g.addColorStop(.55,"#25204A");g.addColorStop(1,"#7047EB");x.fillStyle=g;x.fillRect(0,0,1200,800);x.fillStyle="rgba(255,255,255,.12)";x.beginPath();x.arc(1050,120,260,0,7);x.fill();x.beginPath();x.arc(120,720,190,0,7);x.fill();x.textAlign="center";x.fillStyle="#fff";x.font='90px "'+name+'", sans-serif';x.fillText(name,600,380,1040);x.font='44px "'+name+'", sans-serif';x.fillStyle="rgba(255,255,255,.9)";x.fillText(sampleText(),600,470,1040);x.font="700 22px Arial";x.fillStyle="rgba(255,255,255,.65)";x.fillText("C R E A T I V E   H U B   F O N T S",600,720);c.toBlob(function(bl){download(name.replace(/[^a-z0-9]+/gi,"-")+"-poster.png",bl);toast("Poster downloaded")})};
  if(document.fonts&&document.fonts.load){document.fonts.load('90px "'+name+'"').then(draw).catch(draw)}else draw()});
-fetch("https://fonts.google.com/metadata/fonts").then(function(r){if(!r.ok)throw new Error("bad");return r.json()}).then(function(d){
- var list=(d.familyMetadataList||[]).map(function(m){var cat=CATMAP[m.category]||"Sans Serif";var ar=(m.subsets||[]).indexOf("arabic")>-1;if(m.category==="handwriting"&&/script/i.test(m.family))cat="Script";return{name:m.family,cat:cat,arabic:ar,kw:(m.family+" "+cat+(ar?" arabic urdu":"")).toLowerCase()}});
- if(list.length<50)throw new Error("short");
+function fromList(raw){return raw.map(function(m){var cat=CATMAP[m.category]||"Sans Serif";var ar=(m.subsets||[]).indexOf("arabic")>-1;if(m.category==="handwriting"&&/script/i.test(m.family))cat="Script";return{name:m.family,cat:cat,arabic:ar,kw:(m.family+" "+cat+(ar?" arabic urdu":"")).toLowerCase()}})}
+fetch("https://api.fontsource.org/v1/fonts").then(function(r){if(!r.ok)throw new Error("bad");return r.json()}).then(function(d){
+ var list=fromList(Array.isArray(d)?d:[]);
+ if(list.length<200)throw new Error("short");
  setFonts(list);
-}).catch(function(){setFonts(FALLBACK.map(function(f){return{name:f[0],cat:f[1],arabic:f[1]==="Arabic",kw:(f[0]+" "+f[1]).toLowerCase()}}))});
+}).catch(function(){
+ fetch("https://fonts.google.com/metadata/fonts").then(function(r){if(!r.ok)throw new Error("bad");return r.json()}).then(function(d){
+  var list=fromList(d.familyMetadataList||[]);
+  if(list.length<200)throw new Error("short");
+  setFonts(list);
+ }).catch(function(){setFonts(FALLBACK.map(function(f){return{name:f[0],cat:f[1],arabic:f[1]==="Arabic",kw:(f[0]+" "+f[1]).toLowerCase()}}))});
+});
 })();
 
 /* Blog reader */
