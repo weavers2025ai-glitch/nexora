@@ -429,3 +429,16 @@ header.site{box-shadow:none;border-bottom:1px solid rgba(255,255,255,.08)}
 .hero5-note{position:absolute;right:18px;bottom:18px;background:rgba(7,9,20,.78);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;text-align:left}
 .hero5-note span{display:block;color:#aeb6d8;font-size:13px}
 @media(max-width:640px){.hero5{padding:64px 0 44px}.hero5-visual .main{height:280px}.hero5-visual .mini{display:none}.hero5-note{right:12px;bottom:12px}}
+
+/* v17 premium showcase */
+.hero5-visual.pro .main{height:460px;filter:saturate(.92) contrast(1.03)}
+.showcase-grid{display:grid;grid-template-columns:1.25fr .75fr .75fr;gap:16px}
+.showcase-main,.showcase-card{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#101426}
+.showcase-main{grid-row:span 2;min-height:430px}
+.showcase-card{min-height:207px}
+.showcase-main img,.showcase-card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
+.showcase-main span,.showcase-card span{position:absolute;left:16px;right:16px;bottom:16px;background:linear-gradient(180deg,transparent,rgba(7,9,20,.88));padding:34px 4px 2px}
+.showcase-main b,.showcase-card b{display:block;font-size:19px}
+.showcase-main small,.showcase-card small{display:block;color:#c7cdea;margin-top:3px}
+@media(max-width:900px){.showcase-grid{grid-template-columns:1fr 1fr}.showcase-main{grid-column:span 2;min-height:300px}}
+@media(max-width:560px){.showcase-grid{grid-template-columns:1fr}.showcase-main{grid-column:auto;min-height:260px}.showcase-card{min-height:190px}}
