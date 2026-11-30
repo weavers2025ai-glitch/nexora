@@ -64,6 +64,58 @@ $$("[data-dl-svg]").forEach(function(b){b.addEventListener("click",function(){va
 $$("[data-dl-png]").forEach(function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-dl-png"),g=b.getAttribute("data-grad")||"";var img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=1200;c.height=800;c.getContext("2d").drawImage(img,0,0,1200,800);c.toBlob(function(bl){download(t.replace(/[^a-z0-9]+/gi,"-")+".png",bl);toast("PNG downloaded")})};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(assetSVG(t,g))})});
 $$("[data-fav]").forEach(function(b){b.addEventListener("click",function(){var f=lsGet("favs",[]);var t=b.getAttribute("data-fav");var i=f.indexOf(t);if(i>-1){f.splice(i,1);toast("Removed from favourites")}else{f.push(t);toast("Saved to favourites")}lsSet("favs",f)})});
 
+/* Resource library catalog: 2,000 searchable Creative Hub sample assets */
+(function(){
+var grid=$("#lib-grid");if(!grid)return;
+var CATS=[
+["Business Objects","studio.jpg",["briefcase","growth chart","handshake","calendar","target","money bag","lightbulb","presentation board","office desk","calculator"]],
+["Islamic Elements","library.jpg",["geometric ornament","mosque silhouette","crescent moon","arabesque pattern","lantern","calligraphy frame","dome arch","prayer beads","mandala pattern","tile pattern"]],
+["Wedding Elements","library.jpg",["floral wreath","wedding rings","invitation frame","bouquet","monogram","dove pair","cake topper","lace border","rose corner","heart garland"]],
+["Technology","web.jpg",["laptop mockup","smartphone","circuit board","robot","cloud server","headphones","smart watch","vr headset","drone","keyboard"]],
+["Social Media Templates","social.jpg",["instagram post","story template","youtube thumbnail","facebook cover","reel cover","quote post","sale banner","profile frame","podcast cover","event post"]],
+["Backgrounds","ai-art.jpg",["gradient mesh","abstract waves","neon glow","watercolor texture","geometric shapes","bokeh lights","marble texture","smoke effect","particle field","aurora sky"]],
+["Furniture","print.jpg",["sofa","armchair","floor lamp","coffee table","wardrobe","bookshelf","dining set","bed frame","desk","mirror"]],
+["Logo Templates","logo.jpg",["monogram","badge emblem","minimal mark","vintage emblem","letter logo","crown logo","leaf logo","shield logo","hexagon logo","script logo"]],
+["Nature","library.jpg",["leaf branch","mountain peak","ocean wave","forest trees","flower bloom","sunset sky","waterfall","butterfly garden","pine cone","rain cloud"]],
+["Animals","ai-art.jpg",["lion","eagle","butterfly","horse","cat","owl","deer","fox","panda","fish"]],
+["Food","social.jpg",["burger","coffee cup","pizza slice","cake","fruit bowl","ice cream","chef hat","restaurant menu","juice glass","croissant"]],
+["Sports","motion.jpg",["football","trophy cup","runner","dumbbell","basketball","cricket bat","medal","bicycle","boxing gloves","tennis racket"]],
+["Education","cv.jpg",["open book","graduation cap","pencil","school bus","backpack","globe","certificate","abc blocks","microscope","notebook"]],
+["Medical","web.jpg",["stethoscope","heart pulse","pharmacy cross","medical kit","dna strand","syringe","ambulance","tooth","pill bottle","health shield"]],
+["Travel","motion.jpg",["airplane","passport","map pin","suitcase","compass","camera","beach umbrella","mountain cabin","train","hot air balloon"]],
+["Music","studio.jpg",["guitar","headphones","microphone","vinyl record","piano keys","drum kit","music note","speaker","violin","dj mixer"]],
+["Fashion","packaging.jpg",["dress","sunglasses","handbag","sneaker","watch","perfume bottle","hat","jacket","jewelry ring","makeup kit"]],
+["Real Estate","web.jpg",["house key","apartment building","floor plan","sold sign","roof house","city skyline","door key","villa","office building","home loan"]],
+["Automotive","motion.jpg",["sports car","motorcycle","steering wheel","car key","electric car","truck","speedometer","tire","garage tools","race flag"]],
+["Holidays","ai-art.jpg",["eid greeting","christmas tree","birthday cake","fireworks","diwali diya","new year banner","valentine heart","halloween pumpkin","ramadan lantern","party balloons"]]];
+var STYLES=["3D","Flat","Golden","Minimal","Vintage","Neon","Watercolor","Line Art","Gradient","Isometric","Hand Drawn","Luxury"];
+var TYPES=["PNG","Vector","Template"];
+var KINDS={PNG:["PNG Clipart","Transparent PNG","PNG Pack"],Vector:["Vector Illustration","SVG Pack","Vector Set"],Template:["Template Kit","Design Template","Template Pack"]};
+var GRADS=["linear-gradient(135deg,#7047EB,#19C8D8)","linear-gradient(135deg,#F59E0B,#EF4444)","linear-gradient(135deg,#10B981,#19C8D8)","linear-gradient(135deg,#EC4899,#7047EB)","linear-gradient(135deg,#3B82F6,#8B5CF6)","linear-gradient(135deg,#F97316,#FACC15)"];
+var seed=42;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+var items=(D.resources||[]).map(function(r){return{title:r.title,type:r.type,cat:r.cat,img:CATS.filter(function(c){return c[0]===r.cat}).map(function(c){return c[1]})[0]||"library.jpg",hue:0,size:r.size,format:r.format,grad:r.grad,kw:(r.title+" "+r.cat+" "+r.type).toLowerCase()}});
+CATS.forEach(function(c){
+ for(var i=0;i<100;i++){
+  var subj=c[2][i%c[2].length],style=STYLES[Math.floor(rnd()*STYLES.length)],type=TYPES[Math.floor(rnd()*3)];
+  var kind=KINDS[type][Math.floor(rnd()*3)];
+  var title=style+" "+subj.replace(/\b\w/g,function(m){return m.toUpperCase()})+" "+kind+" "+(Math.floor(i/c[2].length)+1);
+  items.push({title:title,type:type,cat:c[0],img:c[1],hue:Math.floor(rnd()*360),size:(0.8+rnd()*17).toFixed(1)+" MB",format:type==="PNG"?"PNG · SVG":type==="Vector"?"SVG · EPS":"PSD · AI",grad:GRADS[Math.floor(rnd()*GRADS.length)],kw:(title+" "+c[0]+" "+subj+" "+style+" "+type).toLowerCase()});
+ }
+});
+var filter="All",query="",shown=48;
+function matches(it){if(filter!=="All"&&it.type!==filter)return false;if(!query)return true;return query.split(/\s+/).every(function(w){return it.kw.indexOf(w)>-1})}
+function card(it){return '<div class="card"><img class="card-img" src="assets/img/'+it.img+'" alt="'+esc(it.title)+'" loading="lazy" style="filter:hue-rotate('+it.hue+'deg)"><div class="between"><span class="pill">'+esc(it.type)+'</span><span class="small muted">'+esc(it.cat)+'</span></div><h3 style="margin-top:10px">'+esc(it.title)+'</h3><div class="meta"><span>'+esc(it.format)+'</span><span>'+esc(it.size)+'</span><span>Creative Hub sample asset</span></div><div class="chips"><button class="btn sm" data-dl-svg="'+esc(it.title)+'" data-grad="'+esc(it.grad)+'">SVG</button><button class="btn sm ghost" data-dl-png="'+esc(it.title)+'" data-grad="'+esc(it.grad)+'">PNG</button><button class="btn sm ghost" data-fav="'+esc(it.title)+'">♡ Save</button></div></div>'}
+function render(){var list=items.filter(matches);grid.innerHTML=list.slice(0,shown).map(card).join("")||'<p class="muted">No resources match your search. Try another word.</p>';var c=$("#lib-count");if(c)c.textContent=list.length.toLocaleString()+" resources"+(query?' for "'+query+'"':"")+" — showing "+Math.min(shown,list.length).toLocaleString();var m=$("#lib-more");if(m)m.style.display=shown<list.length?"":"none"}
+var inp=$("#lib-search");if(inp)inp.addEventListener("input",function(){query=inp.value.trim().toLowerCase();shown=48;render()});
+$$("#lib-chips [data-lib-filter]").forEach(function(ch){ch.addEventListener("click",function(){$$("#lib-chips .chip").forEach(function(x){x.classList.remove("on")});ch.classList.add("on");filter=ch.getAttribute("data-lib-filter");shown=48;render()})});
+var more=$("#lib-more");if(more)more.addEventListener("click",function(){shown+=48;render()});
+grid.addEventListener("click",function(e){var b=e.target.closest("[data-dl-svg],[data-dl-png],[data-fav]");if(!b)return;
+ if(b.hasAttribute("data-dl-svg")){var t=b.getAttribute("data-dl-svg");download(t.replace(/[^a-z0-9]+/gi,"-")+".svg",new Blob([assetSVG(t,b.getAttribute("data-grad")||"")],{type:"image/svg+xml"}));toast("SVG downloaded")}
+ else if(b.hasAttribute("data-dl-png")){var t2=b.getAttribute("data-dl-png"),img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=1200;c.height=800;c.getContext("2d").drawImage(img,0,0,1200,800);c.toBlob(function(bl){download(t2.replace(/[^a-z0-9]+/gi,"-")+".png",bl);toast("PNG downloaded")})};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(assetSVG(t2,b.getAttribute("data-grad")||""))}
+ else{var f=lsGet("favs",[]),t3=b.getAttribute("data-fav"),i=f.indexOf(t3);if(i>-1){f.splice(i,1);toast("Removed from favourites")}else{f.push(t3);toast("Saved to favourites")}lsSet("favs",f)}});
+render();
+})();
+
 /* Blog reader */
 $$("[data-post]").forEach(function(b){b.addEventListener("click",function(){var p=(D.posts||[])[parseInt(b.getAttribute("data-post"),10)];if(p)nxModal('<span class="pill">'+esc(p.cat)+'</span><h2 style="margin:12px 0">'+esc(p.title)+'</h2><p class="muted small">'+p.mins+' min read</p><p style="margin-top:14px">'+esc(p.body)+'</p><p style="margin-top:18px"><button class="btn sm" onclick="nxCloseModal()">Close</button></p>')})});
 
