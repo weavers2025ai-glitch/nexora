@@ -50,7 +50,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=5">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -92,7 +92,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=4"></script><script src="assets/app.js?v=4"></script>
+<script src="assets/data.js?v=5"></script><script src="assets/app.js?v=5"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -311,14 +311,19 @@ def font_card(f):
 <p style="margin-top:12px"><a class="btn sm ghost" href="https://fonts.google.com/specimen/{slug}" target="_blank" rel="noopener">Download Font</a>
 <button class="btn sm ghost" data-fav="{f["name"]} font">♡ Save</button></p></div>'''
 font_cards = "".join(font_card(f) for f in D["fonts"])
-fonts_body = phead("Free Fonts","Typography library","Preview fonts with your own text. Every font lists its licence — commercial use follows the font's own licence terms.") + f"""
-<section class="sec"><div class="wrap"><div data-search-scope>
+fonts_body = phead("Free Fonts","Typography library","Thousands of real Google Fonts — every font comes with its own designed poster preview. Type your own text, search by name or style, and download the font or its poster.") + f"""
+<section class="sec"><div class="wrap">
 <div class="toolbar"><input class="input grow" id="font-text" placeholder="Type your preview text…" value="Creative Hub Creative">
-<input class="input" type="range" id="font-size" min="18" max="64" value="34" style="max-width:200px">
-<input class="input" style="max-width:260px" placeholder="Search fonts…" data-live-search></div>
-<div class="grid g3">{font_cards}</div>
-<div class="notice" style="margin-top:26px"><b>Licence note:</b> fonts above are served by Google Fonts under their listed open licences. Always confirm the licence on the font page before commercial use.</div>
-</div></div></section>
+<input class="input" type="range" id="font-size" min="18" max="64" value="34" style="max-width:180px">
+<input class="input" id="font-search" style="max-width:260px" placeholder="Search fonts…"></div>
+<div class="chips" id="font-chips" style="margin-top:14px">
+<button class="chip on" data-font-filter="All">All</button><button class="chip" data-font-filter="Sans Serif">Sans Serif</button><button class="chip" data-font-filter="Serif">Serif</button><button class="chip" data-font-filter="Display">Display</button><button class="chip" data-font-filter="Script">Script</button><button class="chip" data-font-filter="Handwritten">Handwritten</button><button class="chip" data-font-filter="Monospace">Monospace</button><button class="chip" data-font-filter="Arabic">Arabic &amp; Urdu</button>
+</div>
+<p class="muted small" id="font-count" style="margin:14px 0 18px">Loading fonts…</p>
+<div class="grid g3" id="font-grid"></div>
+<p class="center" style="margin-top:28px"><button class="btn ghost" id="font-more">Load More Fonts</button></p>
+<div class="notice" style="margin-top:26px"><b>Licence note:</b> fonts are served by Google Fonts under their open licences. Always confirm the licence on the font page before commercial use.</div>
+</div></section>
 """
 
 # ---------------- BUILDERS ----------------
