@@ -50,7 +50,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=3">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -91,7 +91,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=2"></script><script src="assets/app.js?v=2"></script>
+<script src="assets/data.js?v=3"></script><script src="assets/app.js?v=3"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -101,12 +101,15 @@ def page(active, title, desc, body, extra=""):
 def phead(eyebrow, h1, p):
     return f'<section class="page-hero"><div class="wrap"><span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p>{p}</p></div></section>'
 
+SVC_IMG = {"Logo Design":"logo.jpg","Brand Identity":"branding.jpg","Social Media Design":"social.jpg","Advertising Campaigns":"ai-art.jpg","Flyers & Brochures":"print.jpg","Business Cards":"fonts.jpg","Packaging Design":"packaging.jpg","Print Media":"print.jpg","Billboard Design":"motion.jpg","AI Image Editing":"studio.jpg","Website Design":"web.jpg","Video & Motion":"motion.jpg"}
+CAT_IMG = {"Branding":"branding.jpg","Social Media":"social.jpg","Packaging":"packaging.jpg","Web Design":"web.jpg","Print":"print.jpg","Advertising":"ai-art.jpg","Business Objects":"studio.jpg","Islamic Elements":"library.jpg","Wedding Elements":"library.jpg","Technology":"web.jpg","Social Media Templates":"social.jpg","Backgrounds":"ai-art.jpg","Furniture":"print.jpg","Logo Templates":"logo.jpg"}
 def service_card(s):
-    return f'<div class="card reveal"><div class="ic">{s["icon"]}</div><h3>{s["name"]}</h3><p>{s["desc"]}</p><div class="between" style="margin-top:16px"><b>{s["price"]}</b><button class="btn sm ghost" data-quote="{s["name"]}">Get Quote</button></div></div>'
+    img = SVC_IMG.get(s["name"], "branding.jpg")
+    return f'<div class="card reveal"><img class="card-img" src="assets/img/{img}" alt="{s["name"]}" loading="lazy"><h3>{s["name"]}</h3><p>{s["desc"]}</p><div class="between" style="margin-top:16px"><b>{s["price"]}</b><button class="btn sm ghost" data-quote="{s["name"]}">Get Quote</button></div></div>'
 
 def resource_card(r):
     return f'''<div class="card reveal" data-cat="{r["cat"]}" data-type="{r["type"]}" data-search-item>
-<div class="art" style="background:{r["grad"]}"><span>{r["title"]}</span></div>
+<img class="card-img" src="assets/img/{CAT_IMG.get(r["cat"], "library.jpg")}" alt="{r["title"]}" loading="lazy">
 <div class="between"><span class="pill">{r["type"]}</span><span class="small muted">{r["cat"]}</span></div>
 <h3 style="margin-top:10px">{r["title"]}</h3>
 <div class="meta"><span>{r["format"]}</span><span>{r["size"]}</span><span>{r["licence"]}</span></div>
@@ -116,14 +119,15 @@ def resource_card(r):
 
 def project_card(p, i):
     return f'''<div class="card reveal" data-cat="{p["cat"]}" data-search-item>
-<div class="art" style="background:{p["grad"]}"><span>{p["title"]}</span></div>
+<img class="card-img" src="assets/img/{CAT_IMG.get(p["cat"], "branding.jpg")}" alt="{p["title"]}" loading="lazy">
 <span class="pill">{p["cat"]}</span><h3 style="margin-top:10px">{p["title"]}</h3><p>{p["desc"]}</p>
 <p style="margin-top:14px"><button class="btn sm ghost" data-project="{i}">View Project</button></p></div>'''
 
-def designer_card(d):
+def designer_card(d, i=0):
     ini = "".join(w[0] for w in d["name"].split()[:2])
     skills = "".join(f'<span class="pill grey">{s}</span>' for s in d["skills"])
-    return f'''<div class="card reveal"><div class="row"><div class="avatar">{ini}</div><div><h3 style="margin:0">{d["name"]}</h3><p class="small muted">{d["role"]}</p></div></div>
+    cover = ["studio.jpg","branding.jpg","team.jpg","ai-art.jpg"][i % 4]
+    return f'''<div class="card reveal"><img class="card-img" src="assets/img/{cover}" alt="{d["name"]} workspace" loading="lazy"><div class="row"><div class="avatar">{ini}</div><div><h3 style="margin:0">{d["name"]}</h3><p class="small muted">{d["role"]}</p></div></div>
 <div class="stars" style="margin:12px 0">{"★"*d["rating"]}{"☆"*(5-d["rating"])} <span class="muted small">· {d["jobs"]} jobs done</span></div>
 <div class="chips">{skills}</div><div class="between" style="margin-top:16px"><b>{d["rate"]}</b><a class="btn sm ghost" href="marketplace.html">View Profile</a></div></div>'''
 
@@ -131,11 +135,11 @@ def designer_card(d):
 svc6 = "".join(service_card(s) for s in D["services"][:6])
 res4 = "".join(resource_card(r) for r in D["resources"][:4])
 proj3 = "".join(project_card(p, i) for i, p in enumerate(D["portfolio"][:3]))
-des4 = "".join(designer_card(d) for d in D["designers"])
+des4 = "".join(designer_card(d, i) for i, d in enumerate(D["designers"]))
 testi = "".join(f'<div class="card reveal"><div class="stars">★★★★★</div><p style="margin:12px 0">“{t["text"]}”</p><b>{t["name"]}</b><p class="small muted">{t["role"]}</p></div>' for t in D["testimonials"])
-tasks2 = "".join(f'<div class="card reveal"><span class="pill">{t["cat"]}</span><h3 style="margin-top:10px">{t["title"]}</h3><div class="meta"><span>Reward: {t["reward"]}</span><span>{t["slots"]} slots</span><span>Deadline: {t["deadline"]}</span></div><a class="btn sm" href="earn.html">Apply</a></div>' for t in D["tasks"][:2])
-tools = [("✦","AI Image Tools","Generate & enhance visuals","studio.html"),("⬣","Logo Maker","Instant logo concepts","studio.html#logo"),("▤","CV Builder","Professional CVs in minutes","builders.html"),("⬔","Website Builder","Generate & export ZIP","builders.html#website"),("▦","PNG Library","Transparent design assets","library.html"),("Aa","Free Fonts","Preview & download fonts","fonts.html"),("◎","Earn & Grow","Tasks & opportunities","earn.html"),("⬢","Marketplace","Find designers & jobs","marketplace.html")]
-toolcards = "".join(f'<a class="card reveal" href="{u}"><div class="ic">{i}</div><h3>{n}</h3><p>{d}</p></a>' for i,n,d,u in tools)
+tasks2 = "".join(f'<div class="card reveal"><img class="card-img" src="assets/img/{"team.jpg" if i % 2 == 0 else "social.jpg"}" alt="{t["title"]}" loading="lazy"><span class="pill">{t["cat"]}</span><h3 style="margin-top:10px">{t["title"]}</h3><div class="meta"><span>Reward: {t["reward"]}</span><span>{t["slots"]} slots</span><span>Deadline: {t["deadline"]}</span></div><a class="btn sm" href="earn.html">Apply</a></div>' for i, t in enumerate(D["tasks"][:2]))
+tools = [("ai-art.jpg","AI Image Tools","Generate & enhance visuals","studio.html"),("logo.jpg","Logo Maker","Instant logo concepts","studio.html#logo"),("cv.jpg","CV Builder","Professional CVs in minutes","builders.html"),("web.jpg","Website Builder","Generate & export ZIP","builders.html#website"),("library.jpg","PNG Library","Transparent design assets","library.html"),("fonts.jpg","Free Fonts","Preview & download fonts","fonts.html"),("team.jpg","Earn & Grow","Tasks & opportunities","earn.html"),("social.jpg","Marketplace","Find designers & jobs","marketplace.html")]
+toolcards = "".join(f'<a class="card reveal" href="{u}"><img class="card-img" src="assets/img/{i}" alt="{n}" loading="lazy"><h3>{n}</h3><p>{d}</p></a>' for i,n,d,u in tools)
 
 home_body = f"""
 <section class="hero"><div class="wrap">
@@ -146,14 +150,11 @@ home_body = f"""
 <div class="hero-cta" style="margin-top:18px"><a class="btn" href="studio.html">Open AI Studio</a><a class="btn ghost" href="library.html">Browse Resources</a></div>
 <div class="hero-stats"><div><b><span data-count="12000" data-suffix="+">0</span></b><span>Design resources</span></div><div><b><span data-count="850" data-suffix="+">0</span></b><span>Designers</span></div><div><b><span data-count="40" data-suffix="+">0</span></b><span>Creative tools</span></div><div><b><span data-count="98" data-suffix="%">0</span></b><span>Happy clients</span></div></div>
 </div>
-<div class="mock reveal"><div class="mock-head"><i></i><i></i><i></i></div>
-<div class="mock-art">AI Creative Studio</div>
-<div class="mock-grid">
-<div class="mock-card"><h4>Logo Maker</h4><p>Concepts in seconds</p><div class="mock-bar"><i style="width:86%"></i></div></div>
-<div class="mock-card"><h4>CV Builder</h4><p>Print-ready documents</p><div class="mock-bar"><i style="width:72%"></i></div></div>
-<div class="mock-card"><h4>Website Generator</h4><p>Export a real ZIP</p><div class="mock-bar"><i style="width:64%"></i></div></div>
-<div class="mock-card"><h4>Earn &amp; Grow</h4><p>Tasks &amp; rewards</p><div class="mock-bar"><i style="width:78%"></i></div></div>
-</div></div>
+<div class="hero-visual reveal">
+<img class="hero-main-img" src="assets/img/ai-art.jpg" alt="AI Creative Studio artwork">
+<div class="hero-chip chip-a"><img src="assets/img/branding.jpg" alt="Branding design workspace"><div><h4>Logo &amp; Branding</h4><p>Concepts in seconds</p></div></div>
+<div class="hero-chip chip-b"><img src="assets/img/team.jpg" alt="Creative team at work"><div><h4>Earn &amp; Grow</h4><p>Tasks &amp; rewards</p></div></div>
+</div>
 </div><div class="marquee"><div><span>LOGO DESIGN</span><span>BRANDING</span><span>AI STUDIO</span><span>PNG LIBRARY</span><span>FREE FONTS</span><span>CV BUILDER</span><span>WEBSITE GENERATOR</span><span>MARKETPLACE</span><span>EARN &amp; GROW</span><span>LOGO DESIGN</span><span>BRANDING</span><span>AI STUDIO</span><span>PNG LIBRARY</span><span>FREE FONTS</span><span>CV BUILDER</span><span>WEBSITE GENERATOR</span><span>MARKETPLACE</span><span>EARN &amp; GROW</span></div></div></section>
 
 <section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">AI Tool Shortcuts</span><h2>Everything a designer needs, <span class="grad-text">one click away</span></h2><p>Working tools you can use right now — no fake buttons, no simulated results.</p></div>
