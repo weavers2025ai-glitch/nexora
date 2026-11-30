@@ -480,3 +480,4 @@ header.site{box-shadow:none;border-bottom:1px solid rgba(255,255,255,.08)}
 .btn.dark{background:#17120f;color:#fff}.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
 @media(max-width:900px){.mg-hero-grid,.mg-panel,.mg-team,.mg-faq{grid-template-columns:1fr}.mg-hero-list{justify-self:start}.mg-bento,.mg-tools,.mg-use,.mg-price{grid-template-columns:1fr 1fr}.mg-use a.wide{grid-column:span 2}}
 @media(max-width:560px){.mg-bento,.mg-tools,.mg-use,.mg-price,.mg-team-cards{grid-template-columns:1fr}.mg-use a.wide{grid-column:auto}.mg-row-head{display:block}.mg-original img{height:340px}}
+.price{font-size:42px;font-weight:900;letter-spacing:-.04em;margin:12px 0}.price span{font-size:15px;color:#6f625a;font-weight:700}
