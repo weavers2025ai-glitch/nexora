@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Creative Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+<style>
+.admin-shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#c6cbe8;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.side a{display:block;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;color:#c6cbe8}
+.side a:hover,.side a.on{background:rgba(255,255,255,.09);color:#fff}
+.main{padding:26px;max-width:1100px;width:100%;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+@media(max-width:820px){.admin-shell{grid-template-columns:1fr}.side{position:static;height:auto}}
+</style></head><body>
+<div id="login" class="login-wrap"><form class="work" id="login-form" style="width:min(420px,100%)">
+<a class="logo" href="../index.html"><span class="logo-mark">C</span><span>CREATIVE HUB<small>ADMIN</small></span></a>
+<h3 style="margin:18px 0 6px">Super Admin Login</h3><p class="muted small">Demo gate for the Phase 1 preview. Production uses Supabase Auth with role checks.</p>
+<div class="field" style="margin-top:14px"><label class="f">Password</label><input class="input" type="password" id="pw" required></div>
+<button class="btn block" type="submit">Open Admin Panel</button><p class="small" id="login-err" style="color:#dc2626;margin-top:10px"></p></form></div>
+
+<div id="panel" class="admin-shell hidden">
+<aside class="side"><a class="logo" href="../index.html" style="color:#fff;margin-bottom:20px"><span class="logo-mark">C</span><span>CREATIVE HUB<small style="color:#9aa1cf">SUPER ADMIN</small></span></a>
+<a href="#" data-view="overview" class="on">Overview</a><a href="#" data-view="enquiries">Enquiries</a><a href="#" data-view="users">Users</a>
+<a href="#" data-view="resources">Resources</a><a href="#" data-view="integrations">AI Integrations</a><a href="#" data-view="content">Content Editor</a>
+<a href="#" data-view="moderation">Moderation</a><a href="#" data-view="settings">Settings</a><a href="#" data-view="backup">Backup</a>
+<p style="margin-top:20px"><a href="../index.html">← View site</a></p></aside>
+<main class="main">
+<div class="view on" id="v-overview"><h2>Overview</h2><p class="muted">Phase 1 preview data (this browser). Production analytics read from the database.</p>
+<div class="grid g4" style="margin-top:20px">
+<div class="card stat"><span class="muted">Enquiries</span><b id="st-enq">0</b></div>
+<div class="card stat"><span class="muted">Local users</span><b id="st-users">0</b></div>
+<div class="card stat"><span class="muted">Downloads</span><b id="st-dl">0</b></div>
+<div class="card stat"><span class="muted">Task applications</span><b id="st-tasks">0</b></div></div>
+<div class="card" style="margin-top:20px"><h3>Integration status</h3><div id="int-status"></div></div></div>
+
+<div class="view" id="v-enquiries"><h2>Enquiries</h2><div class="card" style="margin-top:16px;overflow:auto"><table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Service</th><th>Message</th></tr></thead><tbody id="enq-rows"></tbody></table></div></div>
+<div class="view" id="v-users"><h2>Users</h2><div class="card" style="margin-top:16px;overflow:auto"><table><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Type</th></tr></thead><tbody id="user-rows"></tbody></table></div></div>
+<div class="view" id="v-resources"><h2>Resources</h2><p class="muted">Catalogue is managed in <code>assets/data.js</code> for the preview; production uploads go to Supabase Storage with licence records.</p><div class="card" style="margin-top:16px"><div id="res-list"></div></div></div>
+
+<div class="view" id="v-integrations"><h2>AI Integrations</h2><p class="muted">Provider names are saved here. API keys belong in server environment variables — never in the browser.</p>
+<div class="card" style="margin-top:16px"><div id="int-rows"></div>
+<button class="btn sm" id="int-save" style="margin-top:14px">Save Providers</button></div></div>
+
+<div class="view" id="v-content"><h2>Content Editor</h2><p class="muted">Edits apply to the live preview immediately (stored in this browser). Production publishing writes to the database with version history.</p>
+<div class="card" style="margin-top:16px"><div class="field"><label class="f">Hero headline</label><input class="input" id="c-hero-title"></div>
+<div class="field"><label class="f">Hero subtext</label><textarea class="input" id="c-hero-sub" rows="3"></textarea></div>
+<button class="btn sm" id="c-save">Publish to Preview</button></div></div>
+
+<div class="view" id="v-moderation"><h2>Moderation</h2><p class="muted">Community messages stored in this browser. Production moderation restricts private-conversation access to reported cases with audit logging.</p>
+<div class="card" style="margin-top:16px"><div id="mod-list"></div></div></div>
+
+<div class="view" id="v-settings"><h2>Settings</h2><div class="card" style="margin-top:16px">
+<div class="field"><label class="f">WhatsApp number (international, digits only)</label><input class="input" id="s-wa"></div>
+<div class="field"><label class="f">WhatsApp default message</label><input class="input" id="s-wa-msg"></div>
+<button class="btn sm" id="s-save">Save Settings</button></div></div>
+
+<div class="view" id="v-backup"><h2>Backup &amp; Restore</h2><div class="card" style="margin-top:16px">
+<p>Export all preview data (enquiries, users, settings, content) as JSON, or restore from a previous export.</p>
+<p style="margin-top:14px"><button class="btn sm" id="b-export">Export Backup</button>
+<label class="btn sm ghost">Import Backup<input type="file" id="b-import" accept="application/json" class="hidden"></label></p></div></div>
+</main></div>
+<div class="toast" id="toast"></div>
+<script src="../assets/data.js?v=1"></script>
+<script>
+function g(k,f){try{var v=localStorage.getItem("nx_"+k);return v?JSON.parse(v):f}catch(e){return f}}
+function s(k,v){localStorage.setItem("nx_"+k,JSON.stringify(v))}
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2800)}
+var INT=[["Image Generation","AI_IMAGE"],["Background Removal","BG_REMOVE"],["Image Upscaler","UPSCALER"],["Text AI","AI_TEXT"],["SMS OTP","SMS"],["Payments","STRIPE"],["Database (Supabase)","SUPABASE"]];
+function renderInt(){var saved=g("integrations",{});document.getElementById("int-rows").innerHTML=INT.map(function(x){return '<div class="kv"><span><b>'+x[0]+'</b><br><input class="input" style="margin-top:6px;max-width:280px" data-int="'+x[1]+'" placeholder="Provider name" value="'+esc(saved[x[1]]||"")+'"></span><span class="pill amber">Not connected</span></div>'}).join("");document.getElementById("int-status").innerHTML=INT.map(function(x){return '<div class="kv"><span>'+x[0]+'</span><span class="pill amber">Not connected</span></div>'}).join("")}
+function render(){var enq=g("enquiries",[]),users=g("users",[]),dl=g("downloads",[]),tasks=g("taskApps",[]);
+document.getElementById("st-enq").textContent=enq.length;document.getElementById("st-users").textContent=users.length;
+document.getElementById("st-dl").textContent=dl.length;document.getElementById("st-tasks").textContent=tasks.length;
+document.getElementById("enq-rows").innerHTML=enq.length?enq.map(function(e){return "<tr><td>"+esc((e.at||"").slice(0,10))+"</td><td>"+esc(e.name)+"</td><td>"+esc(e.email)+"</td><td>"+esc(e.service)+"</td><td>"+esc(e.message)+"</td></tr>"}).join(""):'<tr><td colspan="5">No enquiries yet.</td></tr>';
+document.getElementById("user-rows").innerHTML=users.length?users.map(function(u){return "<tr><td>"+esc(u.name)+"</td><td>"+esc(u.username)+"</td><td>"+esc(u.email)+"</td><td>"+esc(u.type)+"</td></tr>"}).join(""):'<tr><td colspan="4">No local users yet.</td></tr>';
+var D=(typeof NEXORA_DATA!=="undefined")?NEXORA_DATA:{};
+document.getElementById("res-list").innerHTML=(D.resources||[]).map(function(r){return '<div class="kv"><span>'+esc(r.title)+'</span><span class="pill">'+esc(r.type)+'</span></div>'}).join("");
+var chat=g("chat",[]);document.getElementById("mod-list").innerHTML=chat.length?chat.map(function(m){return '<div class="kv"><span><b>'+esc(m.from)+'</b> — '+esc(m.text)+'</span><span class="small muted">'+esc(new Date(m.at).toLocaleString())+'</span></div>'}).join(""):"<p>No messages yet.</p>";
+var c=g("content",{});document.getElementById("c-hero-title").value=c["hero-title"]||"";document.getElementById("c-hero-sub").value=c["hero-sub"]||"";
+var st=g("settings",{whatsapp:"971582145708",waMsg:"Hello Creative Hub, I need design help."});document.getElementById("s-wa").value=st.whatsapp;document.getElementById("s-wa-msg").value=st.waMsg;
+renderInt()}
+document.querySelectorAll("[data-view]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();document.querySelectorAll("[data-view]").forEach(function(x){x.classList.remove("on")});a.classList.add("on");document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on")});document.getElementById("v-"+a.getAttribute("data-view")).classList.add("on")})});
+document.getElementById("login-form").addEventListener("submit",function(e){e.preventDefault();if(document.getElementById("pw").value==="admin1234"){sessionStorage.setItem("nx_admin","1");document.getElementById("login").classList.add("hidden");document.getElementById("panel").classList.remove("hidden");render()}else{document.getElementById("login-err").textContent="Wrong password."}});
+if(sessionStorage.getItem("nx_admin")==="1"){document.getElementById("login").classList.add("hidden");document.getElementById("panel").classList.remove("hidden");render()}
+document.getElementById("int-save").addEventListener("click",function(){var o={};document.querySelectorAll("[data-int]").forEach(function(i){o[i.getAttribute("data-int")]=i.value});s("integrations",o);toast("Providers saved. Add keys in server env to activate.")});
+document.getElementById("c-save").addEventListener("click",function(){var c=g("content",{});c["hero-title"]=document.getElementById("c-hero-title").value;c["hero-sub"]=document.getElementById("c-hero-sub").value;s("content",c);toast("Published to preview")});
+document.getElementById("s-save").addEventListener("click",function(){s("settings",{whatsapp:document.getElementById("s-wa").value.replace(/[^0-9]/g,""),waMsg:document.getElementById("s-wa-msg").value});toast("Settings saved")});
+document.getElementById("b-export").addEventListener("click",function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf("nx_")===0)o[k]=localStorage.getItem(k)}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:"application/json"}));a.download="creative-hub-backup.json";a.click()});
+document.getElementById("b-import").addEventListener("change",function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);Object.keys(o).forEach(function(k){if(k.indexOf("nx_")===0)localStorage.setItem(k,o[k])});render();toast("Backup restored")})});
+</script></body></html>

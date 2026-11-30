@@ -1,0 +1,636 @@
+#!/usr/bin/env python3
+"""Generate Creative Hub static pages with shared header/footer. Run: python3 build.py"""
+import json, re, os, subprocess
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+_dump = subprocess.run(
+    ["node", "-e", "const fs=require('fs');const src=fs.readFileSync(process.argv[1],'utf8');const expr=src.slice(src.indexOf('=')+1).trim().replace(/;$/,'');console.log(JSON.stringify(eval('('+expr+')')))",
+     os.path.join(ROOT, "assets/data.js")], capture_output=True, text=True, check=True)
+D = json.loads(_dump.stdout)
+
+FONTS = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800"
+         "&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800"
+         "&family=Playfair+Display:wght@600;700&family=Poppins:wght@500;600;700"
+         "&family=Montserrat:wght@600;700;800&family=Oswald:wght@500;600"
+         "&family=Pacifico&family=Cormorant+Garamond:wght@600&family=Amiri"
+         "&family=Gulzar&family=Bebas+Neue&family=Dancing+Script:wght@600&display=swap")
+
+NAV = [("Home","index.html"),("Services","services.html"),("Portfolio","portfolio.html"),
+       ("AI Studio","studio.html"),("Library","library.html"),("Fonts","fonts.html"),
+       ("Builders","builders.html"),("Marketplace","marketplace.html"),("Community","community.html"),
+       ("Earn & Grow","earn.html"),("Blog","blog.html"),("Contact","contact.html")]
+FULL_NAV = NAV + [("About Us","about.html"),("Referral & Rewards","rewards.html"),
+                  ("Legal & Policies","legal.html"),("Login / Register","login.html")]
+
+def header(active, title, desc, extra=""):
+    links = "".join(f'<a href="{u}" class="{"active" if u==active else ""}">{n}</a>' for n,u in NAV)
+    drawer = "".join(f'<a href="{u}">{n}</a>' for n,u in FULL_NAV)
+    return f"""<!DOCTYPE html>
+<html lang="en" data-theme="light"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} — Creative Hub</title><meta name="description" content="{desc}">
+<meta property="og:title" content="{title} — Creative Hub"><meta property="og:description" content="{desc}">
+<meta property="og:type" content="website"><link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{FONTS}" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1">{extra}</head><body>
+<div class="topbar"><div class="wrap"><span>AI-Powered Graphic Designer Digital Hub</span><span><a href="studio.html">Try the AI Studio</a> · <a href="earn.html">Earn &amp; Grow</a></span></div></div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="logo-mark">C</span><span>CREATIVE HUB<small>CREATIVE HUB</small></span></a>
+<nav class="nav-links">{links}</nav>
+<div class="nav-cta">
+<div class="searchbar"><span class="si">⌕</span><input type="search" placeholder="Search tools, fonts, templates…" aria-label="Search"><div class="search-results"></div></div>
+<button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">◐</button>
+<a class="btn sm" href="login.html">Login</a>
+<button class="icon-btn burger" data-drawer-open aria-label="Menu">☰</button>
+</div></div></header>
+<div class="drawer" id="drawer"><div class="drawer-bg" data-drawer-close></div><div class="drawer-panel">
+<div class="between"><b>Menu</b><button class="icon-btn" data-drawer-close>✕</button></div>
+<div style="margin-top:14px">{drawer}</div>
+<p style="margin-top:18px"><a class="btn block" href="login.html">Login / Register</a></p>
+</div></div>
+"""
+
+def footer():
+    cols = {
+      "Platform": [("AI Creative Studio","studio.html"),("PNG & Vector Library","library.html"),("Free Fonts","fonts.html"),("CV Builder","builders.html"),("Website Builder","builders.html#website")],
+      "Company": [("About Us","about.html"),("Services","services.html"),("Portfolio","portfolio.html"),("Blog & Tutorials","blog.html"),("Contact Us","contact.html")],
+      "Community": [("Marketplace","marketplace.html"),("Community","community.html"),("Earn & Grow","earn.html"),("Referral & Rewards","rewards.html"),("Login / Register","login.html")],
+    }
+    colhtml = "".join("<div><h4>"+k+"</h4>"+"".join(f'<a href="{u}">{n}</a>' for n,u in v)+"</div>" for k,v in cols.items())
+    return f"""<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="index.html" style="color:#fff"><span class="logo-mark">C</span><span>CREATIVE HUB<small style="color:#9aa1cf">CREATIVE HUB</small></span></a>
+<p style="margin-top:14px;font-size:14px">Create designs, access resources, generate websites, build portfolios, find projects and grow — all from one professional platform.</p></div>
+{colhtml}
+<div><h4>Newsletter</h4><p style="font-size:14px;margin-bottom:12px">Design tips, new resources and earning opportunities.</p>
+<form class="news" data-store="newsletter" data-done="Subscribed. Welcome to Creative Hub!"><input type="email" name="email" required placeholder="Your email"><button class="btn sm" type="submit">Join</button></form>
+<p style="margin-top:14px;font-size:14px"><a data-wa href="#" target="_blank" rel="noopener">WhatsApp us</a></p></div>
+</div>
+<div class="foot-bottom"><span>© 2026 Creative Hub Creative Hub. Sample demo content is labelled where used.</span>
+<span><a href="legal.html" style="display:inline">Privacy</a> · <a href="legal.html" style="display:inline">Terms</a> · <a href="legal.html" style="display:inline">Licensing</a></span></div>
+</div></footer>
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
+<nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
+<script src="assets/data.js?v=1"></script><script src="assets/app.js?v=1"></script>
+<script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
+</body></html>"""
+
+def page(active, title, desc, body, extra=""):
+    return header(active, title, desc, extra) + body + footer()
+
+def phead(eyebrow, h1, p):
+    return f'<section class="page-hero"><div class="wrap"><span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p>{p}</p></div></section>'
+
+def service_card(s):
+    return f'<div class="card reveal"><div class="ic">{s["icon"]}</div><h3>{s["name"]}</h3><p>{s["desc"]}</p><div class="between" style="margin-top:16px"><b>{s["price"]}</b><button class="btn sm ghost" data-quote="{s["name"]}">Get Quote</button></div></div>'
+
+def resource_card(r):
+    return f'''<div class="card reveal" data-cat="{r["cat"]}" data-type="{r["type"]}" data-search-item>
+<div class="art" style="background:{r["grad"]}"><span>{r["title"]}</span></div>
+<div class="between"><span class="pill">{r["type"]}</span><span class="small muted">{r["cat"]}</span></div>
+<h3 style="margin-top:10px">{r["title"]}</h3>
+<div class="meta"><span>{r["format"]}</span><span>{r["size"]}</span><span>{r["licence"]}</span></div>
+<div class="chips"><button class="btn sm" data-dl-svg="{r["title"]}" data-grad="{r["grad"]}">SVG</button>
+<button class="btn sm ghost" data-dl-png="{r["title"]}" data-grad="{r["grad"]}">PNG</button>
+<button class="btn sm ghost" data-fav="{r["title"]}">♡ Save</button></div></div>'''
+
+def project_card(p, i):
+    return f'''<div class="card reveal" data-cat="{p["cat"]}" data-search-item>
+<div class="art" style="background:{p["grad"]}"><span>{p["title"]}</span></div>
+<span class="pill">{p["cat"]}</span><h3 style="margin-top:10px">{p["title"]}</h3><p>{p["desc"]}</p>
+<p style="margin-top:14px"><button class="btn sm ghost" data-project="{i}">View Project</button></p></div>'''
+
+def designer_card(d):
+    ini = "".join(w[0] for w in d["name"].split()[:2])
+    skills = "".join(f'<span class="pill grey">{s}</span>' for s in d["skills"])
+    return f'''<div class="card reveal"><div class="row"><div class="avatar">{ini}</div><div><h3 style="margin:0">{d["name"]}</h3><p class="small muted">{d["role"]}</p></div></div>
+<div class="stars" style="margin:12px 0">{"★"*d["rating"]}{"☆"*(5-d["rating"])} <span class="muted small">· {d["jobs"]} jobs done</span></div>
+<div class="chips">{skills}</div><div class="between" style="margin-top:16px"><b>{d["rate"]}</b><a class="btn sm ghost" href="marketplace.html">View Profile</a></div></div>'''
+
+# ---------------- HOME ----------------
+svc6 = "".join(service_card(s) for s in D["services"][:6])
+res4 = "".join(resource_card(r) for r in D["resources"][:4])
+proj3 = "".join(project_card(p, i) for i, p in enumerate(D["portfolio"][:3]))
+des4 = "".join(designer_card(d) for d in D["designers"])
+testi = "".join(f'<div class="card reveal"><div class="stars">★★★★★</div><p style="margin:12px 0">“{t["text"]}”</p><b>{t["name"]}</b><p class="small muted">{t["role"]}</p></div>' for t in D["testimonials"])
+tasks2 = "".join(f'<div class="card reveal"><span class="pill">{t["cat"]}</span><h3 style="margin-top:10px">{t["title"]}</h3><div class="meta"><span>Reward: {t["reward"]}</span><span>{t["slots"]} slots</span><span>Deadline: {t["deadline"]}</span></div><a class="btn sm" href="earn.html">Apply</a></div>' for t in D["tasks"][:2])
+tools = [("✦","AI Image Tools","Generate & enhance visuals","studio.html"),("⬣","Logo Maker","Instant logo concepts","studio.html#logo"),("▤","CV Builder","Professional CVs in minutes","builders.html"),("⬔","Website Builder","Generate & export ZIP","builders.html#website"),("▦","PNG Library","Transparent design assets","library.html"),("Aa","Free Fonts","Preview & download fonts","fonts.html"),("◎","Earn & Grow","Tasks & opportunities","earn.html"),("⬢","Marketplace","Find designers & jobs","marketplace.html")]
+toolcards = "".join(f'<a class="card reveal" href="{u}"><div class="ic">{i}</div><h3>{n}</h3><p>{d}</p></a>' for i,n,d,u in tools)
+
+home_body = f"""
+<section class="hero"><div class="wrap">
+<div><span class="eyebrow">Everything Creators Need, In One Place</span>
+<h1 data-cnt="hero-title">Create. Design. <span class="grad-text">Connect. Grow.</span></h1>
+<p class="lead" data-cnt="hero-sub">A premium digital home for graphic designers, freelancers and businesses — AI creative tools, design resources, portfolio and website builders, a marketplace and genuine earning opportunities.</p>
+<form class="hero-search" id="hero-search-form"><input id="hero-q" placeholder="Search logos, fonts, templates, tools…"><button class="btn" type="submit">Search</button></form>
+<div class="hero-cta" style="margin-top:18px"><a class="btn" href="studio.html">Open AI Studio</a><a class="btn ghost" href="library.html">Browse Resources</a></div>
+<div class="hero-stats"><div><b><span data-count="12000" data-suffix="+">0</span></b><span>Design resources</span></div><div><b><span data-count="850" data-suffix="+">0</span></b><span>Designers</span></div><div><b><span data-count="40" data-suffix="+">0</span></b><span>Creative tools</span></div><div><b><span data-count="98" data-suffix="%">0</span></b><span>Happy clients</span></div></div>
+</div>
+<div class="mock reveal"><div class="mock-head"><i></i><i></i><i></i></div>
+<div class="mock-art">AI Creative Studio</div>
+<div class="mock-grid">
+<div class="mock-card"><h4>Logo Maker</h4><p>Concepts in seconds</p><div class="mock-bar"><i style="width:86%"></i></div></div>
+<div class="mock-card"><h4>CV Builder</h4><p>Print-ready documents</p><div class="mock-bar"><i style="width:72%"></i></div></div>
+<div class="mock-card"><h4>Website Generator</h4><p>Export a real ZIP</p><div class="mock-bar"><i style="width:64%"></i></div></div>
+<div class="mock-card"><h4>Earn &amp; Grow</h4><p>Tasks &amp; rewards</p><div class="mock-bar"><i style="width:78%"></i></div></div>
+</div></div>
+</div><div class="marquee"><div><span>LOGO DESIGN</span><span>BRANDING</span><span>AI STUDIO</span><span>PNG LIBRARY</span><span>FREE FONTS</span><span>CV BUILDER</span><span>WEBSITE GENERATOR</span><span>MARKETPLACE</span><span>EARN &amp; GROW</span><span>LOGO DESIGN</span><span>BRANDING</span><span>AI STUDIO</span><span>PNG LIBRARY</span><span>FREE FONTS</span><span>CV BUILDER</span><span>WEBSITE GENERATOR</span><span>MARKETPLACE</span><span>EARN &amp; GROW</span></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">AI Tool Shortcuts</span><h2>Everything a designer needs, <span class="grad-text">one click away</span></h2><p>Working tools you can use right now — no fake buttons, no simulated results.</p></div>
+<div class="grid g4">{toolcards}</div></div></section>
+
+<section class="sec" style="background:var(--surface2)"><div class="wrap"><div class="sec-head"><span class="eyebrow">Design Agency</span><h2>Professional graphic design services</h2><p>From logos to billboards — agency-quality design with clear pricing.</p></div>
+<div class="grid g3">{svc6}</div><p class="center" style="margin-top:28px"><a class="btn" href="services.html">All Services</a></p></div></section>
+
+<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Resource Library</span><h2>Featured design resources</h2><p>PNGs, vectors and templates with real downloads. Sample assets are labelled; licensed uploads are managed in the admin panel.</p></div>
+<div class="grid g4">{res4}</div><p class="center" style="margin-top:28px"><a class="btn ghost" href="library.html">Open Full Library</a></p></div></section>
+
+<section class="sec" style="background:var(--surface2)"><div class="wrap"><div class="sec-head"><span class="eyebrow">Portfolio</span><h2>Trending projects</h2><p>Recent work from the Creative Hub studio and community designers.</p></div>
+<div class="grid g3">{proj3}</div></div></section>
+
+<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Featured Designers</span><h2>Meet the creators</h2><p>Hire verified designers or join the marketplace and find clients.</p></div>
+<div class="grid g4">{des4}</div></div></section>
+
+<section class="sec" style="background:var(--surface2)"><div class="wrap"><div class="sec-head"><span class="eyebrow">Earn &amp; Grow</span><h2>Earning opportunities</h2><p>Genuine tasks with clear rewards. Points are loyalty rewards, not cash — see the earning disclaimer.</p></div>
+<div class="grid g2">{tasks2}</div><p class="center" style="margin-top:28px"><a class="btn" href="earn.html">View All Tasks</a></p></div></section>
+
+<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Testimonials</span><h2>What clients say</h2><p>Sample testimonials shown for layout — replace with real reviews before public launch.</p></div>
+<div class="grid g3">{testi}</div></div></section>
+
+<section class="sec"><div class="wrap"><div class="card" style="background:linear-gradient(135deg,#101426,#25204A);color:#fff;text-align:center;padding:48px 28px">
+<h2 style="font-size:32px">Build your portfolio website today</h2><p style="color:#c9cdea;margin:12px auto 22px;max-width:520px">Use the Creative Hub builders to create a professional CV and a complete website — then export it as a real ZIP file.</p>
+<a class="btn" href="builders.html">Start Building</a></div></div></section>
+"""
+
+# ---------------- ABOUT ----------------
+about_body = phead("About Us","One hub for the whole creative journey","Creative Hub brings an agency, an AI studio, resource libraries, builders, a marketplace and an earning centre into a single professional platform.") + f"""
+<section class="sec"><div class="wrap"><div class="grid g3">
+<div class="card reveal"><div class="ic">◆</div><h3>Our Mission</h3><p>Give every designer and small business the tools, resources and opportunities that used to require a full agency team.</p></div>
+<div class="card reveal"><div class="ic">⬣</div><h3>Honest Tools</h3><p>Every feature either works or clearly shows its integration status. We never fake AI results, earnings or payments.</p></div>
+<div class="card reveal"><div class="ic">◎</div><h3>Grow Together</h3><p>Designers find clients, clients find designers, and the community learns and earns together.</p></div>
+</div>
+<div class="grid g4" style="margin-top:22px">
+<div class="card stat center"><b><span data-count="12000" data-suffix="+">0</span></b><span class="muted">Resources</span></div>
+<div class="card stat center"><b><span data-count="850" data-suffix="+">0</span></b><span class="muted">Designers</span></div>
+<div class="card stat center"><b><span data-count="3200" data-suffix="+">0</span></b><span class="muted">Projects delivered</span></div>
+<div class="card stat center"><b><span data-count="40" data-suffix="+">0</span></b><span class="muted">Creative tools</span></div>
+</div></div></section>
+<section class="sec" style="background:var(--surface2)"><div class="wrap"><div class="sec-head"><span class="eyebrow">Our Team</span><h2>Featured designers</h2></div><div class="grid g4">{des4}</div></div></section>
+"""
+
+# ---------------- SERVICES ----------------
+svc_all = "".join(service_card(s) for s in D["services"])
+services_body = phead("Services","Professional graphic design agency","Logo, branding, print, packaging, web and motion — with clear starting prices and print-ready delivery.") + f"""
+<section class="sec"><div class="wrap"><div class="grid g3">{svc_all}</div>
+<div class="sec-head" style="margin-top:64px"><span class="eyebrow">Process</span><h2>How it works</h2></div>
+<div class="grid g4">
+<div class="card reveal"><div class="ic">1</div><h3>Brief</h3><p>Tell us about your project through the quote form or WhatsApp.</p></div>
+<div class="card reveal"><div class="ic">2</div><h3>Concepts</h3><p>We prepare design directions for your review.</p></div>
+<div class="card reveal"><div class="ic">3</div><h3>Refine</h3><p>Your feedback shapes the final design.</p></div>
+<div class="card reveal"><div class="ic">4</div><h3>Deliver</h3><p>Print-ready and web-ready files, organised and complete.</p></div>
+</div><p class="center" style="margin-top:30px"><a class="btn" href="contact.html">Request a Quotation</a></p></div></section>
+"""
+
+# ---------------- PORTFOLIO ----------------
+cats = ["All"] + sorted(set(p["cat"] for p in D["portfolio"]))
+chips = "".join(f'<button class="chip{" on" if c=="All" else ""}" data-filter="{c}">{c}</button>' for c in cats)
+proj_all = "".join(project_card(p, i) for i, p in enumerate(D["portfolio"]))
+portfolio_body = phead("Portfolio","Work that speaks for itself","Branding, packaging, print, web and advertising projects. Sample projects are labelled.") + f"""
+<section class="sec"><div class="wrap"><div data-filter-scope>
+<div class="toolbar"><div class="chips">{chips}</div><div class="grow"></div><input class="input" style="max-width:280px" placeholder="Search projects…" data-live-search></div>
+<div class="grid g3" data-search-scope>{proj_all}</div></div></div></section>
+"""
+
+# ---------------- STUDIO ----------------
+studio_body = phead("AI Creative Studio","Creative tools that actually work","Browser-powered tools run instantly. Cloud AI services show their real integration status — connect providers in the admin panel.") + """
+<section class="sec"><div class="wrap"><div data-tabs>
+<div class="tabs"><button class="tab on">Image Tools</button><button class="tab">Logo Maker</button><button class="tab">Content Generator</button><button class="tab">Attention Heatmap</button><button class="tab">More Tools</button><button class="tab">AI Integrations</button></div>
+
+<div class="panel on"><div class="tool-grid">
+<div class="work"><h3>Image Compressor &amp; Converter</h3><p class="muted small">Resize, compress and convert JPG/PNG/WebP — processed locally in your browser.</p>
+<div class="field" style="margin-top:14px"><label class="f">Upload image</label><input class="input" type="file" id="img-file" accept="image/*"></div>
+<div class="field"><label class="f">Max width (px)</label><input class="input" type="number" id="img-w" value="1200"></div>
+<div class="field"><label class="f">Output format</label><select class="input" id="img-fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+<div class="field"><label class="f">Quality (JPG/WebP)</label><input class="input" type="range" id="img-q" min="0.3" max="1" step="0.05" value="0.9"></div>
+<div class="chips"><button class="btn sm ghost" id="img-apply">Apply Size</button><button class="btn sm" id="img-dl">Download</button></div>
+<p class="small muted" id="img-info" style="margin-top:10px"></p></div>
+<div class="work"><h3>Preview</h3><canvas class="preview" id="img-canvas" width="640" height="400"></canvas></div>
+</div></div>
+
+<div class="panel" id="logo"><div class="tool-grid">
+<div class="work"><h3>Logo Maker</h3><p class="muted small">Template-based logo generator with real SVG export. AI logo concepts activate when an AI provider is connected.</p>
+<div class="field" style="margin-top:14px"><label class="f">Business name</label><input class="input" id="logo-name" value="Creative Hub"></div>
+<div class="field"><label class="f">Mark style</label><select class="input" id="logo-style"><option value="rounded">Rounded square</option><option value="circle">Circle</option><option value="hex">Hexagon</option></select></div>
+<div class="field"><label class="f">Gradient colours</label><div class="row"><input type="color" id="logo-c1" value="#7047EB"><input type="color" id="logo-c2" value="#19C8D8"></div></div>
+<div class="chips"><button class="btn sm" id="logo-gen">Generate Logo</button><button class="btn sm ghost hidden" id="logo-dl">Download SVG</button></div></div>
+<div class="work"><h3>Concept</h3><div id="logo-out" class="drop">Your logo will appear here</div></div>
+</div></div>
+
+<div class="panel"><div class="tool-grid">
+<div class="work"><h3>Content Generator</h3><p class="muted small">Instant template-based copy. Full AI writing activates with a connected AI provider.</p>
+<div class="field" style="margin-top:14px"><label class="f">Topic / product</label><input class="input" id="cg-topic" placeholder="e.g. Aurora Coffee"></div>
+<div class="field"><label class="f">Content type</label><select class="input" id="cg-type"><option value="caption">Social media captions</option><option value="headline">Headlines</option><option value="description">Business description</option><option value="hashtags">Hashtags</option></select></div>
+<button class="btn sm" id="cg-gen">Generate</button></div>
+<div class="work"><h3>Results</h3><div id="cg-out"><p class="muted">Generated copy will appear here.</p></div></div>
+</div></div>
+
+<div class="panel"><div class="tool-grid">
+<div class="work"><h3>Attention Heatmap</h3><p class="muted small">Upload a design to preview predicted attention hotspots. This is an AI-style prediction from colour/saturation analysis — not real eye-tracking.</p>
+<div class="field" style="margin-top:14px"><label class="f">Upload design</label><input class="input" type="file" id="hm-file" accept="image/*"></div>
+<p class="small" id="hm-tip"></p></div>
+<div class="work"><h3>Heatmap preview</h3><canvas class="preview" id="hm-canvas" width="520" height="340"></canvas></div>
+</div></div>
+
+<div class="panel"><div class="grid g2">
+<div class="work"><h3>Colour Palette Generator</h3><p class="muted small">Click any colour to copy its hex code.</p><div class="palette" id="palette" style="margin:14px 0"></div><button class="btn sm" id="palette-gen">New Palette</button></div>
+<div class="work"><h3>QR Code Generator</h3><div class="field" style="margin-top:12px"><label class="f">Text or URL</label><input class="input" id="qr-text" placeholder="https://your-link.com"></div><div class="chips"><button class="btn sm" id="qr-gen">Generate QR</button><button class="btn sm ghost hidden" id="qr-dl">Download SVG</button></div><div id="qr-out" style="margin-top:14px"></div></div>
+<div class="work"><h3>DPI &amp; Print Size Calculator</h3><div class="grid g3" style="gap:10px;margin-top:12px"><div><label class="f">Width (in)</label><input class="input" type="number" id="dpi-w" value="8.5"></div><div><label class="f">Height (in)</label><input class="input" type="number" id="dpi-h" value="11"></div><div><label class="f">DPI</label><input class="input" type="number" id="dpi-d" value="300"></div></div><button class="btn sm" id="dpi-calc" style="margin-top:12px">Calculate</button><p id="dpi-out" style="margin-top:10px"></p></div>
+<div class="work"><h3>RGB → CMYK Reference</h3><div class="field" style="margin-top:12px"><label class="f">Hex colour</label><input class="input" id="cmyk-hex" value="#7047EB"></div><button class="btn sm" id="cmyk-calc">Convert</button><p id="cmyk-out" style="margin-top:10px"></p></div>
+<div class="work"><h3>Font Pairing</h3><p style="font-family:'Playfair Display',serif;font-size:28px;margin-top:10px">Playfair Display</p><p class="muted">paired with Inter for clean body text — elegant headlines, readable paragraphs.</p><p style="font-family:'Bebas Neue',sans-serif;font-size:30px;margin-top:14px">BEBAS NEUE</p><p class="muted">paired with Manrope — bold posters with modern support text.</p></div>
+<div class="work"><h3>AI Prompt Library</h3><p class="muted small">Tap to copy a ready prompt.</p>
+<p style="margin-top:12px"><button class="btn sm ghost" data-prompt="Premium logo for a coffee brand, minimal geometric mark, deep indigo and gold, flat vector style, white background">Logo prompt</button>
+<button class="btn sm ghost" data-prompt="Luxury skincare product photo on soft gradient background, studio lighting, ultra clean, premium advertising style">Product photo prompt</button>
+<button class="btn sm ghost" data-prompt="Modern SaaS dashboard UI, glassmorphism cards, purple and cyan gradients, clean typography, dark navy background">UI prompt</button></p></div>
+</div></div>
+
+<div class="panel"><div class="notice warn" style="margin-bottom:20px"><b>Integration status:</b> cloud AI providers are not connected yet, so these tools do not pretend to generate results. Connect a provider in the <a href="admin/admin.html" style="text-decoration:underline">admin panel</a> to activate them with credit tracking.</div>
+<div class="grid g3">
+<div class="card"><div class="ic">✦</div><h3>AI Image Generator</h3><p>Text-to-image and image-to-image with style presets and history.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
+<div class="card"><div class="ic">⬔</div><h3>Background Remover</h3><p>Transparent PNG output with before/after preview.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
+<div class="card"><div class="ic">⬢</div><h3>Image Upscaler</h3><p>2× and 4× enhancement with detail recovery.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
+</div>
+<div class="card" style="margin-top:20px"><h3>AI Credits</h3><p>When a provider is connected, usage is metered per tool. Plans: Starter 50 credits · Creator 250 · Professional 1,000 · Elite unlimited fair-use. Admins control pricing and per-user limits.</p></div>
+</div>
+
+</div></div></section>
+"""
+
+# ---------------- LIBRARY ----------------
+res_all = "".join(resource_card(r) for r in D["resources"])
+lib_body = phead("Resource Library","PNG, vector & template library","Search and filter design resources with real SVG/PNG downloads. Sample assets are labelled with their licence status.") + f"""
+<section class="sec"><div class="wrap"><div data-filter-scope data-search-scope>
+<div class="toolbar"><div class="chips">
+<button class="chip on" data-filter="All">All</button><button class="chip" data-filter="PNG">PNG</button><button class="chip" data-filter="Vector">Vector</button><button class="chip" data-filter="Template">Templates</button>
+</div><div class="grow"></div><input class="input" style="max-width:300px" placeholder="Search resources…" data-live-search></div>
+<div class="grid g3">{res_all}</div>
+<div class="notice" style="margin-top:26px"><b>Licensing:</b> downloads on this demo build are Creative Hub-generated sample assets. Production uploads keep licence and source records per asset in the admin panel, and downloads follow each asset's licence.</div>
+</div></div></section>
+"""
+
+# ---------------- FONTS ----------------
+def font_card(f):
+    slug = f["name"].replace(" ", "+")
+    return f'''<div class="font-card reveal" data-cat="{f["cat"]}" data-search-item>
+<div class="between"><b>{f["name"]}</b><span class="pill">{f["cat"]}</span></div>
+<div class="font-prev" style="font-family:{f["family"]}">Creative Hub Creative</div>
+<p class="small muted">{f["licence"]} · via Google Fonts</p>
+<p style="margin-top:12px"><a class="btn sm ghost" href="https://fonts.google.com/specimen/{slug}" target="_blank" rel="noopener">Download Font</a>
+<button class="btn sm ghost" data-fav="{f["name"]} font">♡ Save</button></p></div>'''
+font_cards = "".join(font_card(f) for f in D["fonts"])
+fonts_body = phead("Free Fonts","Typography library","Preview fonts with your own text. Every font lists its licence — commercial use follows the font's own licence terms.") + f"""
+<section class="sec"><div class="wrap"><div data-search-scope>
+<div class="toolbar"><input class="input grow" id="font-text" placeholder="Type your preview text…" value="Creative Hub Creative">
+<input class="input" type="range" id="font-size" min="18" max="64" value="34" style="max-width:200px">
+<input class="input" style="max-width:260px" placeholder="Search fonts…" data-live-search></div>
+<div class="grid g3">{font_cards}</div>
+<div class="notice" style="margin-top:26px"><b>Licence note:</b> fonts above are served by Google Fonts under their listed open licences. Always confirm the licence on the font page before commercial use.</div>
+</div></div></section>
+"""
+
+# ---------------- BUILDERS ----------------
+builders_body = phead("Builders","CV, portfolio & website builders","Create a professional CV with print/PDF output, or generate a complete website and export it as a real ZIP file.") + """
+<section class="sec"><div class="wrap"><div data-tabs>
+<div class="tabs"><button class="tab on">CV &amp; Portfolio Builder</button><button class="tab">AI Website Builder</button></div>
+
+<div class="panel on"><div class="tool-grid">
+<form class="work" id="cv-form"><h3>Your details</h3><p class="muted small">Only information you enter is used — nothing is invented. Missing fields are flagged in the preview.</p>
+<div class="field" style="margin-top:14px"><label class="f">Full name</label><input class="input" id="cv-name" placeholder="e.g. Syed Mahmood Shah"></div>
+<div class="field"><label class="f">Profession / title</label><input class="input" id="cv-role" placeholder="e.g. Graphic Designer"></div>
+<div class="field"><label class="f">Contact line</label><input class="input" id="cv-contact" placeholder="email · phone · city"></div>
+<div class="field"><label class="f">Summary</label><textarea class="input" id="cv-summary" rows="3" placeholder="Short professional summary"></textarea></div>
+<div class="field"><label class="f">Experience</label><textarea class="input" id="cv-exp" rows="4" placeholder="Role — Company — Years"></textarea></div>
+<div class="field"><label class="f">Education</label><input class="input" id="cv-edu" placeholder="Degree — Institute"></div>
+<div class="field"><label class="f">Skills (comma separated)</label><input class="input" id="cv-skills" placeholder="Logo Design, Branding, Photoshop"></div>
+<div class="chips"><button class="btn sm" type="button" id="cv-print">Print / Save PDF</button><button class="btn sm ghost" type="button" id="cv-dl">Download HTML</button></div>
+</form>
+<div><div class="cv-sheet" id="cv-sheet"></div></div>
+</div></div>
+
+<div class="panel" id="website"><div class="tool-grid">
+<form class="work" id="wb-form"><h3>Business details</h3><p class="muted small">The builder assembles a responsive website from your details and exports a genuine ZIP with HTML, CSS, JS and a README.</p>
+<div class="field" style="margin-top:14px"><label class="f">Business name</label><input class="input" id="wb-name" value="My Business"></div>
+<div class="field"><label class="f">Headline</label><input class="input" id="wb-tag" value="Welcome to our studio"></div>
+<div class="field"><label class="f">About text</label><textarea class="input" id="wb-about" rows="3">We help brands grow with professional design and reliable service.</textarea></div>
+<div class="field"><label class="f">Services (one per line)</label><textarea class="input" id="wb-services" rows="4">Logo Design
+Brand Identity
+Social Media Design</textarea></div>
+<div class="field"><label class="f">Contact</label><input class="input" id="wb-contact" value="hello@example.com"></div>
+<div class="field"><label class="f">Brand colour</label><input type="color" id="wb-color" value="#7047EB"></div>
+<button class="btn" type="button" id="wb-zip">Download Website ZIP</button>
+</form>
+<div class="work"><h3>Live preview</h3><div id="wb-preview"></div></div>
+</div></div>
+
+</div></div></section>
+"""
+
+# ---------------- MARKETPLACE ----------------
+def job_card(j):
+    pill = "green" if j["status"]=="Open" else "amber"
+    return f'''<div class="card reveal" data-cat="{j["cat"]}" data-search-item><div class="between"><h3>{j["title"]}</h3><span class="pill {pill}">{j["status"]}</span></div>
+<p>{j["desc"]}</p><div class="meta"><span>{j["cat"]}</span><span>Budget: {j["budget"]}</span></div>
+<button class="btn sm ghost" data-proposal="{j["title"]}">Send Proposal</button></div>'''
+job_cards = "".join(job_card(j) for j in D["jobs"])
+market_body = phead("Design Marketplace","Designers meet clients","Public designer profiles, project listings and proposals. Payments activate only through a compliant provider — never simulated escrow.") + f"""
+<section class="sec"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Designers</span><h2>Featured designers</h2></div>
+<div class="grid g4">{des4}</div>
+<div class="sec-head left" style="margin-top:56px"><span class="eyebrow">Projects</span><h2>Open jobs</h2></div>
+<div class="grid g2" data-search-scope>{job_cards}</div>
+<div class="tool-grid" style="margin-top:40px">
+<form class="work" id="job-form"><h3>Post a job</h3>
+<div class="field" style="margin-top:12px"><label class="f">Job title</label><input class="input" id="job-title" required></div>
+<div class="field"><label class="f">Category</label><select class="input" id="job-cat"><option>Branding</option><option>Social Media</option><option>Web Design</option><option>Packaging</option><option>Print</option></select></div>
+<div class="field"><label class="f">Budget</label><input class="input" id="job-budget" placeholder="$100–$300"></div>
+<div class="field"><label class="f">Description</label><textarea class="input" id="job-desc" rows="3"></textarea></div>
+<button class="btn sm" type="submit">Post Job</button></form>
+<div class="work"><h3>Your posted jobs</h3><div id="my-jobs" class="grid" style="margin-top:12px"></div></div>
+</div></div></section>
+"""
+
+# ---------------- COMMUNITY ----------------
+community_body = phead("Community","The designer community","Profiles, discussions and chat. Real-time messaging activates with the backend service; this preview stores messages locally in your browser.") + """
+<section class="sec"><div class="wrap"><div class="tool-grid">
+<div>
+<div class="card"><div class="row"><div class="avatar">C</div><div><h3 style="margin:0" data-user-name>Guest</h3><p class="small muted">Creative Hub member</p></div></div>
+<p style="margin-top:14px"><a class="btn sm ghost" href="login.html">Login / Register</a> <button class="btn sm ghost" data-logout>Logout</button></p></div>
+<div class="card" style="margin-top:18px"><h3>Community guidelines</h3><p>Be respectful, share original work, no spam or fraud. Reported content is reviewed by moderators; accounts can be warned, restricted or suspended after review.</p></div>
+<div class="card" style="margin-top:18px"><h3>Highlights</h3><p>Weekly design challenges, portfolio reviews and tutorial sessions run inside the community feed.</p></div>
+</div>
+<div class="work"><h3>Community chat <span class="pill amber">Local preview</span></h3>
+<div class="chat-box" id="chat-box" style="margin:14px 0"></div>
+<form id="chat-form" class="row"><input class="input" id="chat-text" placeholder="Write a message…" required><button class="btn sm" type="submit">Send</button></form>
+<p class="small muted" style="margin-top:10px">Group chat (max 8), voice messages and calls arrive with the real-time backend phase.</p></div>
+</div></div></section>
+"""
+
+# ---------------- EARN ----------------
+def task_card(t):
+    return f'''<div class="card reveal"><span class="pill">{t["cat"]}</span><h3 style="margin-top:10px">{t["title"]}</h3>
+<div class="meta"><span>Reward: {t["reward"]}</span><span>{t["slots"]} slots</span><span>Deadline: {t["deadline"]}</span></div>
+<p class="small muted">Proof required: {t["proof"]}</p>
+<p style="margin-top:12px"><button class="btn sm" data-apply="{t["title"]}">Apply</button></p></div>'''
+task_cards = "".join(task_card(t) for t in D["tasks"])
+earn_body = phead("Earn & Grow","Online earning centre","Internal Creative Hub tasks plus a verified external directory. We never invent jobs or earnings — every external listing shows its verification status.") + f"""
+<section class="sec"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Internal Tasks</span><h2>Available tasks</h2></div>
+<div class="grid g2">{task_cards}</div>
+<div class="card" style="margin-top:26px"><h3>My tasks</h3><div id="my-tasks" style="margin-top:10px"></div></div>
+<div class="sec-head left" style="margin-top:56px"><span class="eyebrow">External Directory</span><h2>Third-party opportunities</h2></div>
+<div class="notice warn"><b>Verification policy:</b> external platforms are listed only after verification of their official website, eligibility and payment terms. Listings pending verification are not shown as available work. Rewards shown as points are Creative Hub loyalty points, not cash.</div>
+<div class="grid g3" style="margin-top:22px">
+<div class="card"><h3>Typing &amp; Data Entry</h3><p>Directory category — verified listings appear here after review.</p><p style="margin-top:10px"><span class="pill grey">Verification pending</span></p></div>
+<div class="card"><h3>Website &amp; App Testing</h3><p>Directory category — verified listings appear here after review.</p><p style="margin-top:10px"><span class="pill grey">Verification pending</span></p></div>
+<div class="card"><h3>Research &amp; Surveys</h3><p>Directory category — verified listings appear here after review.</p><p style="margin-top:10px"><span class="pill grey">Verification pending</span></p></div>
+</div></div></section>
+"""
+
+# ---------------- REWARDS ----------------
+rewards_body = phead("Referral & Rewards","Share Creative Hub, earn points","Referral rewards are linked to genuine qualifying activity. Points redeem for templates, AI credits and discounts — points are not cash.") + """
+<section class="sec"><div class="wrap"><div class="grid g2">
+<div class="work"><h3>Your referral link</h3><p class="muted small">Code: <b id="ref-code">—</b></p>
+<div class="field" style="margin-top:12px"><input class="input" id="ref-link" readonly></div>
+<div id="ref-qr" style="margin-top:10px"></div></div>
+<div class="work"><h3>Points wallet</h3><p class="stat"><b id="points-balance">0 pts</b></p>
+<div id="wallet-tx" style="margin-top:10px"></div>
+<h3 style="margin-top:20px">Redeem points</h3><div class="chips" style="margin-top:10px"><a class="btn sm ghost" href="library.html">Premium templates</a><a class="btn sm ghost" href="studio.html">AI credits</a><a class="btn sm ghost" href="fonts.html">Premium fonts</a></div></div>
+</div>
+<div class="grid g4" style="margin-top:22px">
+<div class="card center"><h3>Starter</h3><p>Join and earn your first points.</p></div>
+<div class="card center"><h3>Creator</h3><p>Unlock template discounts.</p></div>
+<div class="card center"><h3>Professional</h3><p>Bonus AI credits monthly.</p></div>
+<div class="card center"><h3>Elite</h3><p>Priority marketplace visibility.</p></div>
+</div></div></section>
+"""
+
+# ---------------- BLOG ----------------
+def post_card(p, i):
+    return f'''<div class="card reveal" data-cat="{p["cat"]}" data-search-item><span class="pill">{p["cat"]}</span>
+<h3 style="margin-top:10px">{p["title"]}</h3><p>{p["body"][:110]}…</p>
+<div class="between" style="margin-top:14px"><span class="small muted">{p["mins"]} min read</span><button class="btn sm ghost" data-post="{i}">Read Article</button></div></div>'''
+post_cards = "".join(post_card(p, i) for i, p in enumerate(D["posts"]))
+blog_body = phead("Blog & Tutorials","Learn, design, grow","Tutorials and guides on branding, typography, tools and freelancing.") + f"""
+<section class="sec"><div class="wrap"><div data-search-scope>
+<div class="toolbar"><input class="input" style="max-width:320px" placeholder="Search articles…" data-live-search></div>
+<div class="grid g2">{post_cards}</div></div></div></section>
+"""
+
+# ---------------- CONTACT ----------------
+svc_opts = "".join(f'<option>{s["name"]}</option>' for s in D["services"])
+contact_body = phead("Contact Us","Tell us about your project","Send an enquiry or request a quotation. Messages are stored for the admin team.") + f"""
+<section class="sec"><div class="wrap"><div class="tool-grid">
+<form class="work" data-store="enquiries" data-done="Enquiry sent. We will reply soon!"><h3>Project enquiry</h3>
+<div class="field" style="margin-top:14px"><label class="f">Name</label><input class="input" name="name" required></div>
+<div class="field"><label class="f">Email</label><input class="input" type="email" name="email" required></div>
+<div class="field"><label class="f">Phone</label><input class="input" name="phone"></div>
+<div class="field"><label class="f">Service</label><select class="input" name="service" id="service-select">{svc_opts}</select></div>
+<div class="field"><label class="f">Message</label><textarea class="input" name="message" rows="4" required></textarea></div>
+<button class="btn" type="submit">Send Enquiry</button></form>
+<div>
+<div class="card"><h3>WhatsApp</h3><p>Fastest response for project questions.</p><p style="margin-top:12px"><a class="btn sm" data-wa href="#" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div>
+<div class="card" style="margin-top:18px"><h3>Working hours</h3><p>Monday–Saturday, 9:00–21:00 (Dubai time). Enquiries outside hours are answered the next working day.</p></div>
+<div class="card" style="margin-top:18px"><h3>FAQ</h3><p><b>How fast is delivery?</b><br>Most logo projects: 3–5 days. Websites: 1–3 weeks depending on scope.</p><p style="margin-top:10px"><b>Do you provide source files?</b><br>Yes — print-ready and editable source files are included.</p></div>
+</div></div></div></section>
+"""
+
+# ---------------- LOGIN ----------------
+login_body = phead("Account","Login or create your account","This preview stores accounts locally in your browser. Production launch uses secure server authentication with email verification.") + """
+<section class="sec"><div class="wrap" style="max-width:560px"><div data-tabs>
+<div class="tabs"><button class="tab on">Login</button><button class="tab">Register</button></div>
+<div class="panel on"><form class="work" id="login-form"><h3>Welcome back</h3>
+<div class="field" style="margin-top:14px"><label class="f">Email</label><input class="input" type="email" id="li-email" required></div>
+<div class="field"><label class="f">Password</label><input class="input" type="password" id="li-pass" required></div>
+<button class="btn block" type="submit">Login</button></form></div>
+<div class="panel"><form class="work" id="reg-form"><h3>Create account</h3>
+<div class="field" style="margin-top:14px"><label class="f">Full name</label><input class="input" id="reg-name" required></div>
+<div class="field"><label class="f">Username</label><input class="input" id="reg-user" required></div>
+<div class="field"><label class="f">Email</label><input class="input" type="email" id="reg-email" required></div>
+<div class="field"><label class="f">Password</label><input class="input" type="password" id="reg-pass" required></div>
+<div class="field"><label class="f">I am a…</label><select class="input" id="reg-type"><option>Graphic Designer</option><option>Web Designer</option><option>Illustrator</option><option>Video Editor</option><option>Content Writer</option><option>Business Owner</option><option>Client</option><option>General User</option></select></div>
+<button class="btn block" type="submit">Create Account</button>
+<p class="small muted" style="margin-top:10px">Phone OTP and optional identity verification activate with the production backend.</p></form></div>
+</div></div></section>
+"""
+
+# ---------------- LEGAL ----------------
+legal_body = phead("Legal & Policies","Trust, privacy and terms","Plain-language summaries for the Creative Hub platform. Final legal text is confirmed before production launch.") + """
+<section class="sec"><div class="wrap" style="max-width:820px">
+<div class="card"><h3>Privacy Policy</h3><p>We collect only the information needed to run your account and deliver services. Private documents, identity files and conversations are never published. You may request access to or deletion of your data, subject to lawful retention.</p></div>
+<div class="card" style="margin-top:16px"><h3>Terms &amp; Conditions</h3><p>Use Creative Hub lawfully and respectfully. Fraud, spam, harassment and infringement lead to warnings, restrictions or suspension after review.</p></div>
+<div class="card" style="margin-top:16px"><h3>Resource Licensing</h3><p>Each resource carries its own licence and source record. Use downloads only within that licence; sample assets are marked as samples.</p></div>
+<div class="card" style="margin-top:16px"><h3>Earning Disclaimer</h3><p>Creative Hub does not guarantee income. External opportunities vary by country and eligibility, and listings are shown only after verification. Loyalty points are not cash.</p></div>
+<div class="card" style="margin-top:16px"><h3>Referral Programme Terms</h3><p>Commissions apply only to genuine qualifying transactions, with anti-fraud checks and transparent statements. Paid membership is never required to participate.</p></div>
+<div class="card" style="margin-top:16px"><h3>Copyright &amp; Takedown</h3><p>Rights holders may report infringing content for review and removal. Repeat infringement ends account access.</p></div>
+<div class="card" style="margin-top:16px"><h3>Cookie &amp; Data Retention</h3><p>Essential storage keeps you signed in and remembers preferences. Moderation records are retained under the published retention policy and applicable law.</p></div>
+</div></section>
+"""
+
+PAGES = {
+ "index.html": page("index.html","Home","Creative Hub — AI-powered graphic designer digital hub, creative marketplace and earning platform.", home_body),
+ "about.html": page("about.html","About Us","About Creative Hub Creative Hub.", about_body),
+ "services.html": page("services.html","Services","Professional graphic design services at Creative Hub.", services_body),
+ "portfolio.html": page("portfolio.html","Portfolio","Creative Hub design portfolio.", portfolio_body),
+ "studio.html": page("studio.html","AI Creative Studio","Working creative tools and AI integrations at Creative Hub.", studio_body, '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>'),
+ "library.html": page("library.html","Resource Library","PNG, vector and template library at Creative Hub.", lib_body),
+ "fonts.html": page("fonts.html","Free Fonts","Font library with live preview at Creative Hub.", fonts_body),
+ "builders.html": page("builders.html","Builders","CV builder and website generator with ZIP export at Creative Hub.", builders_body, '<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>'),
+ "marketplace.html": page("marketplace.html","Marketplace","Design marketplace at Creative Hub.", market_body),
+ "community.html": page("community.html","Community","Creative Hub designer community.", community_body),
+ "earn.html": page("earn.html","Earn & Grow","Earning centre at Creative Hub.", earn_body),
+ "rewards.html": page("rewards.html","Referral & Rewards","Referral rewards and points wallet at Creative Hub.", rewards_body, '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>'),
+ "blog.html": page("blog.html","Blog & Tutorials","Design tutorials and guides at Creative Hub.", blog_body),
+ "contact.html": page("contact.html","Contact Us","Contact Creative Hub for design services.", contact_body),
+ "login.html": page("login.html","Login","Login or register at Creative Hub.", login_body),
+ "legal.html": page("legal.html","Legal & Policies","Creative Hub privacy, terms and licensing.", legal_body),
+}
+for name, html in PAGES.items():
+    open(os.path.join(ROOT, name), "w", encoding="utf-8").write(html)
+
+open(os.path.join(ROOT, "icon.svg"), "w", encoding="utf-8").write(
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7047EB"/><stop offset="1" stop-color="#19C8D8"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#g)"/><text x="50" y="68" font-family="Arial" font-size="54" font-weight="bold" fill="#fff" text-anchor="middle">N</text></svg>')
+open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8").write(json.dumps({
+ "name":"Creative Hub Creative Hub","short_name":"Creative Hub","start_url":"index.html","display":"standalone",
+ "background_color":"#0D1020","theme_color":"#101426","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}, indent=2))
+open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8").write(
+ 'const C="creative-hub-v1";self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["index.html","assets/style.css","assets/app.js","assets/data.js"])).catch(()=>{}))});'
+ 'self.addEventListener("fetch",e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})')
+urls = "".join(f"<url><loc>https://weavers2025ai-glitch.github.io/nexora/{n}</loc></url>" for n in PAGES)
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
+ '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+"</urlset>")
+open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: https://weavers2025ai-glitch.github.io/nexora/sitemap.xml\n")
+open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8").write("""# Creative Hub Creative Hub
+
+AI-powered graphic designer digital hub — Phase 1 front-end.
+
+## What works now (browser-side)
+- Premium responsive UI with light/dark mode and PWA shell
+- Resource library with real SVG/PNG downloads, search and filters
+- Font library with live preview (Google Fonts, licences listed)
+- Creative tools: image compressor/converter, template logo maker (SVG export),
+  content generator, attention heatmap (prediction), palette, QR, DPI, CMYK
+- CV builder with print/PDF and HTML download
+- Website builder with live preview and genuine ZIP export
+- Local demo auth, marketplace jobs/proposals, earn tasks, referral points wallet
+- Admin panel at `admin/admin.html` (password `admin1234`): settings, content
+  editing, enquiries, users, integration status, backup export/import
+
+## Integration pending (needs server + API keys)
+Cloud AI image generation, background removal, upscaling, real-time chat/calls,
+phone OTP, payments/escrow and the production database. These are clearly marked
+in the UI and configured from the admin panel — nothing is faked.
+
+## Run
+Open `index.html` in a browser, or serve the folder with any static host.
+Regenerate pages after editing `build.py` with `python3 build.py`.
+""")
+print("Pages written:", len(PAGES))
+
+# ---------------- ADMIN PANEL ----------------
+ADMIN_HTML = """<!DOCTYPE html>
+<html lang="en" data-theme="light"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Creative Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+<style>
+.admin-shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#c6cbe8;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.side a{display:block;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;color:#c6cbe8}
+.side a:hover,.side a.on{background:rgba(255,255,255,.09);color:#fff}
+.main{padding:26px;max-width:1100px;width:100%;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+@media(max-width:820px){.admin-shell{grid-template-columns:1fr}.side{position:static;height:auto}}
+</style></head><body>
+<div id="login" class="login-wrap"><form class="work" id="login-form" style="width:min(420px,100%)">
+<a class="logo" href="../index.html"><span class="logo-mark">C</span><span>CREATIVE HUB<small>ADMIN</small></span></a>
+<h3 style="margin:18px 0 6px">Super Admin Login</h3><p class="muted small">Demo gate for the Phase 1 preview. Production uses Supabase Auth with role checks.</p>
+<div class="field" style="margin-top:14px"><label class="f">Password</label><input class="input" type="password" id="pw" required></div>
+<button class="btn block" type="submit">Open Admin Panel</button><p class="small" id="login-err" style="color:#dc2626;margin-top:10px"></p></form></div>
+
+<div id="panel" class="admin-shell hidden">
+<aside class="side"><a class="logo" href="../index.html" style="color:#fff;margin-bottom:20px"><span class="logo-mark">C</span><span>CREATIVE HUB<small style="color:#9aa1cf">SUPER ADMIN</small></span></a>
+<a href="#" data-view="overview" class="on">Overview</a><a href="#" data-view="enquiries">Enquiries</a><a href="#" data-view="users">Users</a>
+<a href="#" data-view="resources">Resources</a><a href="#" data-view="integrations">AI Integrations</a><a href="#" data-view="content">Content Editor</a>
+<a href="#" data-view="moderation">Moderation</a><a href="#" data-view="settings">Settings</a><a href="#" data-view="backup">Backup</a>
+<p style="margin-top:20px"><a href="../index.html">← View site</a></p></aside>
+<main class="main">
+<div class="view on" id="v-overview"><h2>Overview</h2><p class="muted">Phase 1 preview data (this browser). Production analytics read from the database.</p>
+<div class="grid g4" style="margin-top:20px">
+<div class="card stat"><span class="muted">Enquiries</span><b id="st-enq">0</b></div>
+<div class="card stat"><span class="muted">Local users</span><b id="st-users">0</b></div>
+<div class="card stat"><span class="muted">Downloads</span><b id="st-dl">0</b></div>
+<div class="card stat"><span class="muted">Task applications</span><b id="st-tasks">0</b></div></div>
+<div class="card" style="margin-top:20px"><h3>Integration status</h3><div id="int-status"></div></div></div>
+
+<div class="view" id="v-enquiries"><h2>Enquiries</h2><div class="card" style="margin-top:16px;overflow:auto"><table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Service</th><th>Message</th></tr></thead><tbody id="enq-rows"></tbody></table></div></div>
+<div class="view" id="v-users"><h2>Users</h2><div class="card" style="margin-top:16px;overflow:auto"><table><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Type</th></tr></thead><tbody id="user-rows"></tbody></table></div></div>
+<div class="view" id="v-resources"><h2>Resources</h2><p class="muted">Catalogue is managed in <code>assets/data.js</code> for the preview; production uploads go to Supabase Storage with licence records.</p><div class="card" style="margin-top:16px"><div id="res-list"></div></div></div>
+
+<div class="view" id="v-integrations"><h2>AI Integrations</h2><p class="muted">Provider names are saved here. API keys belong in server environment variables — never in the browser.</p>
+<div class="card" style="margin-top:16px"><div id="int-rows"></div>
+<button class="btn sm" id="int-save" style="margin-top:14px">Save Providers</button></div></div>
+
+<div class="view" id="v-content"><h2>Content Editor</h2><p class="muted">Edits apply to the live preview immediately (stored in this browser). Production publishing writes to the database with version history.</p>
+<div class="card" style="margin-top:16px"><div class="field"><label class="f">Hero headline</label><input class="input" id="c-hero-title"></div>
+<div class="field"><label class="f">Hero subtext</label><textarea class="input" id="c-hero-sub" rows="3"></textarea></div>
+<button class="btn sm" id="c-save">Publish to Preview</button></div></div>
+
+<div class="view" id="v-moderation"><h2>Moderation</h2><p class="muted">Community messages stored in this browser. Production moderation restricts private-conversation access to reported cases with audit logging.</p>
+<div class="card" style="margin-top:16px"><div id="mod-list"></div></div></div>
+
+<div class="view" id="v-settings"><h2>Settings</h2><div class="card" style="margin-top:16px">
+<div class="field"><label class="f">WhatsApp number (international, digits only)</label><input class="input" id="s-wa"></div>
+<div class="field"><label class="f">WhatsApp default message</label><input class="input" id="s-wa-msg"></div>
+<button class="btn sm" id="s-save">Save Settings</button></div></div>
+
+<div class="view" id="v-backup"><h2>Backup &amp; Restore</h2><div class="card" style="margin-top:16px">
+<p>Export all preview data (enquiries, users, settings, content) as JSON, or restore from a previous export.</p>
+<p style="margin-top:14px"><button class="btn sm" id="b-export">Export Backup</button>
+<label class="btn sm ghost">Import Backup<input type="file" id="b-import" accept="application/json" class="hidden"></label></p></div></div>
+</main></div>
+<div class="toast" id="toast"></div>
+<script src="../assets/data.js?v=1"></script>
+<script>
+function g(k,f){try{var v=localStorage.getItem("nx_"+k);return v?JSON.parse(v):f}catch(e){return f}}
+function s(k,v){localStorage.setItem("nx_"+k,JSON.stringify(v))}
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2800)}
+var INT=[["Image Generation","AI_IMAGE"],["Background Removal","BG_REMOVE"],["Image Upscaler","UPSCALER"],["Text AI","AI_TEXT"],["SMS OTP","SMS"],["Payments","STRIPE"],["Database (Supabase)","SUPABASE"]];
+function renderInt(){var saved=g("integrations",{});document.getElementById("int-rows").innerHTML=INT.map(function(x){return '<div class="kv"><span><b>'+x[0]+'</b><br><input class="input" style="margin-top:6px;max-width:280px" data-int="'+x[1]+'" placeholder="Provider name" value="'+esc(saved[x[1]]||"")+'"></span><span class="pill amber">Not connected</span></div>'}).join("");document.getElementById("int-status").innerHTML=INT.map(function(x){return '<div class="kv"><span>'+x[0]+'</span><span class="pill amber">Not connected</span></div>'}).join("")}
+function render(){var enq=g("enquiries",[]),users=g("users",[]),dl=g("downloads",[]),tasks=g("taskApps",[]);
+document.getElementById("st-enq").textContent=enq.length;document.getElementById("st-users").textContent=users.length;
+document.getElementById("st-dl").textContent=dl.length;document.getElementById("st-tasks").textContent=tasks.length;
+document.getElementById("enq-rows").innerHTML=enq.length?enq.map(function(e){return "<tr><td>"+esc((e.at||"").slice(0,10))+"</td><td>"+esc(e.name)+"</td><td>"+esc(e.email)+"</td><td>"+esc(e.service)+"</td><td>"+esc(e.message)+"</td></tr>"}).join(""):'<tr><td colspan="5">No enquiries yet.</td></tr>';
+document.getElementById("user-rows").innerHTML=users.length?users.map(function(u){return "<tr><td>"+esc(u.name)+"</td><td>"+esc(u.username)+"</td><td>"+esc(u.email)+"</td><td>"+esc(u.type)+"</td></tr>"}).join(""):'<tr><td colspan="4">No local users yet.</td></tr>';
+var D=(typeof NEXORA_DATA!=="undefined")?NEXORA_DATA:{};
+document.getElementById("res-list").innerHTML=(D.resources||[]).map(function(r){return '<div class="kv"><span>'+esc(r.title)+'</span><span class="pill">'+esc(r.type)+'</span></div>'}).join("");
+var chat=g("chat",[]);document.getElementById("mod-list").innerHTML=chat.length?chat.map(function(m){return '<div class="kv"><span><b>'+esc(m.from)+'</b> — '+esc(m.text)+'</span><span class="small muted">'+esc(new Date(m.at).toLocaleString())+'</span></div>'}).join(""):"<p>No messages yet.</p>";
+var c=g("content",{});document.getElementById("c-hero-title").value=c["hero-title"]||"";document.getElementById("c-hero-sub").value=c["hero-sub"]||"";
+var st=g("settings",{whatsapp:"971582145708",waMsg:"Hello Creative Hub, I need design help."});document.getElementById("s-wa").value=st.whatsapp;document.getElementById("s-wa-msg").value=st.waMsg;
+renderInt()}
+document.querySelectorAll("[data-view]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();document.querySelectorAll("[data-view]").forEach(function(x){x.classList.remove("on")});a.classList.add("on");document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on")});document.getElementById("v-"+a.getAttribute("data-view")).classList.add("on")})});
+document.getElementById("login-form").addEventListener("submit",function(e){e.preventDefault();if(document.getElementById("pw").value==="admin1234"){sessionStorage.setItem("nx_admin","1");document.getElementById("login").classList.add("hidden");document.getElementById("panel").classList.remove("hidden");render()}else{document.getElementById("login-err").textContent="Wrong password."}});
+if(sessionStorage.getItem("nx_admin")==="1"){document.getElementById("login").classList.add("hidden");document.getElementById("panel").classList.remove("hidden");render()}
+document.getElementById("int-save").addEventListener("click",function(){var o={};document.querySelectorAll("[data-int]").forEach(function(i){o[i.getAttribute("data-int")]=i.value});s("integrations",o);toast("Providers saved. Add keys in server env to activate.")});
+document.getElementById("c-save").addEventListener("click",function(){var c=g("content",{});c["hero-title"]=document.getElementById("c-hero-title").value;c["hero-sub"]=document.getElementById("c-hero-sub").value;s("content",c);toast("Published to preview")});
+document.getElementById("s-save").addEventListener("click",function(){s("settings",{whatsapp:document.getElementById("s-wa").value.replace(/[^0-9]/g,""),waMsg:document.getElementById("s-wa-msg").value});toast("Settings saved")});
+document.getElementById("b-export").addEventListener("click",function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf("nx_")===0)o[k]=localStorage.getItem(k)}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:"application/json"}));a.download="creative-hub-backup.json";a.click()});
+document.getElementById("b-import").addEventListener("change",function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);Object.keys(o).forEach(function(k){if(k.indexOf("nx_")===0)localStorage.setItem(k,o[k])});render();toast("Backup restored")})});
+</script></body></html>
+"""
+open(os.path.join(ROOT, "admin", "admin.html"), "w", encoding="utf-8").write(ADMIN_HTML)
+print("Admin written")

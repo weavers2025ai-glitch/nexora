@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://weavers2025ai-glitch.github.io/nexora/sitemap.xml

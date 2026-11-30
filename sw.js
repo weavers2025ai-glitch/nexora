@@ -1,0 +1,1 @@
+const C="creative-hub-v1";self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["index.html","assets/style.css","assets/app.js","assets/data.js"])).catch(()=>{}))});self.addEventListener("fetch",e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})
