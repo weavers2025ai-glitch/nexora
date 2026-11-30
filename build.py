@@ -50,7 +50,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=10">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -92,7 +92,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=9"></script><script src="assets/app.js?v=9"></script>
+<script src="assets/data.js?v=10"></script><script src="assets/app.js?v=10"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -333,7 +333,7 @@ font_cards = "".join(font_card(f) for f in D["fonts"])
 fonts_body = phead("Fonts","Discover the Perfect Font","Explore beautiful typefaces for logos, branding, social media, packaging, websites and creative projects.") + f"""
 <section class="sec"><div class="wrap">
 <div class="font-hero-search"><input class="input" id="font-search" placeholder="Search fonts by name, style or category…"></div>
-<div class="trend font-tags"><span>Trending:</span><button class="chip" data-font-tag="script">Script</button><button class="chip" data-font-tag="display">Display</button><button class="chip" data-font-tag="arabic">Arabic</button><button class="chip" data-font-tag="urdu">Urdu</button><button class="chip" data-font-tag="logo">Logo</button><button class="chip" data-font-tag="serif">Serif</button></div>
+<div class="trend font-tags"><span>Trending:</span><button class="chip" data-font-tag="script">Script</button><button class="chip" data-font-tag="display">Display</button><button class="chip" data-font-tag="bold">Bold</button><button class="chip" data-font-tag="logo">Logo</button><button class="chip" data-font-tag="serif">Serif</button><button class="chip" data-font-tag="monospace">Monospace</button><button class="chip" data-font-tag="handwritten">Handwritten</button><button class="chip" data-font-tag="posters">Posters</button><button class="chip" data-font-tag="arabic">Arabic</button><button class="chip" data-font-tag="urdu">Urdu</button></div>
 <div class="preview-bar">
 <input class="input grow" id="font-text" placeholder="Type your own text to preview fonts..." value="The quick brown fox jumps over the lazy dog">
 <input class="input" type="range" id="font-size" min="18" max="64" value="34" style="max-width:150px" aria-label="Preview size">

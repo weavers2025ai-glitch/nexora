@@ -220,7 +220,18 @@ canvas.preview{max-width:100%;border-radius:12px;border:1px solid var(--line);ba
 .font-hero-search .input{width:100%;padding:16px 20px;font-size:17px;border-radius:16px}
 .font-tags{justify-content:center;margin-bottom:20px}
 .preview-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:22px;box-shadow:var(--shadow)}
-.font-card2{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.font-card2{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.font-poster2{position:relative;border-radius:12px;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 18px 24px;overflow:hidden}
+.font-poster2:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.14);top:-90px;right:-70px}
+.font-poster2:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(0,0,0,.12);bottom:-70px;left:-50px}
+.font-poster2>*{position:relative;z-index:1}
+.fp-cat{position:absolute;top:12px;left:14px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;opacity:.85}
+.fp-name{font-size:44px;line-height:1.05;word-break:break-word}
+.fp-prev{line-height:1.25;word-break:break-word;margin-top:10px;opacity:.92;max-height:96px;overflow:hidden}
+.fp-foot{position:absolute;bottom:12px;left:0;right:0;font-size:10px;font-weight:800;letter-spacing:2.4px;opacity:.75}
+#font-grid{gap:18px}
+#font-grid.case-upper .fp-prev{text-transform:uppercase}
+#font-grid.case-lower .fp-prev{text-transform:lowercase}
 .font-surface{min-height:150px;display:flex;align-items:center;justify-content:center;padding:22px;border-radius:14px;background:#F7F8FC;color:#141830;overflow:hidden;margin-bottom:14px}
 #font-grid.bg-dark .font-surface{background:#171C33;color:#F8F9FF}
 #font-grid.bg-check .font-surface{background-color:#fff;background-image:linear-gradient(45deg,#dfe3ee 25%,transparent 25%),linear-gradient(-45deg,#dfe3ee 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dfe3ee 75%),linear-gradient(-45deg,transparent 75%,#dfe3ee 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;color:#141830}
