@@ -569,8 +569,9 @@ function getProjects(){return lsGet("projects",[])}
 function setProjects(p){lsSet("projects",p)}
 function projectThumb(p){return p.files&&p.files.length?p.files[0].data:""}
 
-/* Activate studio panel from URL hash (#ai, #logo) */
-if(location.hash){var target=$(location.hash);if(target&&target.classList.contains("panel")){var box=target.closest("[data-tabs]");if(box){var panels=$$(".panel",box),tabs=$$(".tab",box);var i=panels.indexOf(target);if(i>-1&&tabs[i])tabs[i].click()}}}
+/* Activate studio panel from URL hash (#ai, #logo), including in-page hash changes */
+function activateHashPanel(){if(!location.hash)return;var target=null;try{target=$(location.hash)}catch(e){return}if(target&&target.classList.contains("panel")){var box=target.closest("[data-tabs]");if(box){var panels=$$(".panel",box),tabs=$$(".tab",box);var i=panels.indexOf(target);if(i>-1&&tabs[i])tabs[i].click()}}}
+activateHashPanel();window.addEventListener("hashchange",activateHashPanel);
 
 /* Workspace settings sync with image editor */
 function syncPair(a,b){var x=$(a),y=$(b);if(!x||!y)return;x.addEventListener("input",function(){y.value=x.value});y.addEventListener("input",function(){x.value=y.value})}
