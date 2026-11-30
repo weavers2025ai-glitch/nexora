@@ -50,7 +50,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=8">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -92,7 +92,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=7"></script><script src="assets/app.js?v=7"></script>
+<script src="assets/data.js?v=8"></script><script src="assets/app.js?v=8"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -147,7 +147,8 @@ home_body = f"""
 <div><span class="eyebrow">Everything Creators Need, In One Place</span>
 <h1 data-cnt="hero-title">Create. Design. <span class="grad-text">Connect. Grow.</span></h1>
 <p class="lead" data-cnt="hero-sub">A premium digital home for graphic designers, freelancers and businesses — AI creative tools, design resources, portfolio and website builders, a marketplace and genuine earning opportunities.</p>
-<form class="hero-search" id="hero-search-form"><input id="hero-q" placeholder="Search logos, fonts, templates, tools…"><button class="btn" type="submit">Search</button></form>
+<form class="hero-search" id="hero-search-form"><input id="hero-q" placeholder="Search PNGs, vectors, templates, fonts…"><button class="btn" type="submit">Search</button></form>
+<div class="trend"><span>Trending:</span><a href="library.html?q=islamic">Islamic</a><a href="library.html?q=car">Car</a><a href="library.html?q=wedding">Wedding</a><a href="library.html?q=logo">Logo</a><a href="library.html?q=banner">Banner</a><a href="fonts.html">Fonts</a></div>
 <div class="hero-cta" style="margin-top:18px"><a class="btn" href="studio.html">Open AI Studio</a><a class="btn ghost" href="library.html">Browse Resources</a></div>
 <div class="hero-stats"><div><b><span data-count="12000" data-suffix="+">0</span></b><span>Design resources</span></div><div><b><span data-count="850" data-suffix="+">0</span></b><span>Designers</span></div><div><b><span data-count="40" data-suffix="+">0</span></b><span>Creative tools</span></div><div><b><span data-count="98" data-suffix="%">0</span></b><span>Happy clients</span></div></div>
 </div>
@@ -157,6 +158,18 @@ home_body = f"""
 <div class="hero-chip chip-b"><img src="assets/img/team.jpg" alt="Creative team at work"><div><h4>Earn &amp; Grow</h4><p>Tasks &amp; rewards</p></div></div>
 </div>
 </div><div class="marquee"><div><span>LOGO DESIGN</span><span>BRANDING</span><span>AI STUDIO</span><span>PNG LIBRARY</span><span>FREE FONTS</span><span>CV BUILDER</span><span>WEBSITE GENERATOR</span><span>MARKETPLACE</span><span>EARN &amp; GROW</span><span>LOGO DESIGN</span><span>BRANDING</span><span>AI STUDIO</span><span>PNG LIBRARY</span><span>FREE FONTS</span><span>CV BUILDER</span><span>WEBSITE GENERATOR</span><span>MARKETPLACE</span><span>EARN &amp; GROW</span></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Stock Library</span><h2>Browse <span class="grad-text">creative categories</span></h2><p>PNGs, vectors, templates and fonts — search any word and matching resources appear instantly.</p></div>
+<div class="cat-tiles">
+<a class="cat-tile" href="library.html?q=png"><img src="assets/img/library.jpg" alt="PNG images"><span>PNG Images</span></a>
+<a class="cat-tile" href="library.html?q=vector"><img src="assets/img/ai-art.jpg" alt="Vectors"><span>Vectors</span></a>
+<a class="cat-tile" href="library.html?q=template"><img src="assets/img/social.jpg" alt="Templates"><span>Templates</span></a>
+<a class="cat-tile" href="library.html?q=islamic"><img src="assets/img/studio.jpg" alt="Islamic elements"><span>Islamic</span></a>
+<a class="cat-tile" href="library.html?q=wedding"><img src="assets/img/print.jpg" alt="Wedding elements"><span>Wedding</span></a>
+<a class="cat-tile" href="library.html?q=logo"><img src="assets/img/logo.jpg" alt="Logo templates"><span>Logos</span></a>
+<a class="cat-tile" href="library.html?q=car"><img src="assets/img/motion.jpg" alt="Automotive"><span>Cars</span></a>
+<a class="cat-tile" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Fonts"><span>Fonts</span></a>
+</div></div></section>
 
 <section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">AI Tool Shortcuts</span><h2>Everything a designer needs, <span class="grad-text">one click away</span></h2><p>Working tools you can use right now — no fake buttons, no simulated results.</p></div>
 <div class="grid g4">{toolcards}</div></div></section>
@@ -290,15 +303,21 @@ studio_body = phead("AI Creative Studio","Creative tools that actually work","Br
 # ---------------- LIBRARY ----------------
 res_all = "".join(resource_card(r) for r in D["resources"])
 lib_body = phead("Resource Library","PNG, vector & template library","2,000 searchable design resources with real SVG/PNG downloads. Type any word — Islamic, wedding, logo, car — and matching resources appear instantly. Sample assets are labelled with their licence status.") + f"""
-<section class="sec"><div class="wrap">
-<div class="toolbar"><div class="chips" id="lib-chips">
+<section class="sec"><div class="wrap"><div class="stock-layout">
+<aside class="filter-box">
+<h3>File Type</h3><div class="chips col" id="lib-chips">
 <button class="chip on" data-lib-filter="All">All</button><button class="chip" data-lib-filter="PNG">PNG</button><button class="chip" data-lib-filter="Vector">Vector</button><button class="chip" data-lib-filter="Template">Templates</button>
-</div><div class="grow"></div><input class="input" id="lib-search" style="max-width:320px" placeholder="Search 2,000 resources…"></div>
+</div>
+<h3>Categories</h3><div id="lib-cats" class="filter-list"></div>
+<h3>Styles</h3><div id="lib-styles" class="filter-list"></div>
+</aside>
+<div>
+<div class="toolbar"><input class="input grow" id="lib-search" placeholder="Search 2,000 resources…"></div>
 <p class="muted small" id="lib-count" style="margin:6px 0 18px"></p>
 <div class="grid g3" id="lib-grid"></div>
 <p class="center" style="margin-top:28px"><button class="btn ghost" id="lib-more">Load More Resources</button></p>
 <div class="notice" style="margin-top:26px"><b>Licensing:</b> downloads on this demo build are Creative Hub-generated sample assets. Production uploads keep licence and source records per asset in the admin panel, and downloads follow each asset's licence.</div>
-</div></section>
+</div></div></div></section>
 """
 
 # ---------------- FONTS ----------------
@@ -312,18 +331,22 @@ def font_card(f):
 <button class="btn sm ghost" data-fav="{f["name"]} font">♡ Save</button></p></div>'''
 font_cards = "".join(font_card(f) for f in D["fonts"])
 fonts_body = phead("Free Fonts","Typography library","A large library of real open-licence fonts — every font comes with its own designed poster preview. Type your own text, search by name or style, and download the font or its poster.") + f"""
-<section class="sec"><div class="wrap">
-<div class="toolbar"><input class="input grow" id="font-text" placeholder="Type your preview text…" value="Creative Hub Creative">
-<input class="input" type="range" id="font-size" min="18" max="64" value="34" style="max-width:180px">
-<input class="input" id="font-search" style="max-width:260px" placeholder="Search fonts…"></div>
-<div class="chips" id="font-chips" style="margin-top:14px">
-<button class="chip on" data-font-filter="All">All</button><button class="chip" data-font-filter="Sans Serif">Sans Serif</button><button class="chip" data-font-filter="Serif">Serif</button><button class="chip" data-font-filter="Display">Display</button><button class="chip" data-font-filter="Script">Script</button><button class="chip" data-font-filter="Handwritten">Handwritten</button><button class="chip" data-font-filter="Monospace">Monospace</button><button class="chip" data-font-filter="Arabic">Arabic &amp; Urdu</button>
+<section class="sec"><div class="wrap"><div class="stock-layout">
+<aside class="filter-box">
+<h3>Font Style</h3><div class="chips col" id="font-chips">
+<button class="chip on" data-font-filter="All">All Fonts</button><button class="chip" data-font-filter="Sans Serif">Sans Serif</button><button class="chip" data-font-filter="Serif">Serif</button><button class="chip" data-font-filter="Display">Display</button><button class="chip" data-font-filter="Script">Script</button><button class="chip" data-font-filter="Handwritten">Handwritten</button><button class="chip" data-font-filter="Monospace">Monospace</button><button class="chip" data-font-filter="Arabic">Arabic &amp; Urdu</button>
 </div>
+<h3>Licence</h3><p class="small muted">Open-licence fonts via Google Fonts. Every font downloads from its official font page — confirm the licence there before commercial use.</p>
+</aside>
+<div>
+<div class="toolbar"><input class="input grow" id="font-text" placeholder="Type your preview text…" value="Creative Hub Creative">
+<input class="input" type="range" id="font-size" min="18" max="64" value="34" style="max-width:160px">
+<input class="input" id="font-search" style="max-width:240px" placeholder="Search fonts…"></div>
 <p class="muted small" id="font-count" style="margin:14px 0 18px">Loading fonts…</p>
-<div class="grid g3" id="font-grid"></div>
+<div class="grid g2" id="font-grid"></div>
 <p class="center" style="margin-top:28px"><button class="btn ghost" id="font-more">Load More Fonts</button></p>
 <div class="notice" style="margin-top:26px"><b>Licence note:</b> fonts are served by Google Fonts under their open licences. Always confirm the licence on the font page before commercial use.</div>
-</div></section>
+</div></div></div></section>
 """
 
 # ---------------- BUILDERS ----------------
