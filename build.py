@@ -21,9 +21,25 @@ NAV = [("Home","index.html"),("Services","services.html"),("Portfolio","portfoli
        ("Earn & Grow","earn.html"),("Blog","blog.html"),("Contact","contact.html")]
 FULL_NAV = NAV + [("About Us","about.html"),("Referral & Rewards","rewards.html"),
                   ("Legal & Policies","legal.html"),("Login / Register","login.html")]
+DROPS = {
+  "Home": [("Home","index.html"),("About Us","about.html"),("Blog & Tutorials","blog.html"),("Contact Us","contact.html")],
+  "Services": [("All Services","services.html"),("Our Portfolio","portfolio.html"),("Get a Quote","contact.html")],
+  "AI Studio": [("AI Creative Studio","studio.html"),("Logo Maker","studio.html#logo"),("Image Tools","studio.html")],
+  "Library": [("PNG & Vector Library","library.html"),("Free Fonts","fonts.html")],
+  "Builders": [("CV Builder","builders.html"),("Website Builder","builders.html#website"),("Portfolio","portfolio.html")],
+  "Marketplace": [("Marketplace","marketplace.html"),("Community","community.html"),("Earn & Grow","earn.html")],
+  "Community": [("Community","community.html"),("Blog & Tutorials","blog.html"),("Contact Us","contact.html")],
+  "Earn & Grow": [("Earn & Grow","earn.html"),("Referral & Rewards","rewards.html"),("Marketplace","marketplace.html")],
+}
 
 def header(active, title, desc, extra=""):
-    links = "".join(f'<a href="{u}" class="{"active" if u==active else ""}">{n}</a>' for n,u in NAV)
+    def nav_item(n, u):
+        cls = "active" if u == active else ""
+        if n in DROPS:
+            sub = "".join(f'<a href="{su}">{sn}</a>' for sn, su in DROPS[n])
+            return f'<div class="nav-item has-drop"><a href="{u}" class="{cls}">{n}<span class="caret">▾</span></a><div class="drop-menu">{sub}</div></div>'
+        return f'<div class="nav-item"><a href="{u}" class="{cls}">{n}</a></div>'
+    links = "".join(nav_item(n, u) for n, u in NAV)
     drawer = "".join(f'<a href="{u}">{n}</a>' for n,u in FULL_NAV)
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light"><head>
@@ -34,17 +50,19 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1">{extra}</head><body>
-<div class="topbar"><div class="wrap"><span>AI-Powered Graphic Designer Digital Hub</span><span><a href="studio.html">Try the AI Studio</a> · <a href="earn.html">Earn &amp; Grow</a></span></div></div>
-<header class="site"><div class="wrap nav">
-<a class="logo" href="index.html"><span class="logo-mark">C</span><span>CREATIVE HUB<small>CREATIVE HUB</small></span></a>
-<nav class="nav-links">{links}</nav>
+<link rel="stylesheet" href="assets/style.css?v=2">{extra}</head><body>
+<header class="site">
+<div class="brand-row"><div class="wrap brand-in">
+<a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
+<span class="brand-tag">Create. Design. Connect. Grow.</span>
 <div class="nav-cta">
 <div class="searchbar"><span class="si">⌕</span><input type="search" placeholder="Search tools, fonts, templates…" aria-label="Search"><div class="search-results"></div></div>
 <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">◐</button>
 <a class="btn sm" href="login.html">Login</a>
 <button class="icon-btn burger" data-drawer-open aria-label="Menu">☰</button>
-</div></div></header>
+</div></div></div>
+<div class="nav-row"><div class="wrap"><nav class="main-nav">{links}</nav></div></div>
+</header>
 <div class="drawer" id="drawer"><div class="drawer-bg" data-drawer-close></div><div class="drawer-panel">
 <div class="between"><b>Menu</b><button class="icon-btn" data-drawer-close>✕</button></div>
 <div style="margin-top:14px">{drawer}</div>
@@ -61,7 +79,7 @@ def footer():
     colhtml = "".join("<div><h4>"+k+"</h4>"+"".join(f'<a href="{u}">{n}</a>' for n,u in v)+"</div>" for k,v in cols.items())
     return f"""<footer class="site"><div class="wrap">
 <div class="foot-grid">
-<div><a class="logo" href="index.html" style="color:#fff"><span class="logo-mark">C</span><span>CREATIVE HUB<small style="color:#9aa1cf">CREATIVE HUB</small></span></a>
+<div><a class="logo" href="index.html" style="color:#fff"><span class="logo-mark">C</span><span>CREATIVE HUB<small style="color:#9aa1cf">CREATE · DESIGN · CONNECT · GROW</small></span></a>
 <p style="margin-top:14px;font-size:14px">Create designs, access resources, generate websites, build portfolios, find projects and grow — all from one professional platform.</p></div>
 {colhtml}
 <div><h4>Newsletter</h4><p style="font-size:14px;margin-bottom:12px">Design tips, new resources and earning opportunities.</p>
@@ -73,7 +91,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=1"></script><script src="assets/app.js?v=1"></script>
+<script src="assets/data.js?v=2"></script><script src="assets/app.js?v=2"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
