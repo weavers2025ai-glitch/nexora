@@ -643,4 +643,4 @@ $("#il-download").addEventListener("click",function(){if(!outBlob)return;var a=d
 })();
 
 /* Tool category tabs */
-$$("[data-tool-filter]").forEach(function(b){b.addEventListener("click",function(){$$("[data-tool-filter]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var f=b.getAttribute("data-tool-filter");$$("#tool-grid .tool-card").forEach(function(c){var cats=(c.getAttribute("data-cat")||"").split(" ");c.style.display=(f==="featured"?cats.indexOf("featured")>-1:cats.indexOf(f)>-1)?"":"none"})})});
+document.querySelectorAll("[data-tool-filter]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("[data-tool-filter]").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var f=b.getAttribute("data-tool-filter");document.querySelectorAll("#tool-grid .tool-card").forEach(function(c){var cats=(c.getAttribute("data-cat")||"").split(" ");c.style.display=(f==="featured"?cats.indexOf("featured")>-1:cats.indexOf(f)>-1)?"":"none"})})});
