@@ -50,7 +50,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=9">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -92,7 +92,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=8"></script><script src="assets/app.js?v=8"></script>
+<script src="assets/data.js?v=9"></script><script src="assets/app.js?v=9"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -330,23 +330,51 @@ def font_card(f):
 <p style="margin-top:12px"><a class="btn sm ghost" href="https://fonts.google.com/specimen/{slug}" target="_blank" rel="noopener">Download Font</a>
 <button class="btn sm ghost" data-fav="{f["name"]} font">♡ Save</button></p></div>'''
 font_cards = "".join(font_card(f) for f in D["fonts"])
-fonts_body = phead("Free Fonts","Typography library","A large library of real open-licence fonts — every font comes with its own designed poster preview. Type your own text, search by name or style, and download the font or its poster.") + f"""
-<section class="sec"><div class="wrap"><div class="stock-layout">
-<aside class="filter-box">
+fonts_body = phead("Fonts","Discover the Perfect Font","Explore beautiful typefaces for logos, branding, social media, packaging, websites and creative projects.") + f"""
+<section class="sec"><div class="wrap">
+<div class="font-hero-search"><input class="input" id="font-search" placeholder="Search fonts by name, style or category…"></div>
+<div class="trend font-tags"><span>Trending:</span><button class="chip" data-font-tag="script">Script</button><button class="chip" data-font-tag="display">Display</button><button class="chip" data-font-tag="arabic">Arabic</button><button class="chip" data-font-tag="urdu">Urdu</button><button class="chip" data-font-tag="logo">Logo</button><button class="chip" data-font-tag="serif">Serif</button></div>
+<div class="preview-bar">
+<input class="input grow" id="font-text" placeholder="Type your own text to preview fonts..." value="The quick brown fox jumps over the lazy dog">
+<input class="input" type="range" id="font-size" min="18" max="64" value="34" style="max-width:150px" aria-label="Preview size">
+<div class="chips"><button class="chip on" data-case="normal">Aa</button><button class="chip" data-case="upper">AA</button><button class="chip" data-case="lower">aa</button></div>
+<div class="chips"><button class="chip on" data-bg="light">Light</button><button class="chip" data-bg="dark">Dark</button><button class="chip" data-bg="check">Checker</button></div>
+<button class="btn sm ghost" id="font-reset">Reset</button>
+</div>
+<div class="stock-layout">
+<aside class="filter-box font-side" id="font-side">
+<button class="btn sm ghost font-close" id="font-filter-close">Close filters</button>
 <h3>Font Style</h3><div class="chips col" id="font-chips">
 <button class="chip on" data-font-filter="All">All Fonts</button><button class="chip" data-font-filter="Sans Serif">Sans Serif</button><button class="chip" data-font-filter="Serif">Serif</button><button class="chip" data-font-filter="Display">Display</button><button class="chip" data-font-filter="Script">Script</button><button class="chip" data-font-filter="Handwritten">Handwritten</button><button class="chip" data-font-filter="Monospace">Monospace</button><button class="chip" data-font-filter="Arabic">Arabic &amp; Urdu</button>
 </div>
-<h3>Licence</h3><p class="small muted">Open-licence fonts via Google Fonts. Every font downloads from its official font page — confirm the licence there before commercial use.</p>
+<h3>Properties</h3>
+<label class="check"><input type="checkbox" data-prop="variable"> Variable</label>
+<label class="check"><input type="checkbox" data-prop="italic"> Italic</label>
+<label class="check"><input type="checkbox" data-prop="bold"> Bold</label>
+<label class="check"><input type="checkbox" data-prop="light"> Light</label>
+<label class="check"><input type="checkbox" data-prop="black"> Black</label>
+<h3>Language</h3><div id="font-lang" class="filter-list">
+<button class="fbtn on" data-val="All">All languages</button><button class="fbtn" data-val="English">English</button><button class="fbtn" data-val="Arabic">Arabic</button><button class="fbtn" data-val="Urdu">Urdu</button><button class="fbtn" data-val="Multilingual">Multilingual</button>
+</div>
+<h3>Usage</h3><div id="font-usage" class="filter-list">
+<button class="fbtn on" data-val="All">All uses</button><button class="fbtn" data-val="Logo">Logo</button><button class="fbtn" data-val="Branding">Branding</button><button class="fbtn" data-val="Headlines">Headlines</button><button class="fbtn" data-val="Posters">Posters</button><button class="fbtn" data-val="Social Media">Social Media</button><button class="fbtn" data-val="Packaging">Packaging</button><button class="fbtn" data-val="Editorial">Editorial</button><button class="fbtn" data-val="Web Design">Web Design</button><button class="fbtn" data-val="Body Text">Body Text</button>
+</div>
+<h3>Your Fonts</h3>
+<label class="check"><input type="checkbox" id="font-favonly"> Favourites only</label>
+<p class="small muted" id="font-dl-count">0 downloads recorded</p>
+<h3>Recently Previewed</h3><div id="font-recent" class="chips"></div>
+<h3>Licence</h3><p class="small muted">Open-licence fonts via Google Fonts. Downloads open the official font page — confirm the licence there before commercial use.</p>
 </aside>
 <div>
-<div class="toolbar"><input class="input grow" id="font-text" placeholder="Type your preview text…" value="Creative Hub Creative">
-<input class="input" type="range" id="font-size" min="18" max="64" value="34" style="max-width:160px">
-<input class="input" id="font-search" style="max-width:240px" placeholder="Search fonts…"></div>
-<p class="muted small" id="font-count" style="margin:14px 0 18px">Loading fonts…</p>
-<div class="grid g2" id="font-grid"></div>
+<div class="toolbar"><button class="btn sm ghost font-open" id="font-filter-open">Filters</button><p class="muted small grow" id="font-count" style="margin:0">Loading fonts…</p>
+<select class="input" id="font-sort" style="max-width:190px"><option value="featured">Featured</option><option value="az">Alphabetical A–Z</option><option value="za">Alphabetical Z–A</option><option value="styles">Most styles</option></select>
+<div class="chips"><button class="chip on" data-view="grid">Grid</button><button class="chip" data-view="list">List</button></div></div>
+<div class="grid g3" id="font-grid"></div>
 <p class="center" style="margin-top:28px"><button class="btn ghost" id="font-more">Load More Fonts</button></p>
 <div class="notice" style="margin-top:26px"><b>Licence note:</b> fonts are served by Google Fonts under their open licences. Always confirm the licence on the font page before commercial use.</div>
-</div></div></div></section>
+</div></div></div>
+<div id="compare-tray" class="compare-tray" style="display:none"></div>
+</section>
 """
 
 # ---------------- BUILDERS ----------------

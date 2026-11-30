@@ -216,6 +216,33 @@ footer.site a:hover{color:#fff}
 canvas.preview{max-width:100%;border-radius:12px;border:1px solid var(--line);background:repeating-conic-gradient(#e8eaf4 0 25%,#fff 0 50%) 0 0/18px 18px}
 .palette{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .swatch{height:96px;border-radius:13px;display:flex;align-items:flex-end;padding:9px;color:#fff;font-weight:700;font-size:12px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.font-hero-search{max-width:760px;margin:0 auto 14px}
+.font-hero-search .input{width:100%;padding:16px 20px;font-size:17px;border-radius:16px}
+.font-tags{justify-content:center;margin-bottom:20px}
+.preview-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:22px;box-shadow:var(--shadow)}
+.font-card2{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.font-surface{min-height:150px;display:flex;align-items:center;justify-content:center;padding:22px;border-radius:14px;background:#F7F8FC;color:#141830;overflow:hidden;margin-bottom:14px}
+#font-grid.bg-dark .font-surface{background:#171C33;color:#F8F9FF}
+#font-grid.bg-check .font-surface{background-color:#fff;background-image:linear-gradient(45deg,#dfe3ee 25%,transparent 25%),linear-gradient(-45deg,#dfe3ee 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dfe3ee 75%),linear-gradient(-45deg,transparent 75%,#dfe3ee 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;color:#141830}
+.font-big{line-height:1.25;word-break:break-word;text-align:center}
+#font-grid.case-upper .font-big{text-transform:uppercase}
+#font-grid.case-lower .font-big{text-transform:lowercase}
+#font-grid.list{grid-template-columns:1fr}
+#font-grid.list .font-card2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center}
+#font-grid.list .font-surface{margin-bottom:0}
+.check{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:14px}
+.compare-tray{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:55;display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 18px 44px rgba(0,0,0,.35);max-width:94vw;flex-wrap:wrap}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.glyph-box{background:#F7F8FC;color:#141830;border-radius:14px;padding:18px;font-size:22px;line-height:1.7;word-break:break-word}
+.font-open,.font-close{display:none}
+@media(max-width:900px){
+.font-open{display:inline-flex}
+.font-close{display:inline-flex;margin-bottom:10px}
+.font-side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;z-index:60;transform:translateX(-105%);transition:transform .25s;overflow:auto;border-radius:0}
+.font-side.open{transform:none}
+#font-grid.list .font-card2{grid-template-columns:1fr}
+.preview-bar{padding:14px}
+}
 .font-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
 .font-prev{font-size:34px;line-height:1.25;margin:12px 0;word-break:break-word}
 .cv-sheet{background:#fff;color:#101426;border-radius:8px;padding:38px;box-shadow:var(--shadow-lg);max-width:760px;margin:0 auto}
