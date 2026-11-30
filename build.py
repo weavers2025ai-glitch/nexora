@@ -24,7 +24,7 @@ FULL_NAV = NAV + [("About Us","about.html"),("Referral & Rewards","rewards.html"
 DROPS = {
   "Home": [("Home","index.html"),("About Us","about.html"),("Blog & Tutorials","blog.html"),("Contact Us","contact.html")],
   "Services": [("All Services","services.html"),("Our Portfolio","portfolio.html"),("Get a Quote","contact.html")],
-  "AI Studio": [("AI Creative Studio","studio.html"),("Logo Maker","studio.html#logo"),("Image Tools","studio.html")],
+  "AI Studio": [("AI Creative Studio","studio.html"),("Projects","projects.html"),("Logo Maker","studio.html#logo"),("Image Tools","studio.html")],
   "Library": [("PNG & Vector Library","library.html"),("Free Fonts","fonts.html")],
   "Builders": [("CV Builder","builders.html"),("Website Builder","builders.html#website"),("Portfolio","portfolio.html")],
   "Marketplace": [("Marketplace","marketplace.html"),("Community","community.html"),("Earn & Grow","earn.html")],
@@ -33,14 +33,28 @@ DROPS = {
 }
 
 def header(active, title, desc, extra=""):
-    def nav_item(n, u):
-        cls = "active" if u == active else ""
-        if n in DROPS:
-            sub = "".join(f'<a href="{su}">{sn}</a>' for sn, su in DROPS[n])
-            return f'<div class="nav-item has-drop"><a href="{u}" class="{cls}">{n}<span class="caret">▾</span></a><div class="drop-menu">{sub}</div></div>'
-        return f'<div class="nav-item"><a href="{u}" class="{cls}">{n}</a></div>'
-    links = "".join(nav_item(n, u) for n, u in NAV)
-    drawer = "".join(f'<a href="{u}">{n}</a>' for n,u in FULL_NAV)
+    mega = """<div class="mega">
+<div class="mega-col"><h4>Image</h4><a href="studio.html#ai">AI Image Generator</a><a href="studio.html">Image Editor</a><a href="studio.html#ai">Image Upscaler</a><a href="studio.html#ai">Background Remover</a><a href="studio.html#ai">AI Photo Enhancer</a><a href="studio.html#logo">AI Logo Generator</a></div>
+<div class="mega-col"><h4>Video</h4><a href="studio.html#ai">Video Generator <span class="pill amber">Soon</span></a><a href="studio.html#ai">Video Upscaler <span class="pill amber">Soon</span></a><a href="studio.html#ai">Clip Editor <span class="pill amber">Soon</span></a></div>
+<div class="mega-col"><h4>Audio</h4><a href="studio.html#ai">Text to Speech <span class="pill amber">Soon</span></a><a href="studio.html#ai">Music Generator <span class="pill amber">Soon</span></a></div>
+<div class="mega-col"><h4>3D</h4><a href="studio.html#ai">3D Generator <span class="pill amber">Soon</span></a><a href="studio.html#ai">3D Scenes <span class="pill amber">Soon</span></a></div>
+<div class="mega-col"><h4>Workspaces</h4><a href="projects.html">Projects</a><a href="projects.html">Saved Creations</a><a href="builders.html">Builders</a><a href="login.html">My Account</a></div>
+</div>"""
+    def drop(name, url, items):
+        sub = "".join(f'<a href="{su}">{sn}</a>' for sn, su in items)
+        cls = "active" if url == active else ""
+        return f'<div class="nav-item has-drop"><a href="{url}" class="{cls}">{name}<span class="caret">▾</span></a><div class="drop-menu">{sub}</div></div>'
+    cls_studio = "active" if active == "studio.html" else ""
+    links = (
+        f'<div class="nav-item"><a href="index.html" class="{"active" if active=="index.html" else ""}">Explore</a></div>'
+        f'<div class="nav-item has-mega"><a href="studio.html" class="{cls_studio}">AI Tools<span class="caret">▾</span></a>{mega}</div>'
+        + drop("Image", "library.html", [("PNG & Vector Library","library.html"),("Image Tools","studio.html"),("Free Fonts","fonts.html")])
+        + f'<div class="nav-item"><a href="studio.html#ai">Video</a></div>'
+        + drop("Design Assets", "library.html", [("PNG Assets","library.html"),("Vectors","library.html"),("Fonts","fonts.html"),("Templates","library.html?q=template")])
+        + f'<div class="nav-item"><a href="library.html?q=template">Templates</a></div>'
+        + drop("Community", "community.html", [("Community","community.html"),("Marketplace","marketplace.html"),("Earn & Grow","earn.html"),("Blog & Tutorials","blog.html")])
+    )
+    drawer = "".join(f'<a href="{u}">{n}</a>' for n,u in FULL_NAV) + '<a href="projects.html">Projects</a>'
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -50,18 +64,18 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=10">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=11">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
-<span class="brand-tag">Create. Design. Connect. Grow.</span>
+<nav class="main-nav top-nav">{links}</nav>
 <div class="nav-cta">
-<div class="searchbar"><span class="si">⌕</span><input type="search" placeholder="Search tools, fonts, templates…" aria-label="Search"><div class="search-results"></div></div>
+<div class="searchbar"><span class="si">⌕</span><input type="search" placeholder="Search or create…" aria-label="Search"><div class="search-results"></div></div>
 <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">◐</button>
-<a class="btn sm" href="login.html">Login</a>
+<a class="btn sm ghost light" href="login.html">Sign In</a>
+<a class="btn sm" href="login.html">Get Started</a>
 <button class="icon-btn burger" data-drawer-open aria-label="Menu">☰</button>
 </div></div></div>
-<div class="nav-row"><div class="wrap"><nav class="main-nav">{links}</nav></div></div>
 </header>
 <div class="drawer" id="drawer"><div class="drawer-bg" data-drawer-close></div><div class="drawer-panel">
 <div class="between"><b>Menu</b><button class="icon-btn" data-drawer-close>✕</button></div>
@@ -72,7 +86,7 @@ def header(active, title, desc, extra=""):
 
 def footer():
     cols = {
-      "Platform": [("AI Creative Studio","studio.html"),("PNG & Vector Library","library.html"),("Free Fonts","fonts.html"),("CV Builder","builders.html"),("Website Builder","builders.html#website")],
+      "Platform": [("AI Creative Studio","studio.html"),("Projects","projects.html"),("PNG & Vector Library","library.html"),("Free Fonts","fonts.html"),("CV Builder","builders.html"),("Website Builder","builders.html#website")],
       "Company": [("About Us","about.html"),("Services","services.html"),("Portfolio","portfolio.html"),("Blog & Tutorials","blog.html"),("Contact Us","contact.html")],
       "Community": [("Marketplace","marketplace.html"),("Community","community.html"),("Earn & Grow","earn.html"),("Referral & Rewards","rewards.html"),("Login / Register","login.html")],
     }
@@ -92,7 +106,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=10"></script><script src="assets/app.js?v=10"></script>
+<script src="assets/data.js?v=11"></script><script src="assets/app.js?v=11"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -143,58 +157,78 @@ tools = [("ai-art.jpg","AI Image Tools","Generate & enhance visuals","studio.htm
 toolcards = "".join(f'<a class="card reveal" href="{u}"><img class="card-img" src="assets/img/{i}" alt="{n}" loading="lazy"><h3>{n}</h3><p>{d}</p></a>' for i,n,d,u in tools)
 
 home_body = f"""
-<section class="hero"><div class="wrap">
-<div><span class="eyebrow">Everything Creators Need, In One Place</span>
-<h1 data-cnt="hero-title">Create. Design. <span class="grad-text">Connect. Grow.</span></h1>
-<p class="lead" data-cnt="hero-sub">A premium digital home for graphic designers, freelancers and businesses — AI creative tools, design resources, portfolio and website builders, a marketplace and genuine earning opportunities.</p>
-<form class="hero-search" id="hero-search-form"><input id="hero-q" placeholder="Search PNGs, vectors, templates, fonts…"><button class="btn" type="submit">Search</button></form>
-<div class="trend"><span>Trending:</span><a href="library.html?q=islamic">Islamic</a><a href="library.html?q=car">Car</a><a href="library.html?q=wedding">Wedding</a><a href="library.html?q=logo">Logo</a><a href="library.html?q=banner">Banner</a><a href="fonts.html">Fonts</a></div>
-<div class="hero-cta" style="margin-top:18px"><a class="btn" href="studio.html">Open AI Studio</a><a class="btn ghost" href="library.html">Browse Resources</a></div>
-<div class="hero-stats"><div><b><span data-count="12000" data-suffix="+">0</span></b><span>Design resources</span></div><div><b><span data-count="850" data-suffix="+">0</span></b><span>Designers</span></div><div><b><span data-count="40" data-suffix="+">0</span></b><span>Creative tools</span></div><div><b><span data-count="98" data-suffix="%">0</span></b><span>Happy clients</span></div></div>
+<section class="hero2"><div class="wrap hero2-grid">
+<div>
+<span class="eyebrow">Your Creative Workspace</span>
+<h1>Imagine More.<br><span class="grad-text">Create</span> Better.</h1>
+<p class="hero-sub">Generate, edit, enhance and transform your creative ideas with powerful AI tools and professional design resources — all in one workspace.</p>
+<div class="hero-cta"><a class="btn lg" href="studio.html">Start Creating</a><a class="btn lg ghost light" href="studio.html">Explore AI Tools</a></div>
+<form class="hero-search" id="hero-search-form"><input id="hero-q" type="search" placeholder="Search PNGs, vectors, templates, fonts…"><button class="btn sm" type="submit">Search</button></form>
+<div class="trend"><span>Trending:</span><a href="library.html?q=islamic">Islamic</a><a href="library.html?q=car">Car</a><a href="library.html?q=wedding">Wedding</a><a href="library.html?q=logo">Logo</a><a href="fonts.html">Fonts</a></div>
 </div>
-<div class="hero-visual reveal">
-<img class="hero-main-img" src="assets/img/ai-art.jpg" alt="AI Creative Studio artwork">
-<div class="hero-chip chip-a"><img src="assets/img/branding.jpg" alt="Branding design workspace"><div><h4>Logo &amp; Branding</h4><p>Concepts in seconds</p></div></div>
-<div class="hero-chip chip-b"><img src="assets/img/team.jpg" alt="Creative team at work"><div><h4>Earn &amp; Grow</h4><p>Tasks &amp; rewards</p></div></div>
+<div class="hero-visual">
+<img class="hv-main" src="assets/img/ai-art.jpg" alt="AI generated artwork">
+<img class="hv-card hv-a" src="assets/img/branding.jpg" alt="Branding design">
+<img class="hv-card hv-b" src="assets/img/packaging.jpg" alt="Packaging design">
 </div>
-</div><div class="marquee"><div><span>LOGO DESIGN</span><span>BRANDING</span><span>AI STUDIO</span><span>PNG LIBRARY</span><span>FREE FONTS</span><span>CV BUILDER</span><span>WEBSITE GENERATOR</span><span>MARKETPLACE</span><span>EARN &amp; GROW</span><span>LOGO DESIGN</span><span>BRANDING</span><span>AI STUDIO</span><span>PNG LIBRARY</span><span>FREE FONTS</span><span>CV BUILDER</span><span>WEBSITE GENERATOR</span><span>MARKETPLACE</span><span>EARN &amp; GROW</span></div></div></section>
+</div></section>
 
-<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Stock Library</span><h2>Browse <span class="grad-text">creative categories</span></h2><p>PNGs, vectors, templates and fonts — search any word and matching resources appear instantly.</p></div>
-<div class="cat-tiles">
-<a class="cat-tile" href="library.html?q=png"><img src="assets/img/library.jpg" alt="PNG images"><span>PNG Images</span></a>
-<a class="cat-tile" href="library.html?q=vector"><img src="assets/img/ai-art.jpg" alt="Vectors"><span>Vectors</span></a>
-<a class="cat-tile" href="library.html?q=template"><img src="assets/img/social.jpg" alt="Templates"><span>Templates</span></a>
-<a class="cat-tile" href="library.html?q=islamic"><img src="assets/img/studio.jpg" alt="Islamic elements"><span>Islamic</span></a>
-<a class="cat-tile" href="library.html?q=wedding"><img src="assets/img/print.jpg" alt="Wedding elements"><span>Wedding</span></a>
-<a class="cat-tile" href="library.html?q=logo"><img src="assets/img/logo.jpg" alt="Logo templates"><span>Logos</span></a>
-<a class="cat-tile" href="library.html?q=car"><img src="assets/img/motion.jpg" alt="Automotive"><span>Cars</span></a>
-<a class="cat-tile" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Fonts"><span>Fonts</span></a>
+<section class="sec"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">AI Tools</span><h2>Everything You Need to Create</h2><p>Professional tools in one workspace. Browser tools run instantly; cloud AI activates with a connected provider.</p></div>
+<div class="tool-show">
+<a class="tool-card big" href="studio.html#ai"><img src="assets/img/ai-art.jpg" alt="AI Image Generator"><span class="tool-tag">AI Image Generator</span><span class="tool-desc">Text-to-image creation with style presets</span></a>
+<a class="tool-card" href="studio.html"><img src="assets/img/studio.jpg" alt="AI Image Editor"><span class="tool-tag">AI Image Editor</span><span class="tool-desc">Compress, convert, resize instantly</span></a>
+<a class="tool-card" href="studio.html#ai"><img src="assets/img/hero.jpg" alt="Image Upscaler"><span class="tool-tag">Image Upscaler</span><span class="tool-desc">2× and 4× enhancement</span></a>
+<a class="tool-card" href="studio.html#ai"><img src="assets/img/social.jpg" alt="Background Remover"><span class="tool-tag">Background Remover</span><span class="tool-desc">Clean transparent PNGs</span></a>
+<a class="tool-card" href="studio.html#logo"><img src="assets/img/logo.jpg" alt="AI Logo Generator"><span class="tool-tag">AI Logo Generator</span><span class="tool-desc">Logo concepts with SVG export</span></a>
+<a class="tool-card" href="library.html"><img src="assets/img/library.jpg" alt="Image to PNG"><span class="tool-tag">Image to PNG</span><span class="tool-desc">2,000+ design assets</span></a>
+<a class="tool-card" href="portfolio.html"><img src="assets/img/packaging.jpg" alt="Mockups"><span class="tool-tag">Mockups</span><span class="tool-desc">Presentation-ready design work</span></a>
+<a class="tool-card" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Font Library"><span class="tool-tag">Font Library</span><span class="tool-desc">2,100+ fonts with live preview</span></a>
 </div></div></section>
 
-<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">AI Tool Shortcuts</span><h2>Everything a designer needs, <span class="grad-text">one click away</span></h2><p>Working tools you can use right now — no fake buttons, no simulated results.</p></div>
-<div class="grid g4">{toolcards}</div></div></section>
+<section class="sec alt"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Explore</span><h2>Creative Categories</h2></div>
+<div class="cat-grid">
+<a class="cat-tile" href="library.html?q=art"><img src="assets/img/ai-art.jpg" alt="AI Art"><span>AI Art</span></a>
+<a class="cat-tile" href="library.html?q=photo"><img src="assets/img/hero.jpg" alt="Photography"><span>Photography</span></a>
+<a class="cat-tile" href="library.html?q=product"><img src="assets/img/packaging.jpg" alt="Product Design"><span>Product Design</span></a>
+<a class="cat-tile" href="library.html?q=logo"><img src="assets/img/branding.jpg" alt="Branding"><span>Branding</span></a>
+<a class="cat-tile" href="library.html?q=social"><img src="assets/img/social.jpg" alt="Social Media"><span>Social Media</span></a>
+<a class="cat-tile" href="library.html?q=illustration"><img src="assets/img/motion.jpg" alt="Illustrations"><span>Illustrations</span></a>
+<a class="cat-tile" href="portfolio.html"><img src="assets/img/web.jpg" alt="Mockups"><span>Mockups</span></a>
+<a class="cat-tile" href="library.html?q=background"><img src="assets/img/print.jpg" alt="Backgrounds"><span>Backgrounds</span></a>
+</div></div></section>
 
-<section class="sec" style="background:var(--surface2)"><div class="wrap"><div class="sec-head"><span class="eyebrow">Design Agency</span><h2>Professional graphic design services</h2><p>From logos to billboards — agency-quality design with clear pricing.</p></div>
-<div class="grid g3">{svc6}</div><p class="center" style="margin-top:28px"><a class="btn" href="services.html">All Services</a></p></div></section>
+<section class="sec"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Gallery</span><h2>Featured AI Creations</h2></div>
+<div class="gallery">
+<a class="gal-item tall" href="studio.html"><img src="assets/img/ai-art.jpg" alt="Neon City"><span class="gal-meta"><b>Neon City</b><small>AI Art · Creative Hub Studio</small></span></a>
+<a class="gal-item" href="studio.html"><img src="assets/img/branding.jpg" alt="Brand Identity"><span class="gal-meta"><b>Brand Identity</b><small>Branding · Creative Hub Studio</small></span></a>
+<a class="gal-item" href="studio.html"><img src="assets/img/packaging.jpg" alt="Packaging Suite"><span class="gal-meta"><b>Packaging Suite</b><small>Product · Creative Hub Studio</small></span></a>
+<a class="gal-item" href="studio.html"><img src="assets/img/motion.jpg" alt="Motion Poster"><span class="gal-meta"><b>Motion Poster</b><small>Social · Creative Hub Studio</small></span></a>
+<a class="gal-item wide" href="studio.html"><img src="assets/img/studio.jpg" alt="Studio Session"><span class="gal-meta"><b>Studio Session</b><small>Photography · Creative Hub Studio</small></span></a>
+</div></div></section>
 
-<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Resource Library</span><h2>Featured design resources</h2><p>PNGs, vectors and templates with real downloads. Sample assets are labelled; licensed uploads are managed in the admin panel.</p></div>
-<div class="grid g4">{res4}</div><p class="center" style="margin-top:28px"><a class="btn ghost" href="library.html">Open Full Library</a></p></div></section>
+<section class="sec alt"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Workflow</span><h2>From Idea to Final Creation</h2></div>
+<div class="flow">
+<div class="flow-step"><span class="flow-n">1</span><b>Generate</b><p>Create an image from your idea</p></div><span class="flow-arrow">→</span>
+<div class="flow-step"><span class="flow-n">2</span><b>Edit</b><p>Refine colours and composition</p></div><span class="flow-arrow">→</span>
+<div class="flow-step"><span class="flow-n">3</span><b>Remove BG</b><p>Isolate your subject cleanly</p></div><span class="flow-arrow">→</span>
+<div class="flow-step"><span class="flow-n">4</span><b>Upscale</b><p>Enhance to print quality</p></div><span class="flow-arrow">→</span>
+<div class="flow-step"><span class="flow-n">5</span><b>Export</b><p>Download the final artwork</p></div>
+</div></div></section>
 
-<section class="sec" style="background:var(--surface2)"><div class="wrap"><div class="sec-head"><span class="eyebrow">Portfolio</span><h2>Trending projects</h2><p>Recent work from the Creative Hub studio and community designers.</p></div>
-<div class="grid g3">{proj3}</div></div></section>
-
-<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Featured Designers</span><h2>Meet the creators</h2><p>Hire verified designers or join the marketplace and find clients.</p></div>
-<div class="grid g4">{des4}</div></div></section>
-
-<section class="sec" style="background:var(--surface2)"><div class="wrap"><div class="sec-head"><span class="eyebrow">Earn &amp; Grow</span><h2>Earning opportunities</h2><p>Genuine tasks with clear rewards. Points are loyalty rewards, not cash — see the earning disclaimer.</p></div>
-<div class="grid g2">{tasks2}</div><p class="center" style="margin-top:28px"><a class="btn" href="earn.html">View All Tasks</a></p></div></section>
-
-<section class="sec"><div class="wrap"><div class="sec-head"><span class="eyebrow">Testimonials</span><h2>What clients say</h2><p>Sample testimonials shown for layout — replace with real reviews before public launch.</p></div>
-<div class="grid g3">{testi}</div></div></section>
-
-<section class="sec"><div class="wrap"><div class="card" style="background:linear-gradient(135deg,#101426,#25204A);color:#fff;text-align:center;padding:48px 28px">
-<h2 style="font-size:32px">Build your portfolio website today</h2><p style="color:#c9cdea;margin:12px auto 22px;max-width:520px">Use the Creative Hub builders to create a professional CV and a complete website — then export it as a real ZIP file.</p>
-<a class="btn" href="builders.html">Start Building</a></div></div></section>
+<section class="sec"><div class="wrap">
+<div class="sec-head left"><span class="eyebrow">Resources</span><h2>Design Resource Library</h2><p>Searchable PNGs, vectors, templates and fonts — with real downloads.</p></div>
+<div class="grid g4">
+<a class="res-card" href="library.html?q=png"><img src="assets/img/library.jpg" alt="PNG assets"><b>PNG Assets</b><span>Transparent, ready to use</span></a>
+<a class="res-card" href="library.html?q=vector"><img src="assets/img/logo.jpg" alt="Vectors"><b>Vector Resources</b><span>Scalable SVG artwork</span></a>
+<a class="res-card" href="library.html?q=template"><img src="assets/img/social.jpg" alt="Templates"><b>Design Templates</b><span>Posters & social layouts</span></a>
+<a class="res-card" href="fonts.html"><img src="assets/img/fonts.jpg" alt="Fonts"><b>Fonts</b><span>2,100+ typefaces</span></a>
+</div>
+<div class="cta-band"><h2>Your Next Great Creation Starts Here.</h2><a class="btn lg light" href="studio.html">Explore Creative Hub</a></div>
+</div></section>
 """
 
 # ---------------- ABOUT ----------------
@@ -237,26 +271,38 @@ portfolio_body = phead("Portfolio","Work that speaks for itself","Branding, pack
 """
 
 # ---------------- STUDIO ----------------
-studio_body = phead("AI Creative Studio","Creative tools that actually work","Browser-powered tools run instantly. Cloud AI services show their real integration status — connect providers in the admin panel.") + """
-<section class="sec"><div class="wrap"><div data-tabs>
-<div class="tabs"><button class="tab on">Image Tools</button><button class="tab">Logo Maker</button><button class="tab">Content Generator</button><button class="tab">Attention Heatmap</button><button class="tab">More Tools</button><button class="tab">AI Integrations</button></div>
-
-<div class="panel on"><div class="tool-grid">
-<div class="work"><h3>Image Compressor &amp; Converter</h3><p class="muted small">Resize, compress and convert JPG/PNG/WebP — processed locally in your browser.</p>
+studio_body = phead("AI Tools","Your creative workspace","Browser-powered tools run instantly. Cloud AI services show their real integration status — connect providers in the admin panel.") + """
+<section class="sec"><div class="wrap"><div class="ws" data-tabs>
+<aside class="ws-side">
+<h3>Tools</h3>
+<div class="ws-tools">
+<button class="tab on">Image Editor</button><button class="tab">Logo Maker</button><button class="tab">Content Generator</button><button class="tab">Attention Heatmap</button><button class="tab">More Tools</button><button class="tab">AI Integrations</button>
+</div>
+<h3 style="margin-top:22px">Recent Projects</h3>
+<div id="ws-recent"><p class="small muted">No projects yet.</p></div>
+<p style="margin-top:12px"><a class="btn sm ghost" href="projects.html">Open Projects</a></p>
+<h3 style="margin-top:22px">Saved Creations</h3>
+<div id="ws-saved"><p class="small muted">Saved work appears in Projects.</p></div>
+</aside>
+<main class="ws-main">
+<div class="panel on"><div class="work">
+<h3>Image Editor</h3><p class="muted small">Upload an image to resize, compress and convert JPG/PNG/WebP — processed locally in your browser.</p>
 <div class="field" style="margin-top:14px"><label class="f">Upload image</label><input class="input" type="file" id="img-file" accept="image/*"></div>
-<div class="field"><label class="f">Max width (px)</label><input class="input" type="number" id="img-w" value="1200"></div>
-<div class="field"><label class="f">Output format</label><select class="input" id="img-fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
-<div class="field"><label class="f">Quality (JPG/WebP)</label><input class="input" type="range" id="img-q" min="0.3" max="1" step="0.05" value="0.9"></div>
-<div class="chips"><button class="btn sm ghost" id="img-apply">Apply Size</button><button class="btn sm" id="img-dl">Download</button></div>
-<p class="small muted" id="img-info" style="margin-top:10px"></p></div>
-<div class="work"><h3>Preview</h3><canvas class="preview" id="img-canvas" width="640" height="400"></canvas></div>
+<canvas class="preview" id="img-canvas" width="640" height="400" style="width:100%"></canvas>
+<p class="small muted" id="img-info" style="margin-top:10px">Your edited image will appear here.</p>
+<div class="grid g3" style="gap:10px;margin-top:14px">
+<div><label class="f">Max width (px)</label><input class="input" type="number" id="img-w" value="1200"></div>
+<div><label class="f">Output format</label><select class="input" id="img-fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+<div><label class="f">Quality (JPG/WebP)</label><input class="input" type="range" id="img-q" min="0.3" max="1" step="0.05" value="0.9"></div>
+</div>
+<div class="chips" style="margin-top:14px"><button class="btn sm ghost" id="img-apply">Apply Size</button><button class="btn sm" id="img-dl">Download</button></div>
 </div></div>
 
 <div class="panel" id="logo"><div class="tool-grid">
 <div class="work"><h3>Logo Maker</h3><p class="muted small">Template-based logo generator with real SVG export. AI logo concepts activate when an AI provider is connected.</p>
 <div class="field" style="margin-top:14px"><label class="f">Business name</label><input class="input" id="logo-name" value="Creative Hub"></div>
 <div class="field"><label class="f">Mark style</label><select class="input" id="logo-style"><option value="rounded">Rounded square</option><option value="circle">Circle</option><option value="hex">Hexagon</option></select></div>
-<div class="field"><label class="f">Gradient colours</label><div class="row"><input type="color" id="logo-c1" value="#7047EB"><input type="color" id="logo-c2" value="#19C8D8"></div></div>
+<div class="field"><label class="f">Gradient colours</label><div class="row"><input type="color" id="logo-c1" value="#7657FF"><input type="color" id="logo-c2" value="#25D9D0"></div></div>
 <div class="chips"><button class="btn sm" id="logo-gen">Generate Logo</button><button class="btn sm ghost hidden" id="logo-dl">Download SVG</button></div></div>
 <div class="work"><h3>Concept</h3><div id="logo-out" class="drop">Your logo will appear here</div></div>
 </div></div>
@@ -270,7 +316,7 @@ studio_body = phead("AI Creative Studio","Creative tools that actually work","Br
 </div></div>
 
 <div class="panel"><div class="tool-grid">
-<div class="work"><h3>Attention Heatmap</h3><p class="muted small">Upload a design to preview predicted attention hotspots. This is an AI-style prediction from colour/saturation analysis — not real eye-tracking.</p>
+<div class="work"><h3>Attention Heatmap</h3><p class="muted small">Upload a design to preview predicted attention hotspots. This is a prediction from colour/saturation analysis — not real eye-tracking.</p>
 <div class="field" style="margin-top:14px"><label class="f">Upload design</label><input class="input" type="file" id="hm-file" accept="image/*"></div>
 <p class="small" id="hm-tip"></p></div>
 <div class="work"><h3>Heatmap preview</h3><canvas class="preview" id="hm-canvas" width="520" height="340"></canvas></div>
@@ -280,7 +326,7 @@ studio_body = phead("AI Creative Studio","Creative tools that actually work","Br
 <div class="work"><h3>Colour Palette Generator</h3><p class="muted small">Click any colour to copy its hex code.</p><div class="palette" id="palette" style="margin:14px 0"></div><button class="btn sm" id="palette-gen">New Palette</button></div>
 <div class="work"><h3>QR Code Generator</h3><div class="field" style="margin-top:12px"><label class="f">Text or URL</label><input class="input" id="qr-text" placeholder="https://your-link.com"></div><div class="chips"><button class="btn sm" id="qr-gen">Generate QR</button><button class="btn sm ghost hidden" id="qr-dl">Download SVG</button></div><div id="qr-out" style="margin-top:14px"></div></div>
 <div class="work"><h3>DPI &amp; Print Size Calculator</h3><div class="grid g3" style="gap:10px;margin-top:12px"><div><label class="f">Width (in)</label><input class="input" type="number" id="dpi-w" value="8.5"></div><div><label class="f">Height (in)</label><input class="input" type="number" id="dpi-h" value="11"></div><div><label class="f">DPI</label><input class="input" type="number" id="dpi-d" value="300"></div></div><button class="btn sm" id="dpi-calc" style="margin-top:12px">Calculate</button><p id="dpi-out" style="margin-top:10px"></p></div>
-<div class="work"><h3>RGB → CMYK Reference</h3><div class="field" style="margin-top:12px"><label class="f">Hex colour</label><input class="input" id="cmyk-hex" value="#7047EB"></div><button class="btn sm" id="cmyk-calc">Convert</button><p id="cmyk-out" style="margin-top:10px"></p></div>
+<div class="work"><h3>RGB → CMYK Reference</h3><div class="field" style="margin-top:12px"><label class="f">Hex colour</label><input class="input" id="cmyk-hex" value="#7657FF"></div><button class="btn sm" id="cmyk-calc">Convert</button><p id="cmyk-out" style="margin-top:10px"></p></div>
 <div class="work"><h3>Font Pairing</h3><p style="font-family:'Playfair Display',serif;font-size:28px;margin-top:10px">Playfair Display</p><p class="muted">paired with Inter for clean body text — elegant headlines, readable paragraphs.</p><p style="font-family:'Bebas Neue',sans-serif;font-size:30px;margin-top:14px">BEBAS NEUE</p><p class="muted">paired with Manrope — bold posters with modern support text.</p></div>
 <div class="work"><h3>AI Prompt Library</h3><p class="muted small">Tap to copy a ready prompt.</p>
 <p style="margin-top:12px"><button class="btn sm ghost" data-prompt="Premium logo for a coffee brand, minimal geometric mark, deep indigo and gold, flat vector style, white background">Logo prompt</button>
@@ -288,31 +334,56 @@ studio_body = phead("AI Creative Studio","Creative tools that actually work","Br
 <button class="btn sm ghost" data-prompt="Modern SaaS dashboard UI, glassmorphism cards, purple and cyan gradients, clean typography, dark navy background">UI prompt</button></p></div>
 </div></div>
 
-<div class="panel"><div class="notice warn" style="margin-bottom:20px"><b>Integration status:</b> cloud AI providers are not connected yet, so these tools do not pretend to generate results. Connect a provider in the <a href="admin/admin.html" style="text-decoration:underline">admin panel</a> to activate them with credit tracking.</div>
+<div class="panel" id="ai"><div class="notice warn" style="margin-bottom:20px"><b>Integration status:</b> cloud AI providers are not connected yet, so these tools do not pretend to generate results. Connect a provider in the <a href="admin/admin.html" style="text-decoration:underline">admin panel</a> to activate them with credit tracking.</div>
+<div class="field"><label class="f">Describe your image</label><input class="input" id="ai-prompt" placeholder="e.g. Luxury perfume product photo, studio lighting" disabled></div>
 <div class="grid g3">
-<div class="card"><div class="ic">✦</div><h3>AI Image Generator</h3><p>Text-to-image and image-to-image with style presets and history.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
-<div class="card"><div class="ic">⬔</div><h3>Background Remover</h3><p>Transparent PNG output with before/after preview.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
-<div class="card"><div class="ic">⬢</div><h3>Image Upscaler</h3><p>2× and 4× enhancement with detail recovery.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
+<div class="card"><h3>AI Image Generator</h3><p>Text-to-image and image-to-image with style presets and history.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
+<div class="card"><h3>Background Remover</h3><p>Transparent PNG output with before/after preview.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
+<div class="card"><h3>Image Upscaler</h3><p>2× and 4× enhancement with detail recovery.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
+<div class="card"><h3>AI Photo Enhancer</h3><p>Lighting, colour and sharpness enhancement.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
+<div class="card"><h3>Video Generator</h3><p>Short-form video creation from prompts and images.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
+<div class="card"><h3>Text to Speech</h3><p>Voiceovers for videos, ads and presentations.</p><p style="margin-top:12px"><span class="pill amber">API not connected</span></p></div>
 </div>
-<div class="card" style="margin-top:20px"><h3>AI Credits</h3><p>When a provider is connected, usage is metered per tool. Plans: Starter 50 credits · Creator 250 · Professional 1,000 · Elite unlimited fair-use. Admins control pricing and per-user limits.</p></div>
+<div class="card" style="margin-top:20px"><h3>AI Credits</h3><p>When a provider is connected, usage is metered per tool. Plans: Starter 50 credits · Creator 250 · Professional 1,000 · Elite unlimited fair-use. Admins control pricing and per-user limits.</p><p style="margin-top:12px"><a class="btn sm ghost" href="admin/admin.html">Configure in Admin</a></p></div>
 </div>
 
+<div class="ws-actions">
+<button class="btn sm" id="ws-process">Process Image</button>
+<button class="btn sm ghost" id="ws-save">Save to Projects</button>
+<button class="btn sm ghost" id="ws-download">Download</button>
+<span class="small muted">Image tools run locally in your browser.</span>
+</div>
+</main>
+<aside class="ws-settings">
+<h3>Settings</h3>
+<div class="field"><label class="f">AI model</label><select class="input" disabled><option>Connect a provider to enable models</option></select></div>
+<div class="field"><label class="f">Output width (px)</label><input class="input" type="number" id="ws-w" value="1200"></div>
+<div class="field"><label class="f">Format</label><select class="input" id="ws-fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+<div class="field"><label class="f">Quality</label><input class="input" type="range" id="ws-q" min="0.3" max="1" step="0.05" value="0.9"></div>
+<div class="field"><label class="f">Variations</label><select class="input" disabled><option>Available with AI provider</option></select></div>
+<p class="small muted">Settings apply to the Image Editor. AI generation settings unlock when a provider is connected.</p>
+</aside>
 </div></div></section>
 """
 
 # ---------------- LIBRARY ----------------
 res_all = "".join(resource_card(r) for r in D["resources"])
-lib_body = phead("Resource Library","PNG, vector & template library","2,000 searchable design resources with real SVG/PNG downloads. Type any word — Islamic, wedding, logo, car — and matching resources appear instantly. Sample assets are labelled with their licence status.") + f"""
-<section class="sec"><div class="wrap"><div class="stock-layout">
+lib_body = phead("Design Assets","PNG, vector & template library","2,000 searchable Creative Hub design resources with real SVG/PNG downloads. Type any word — Islamic, wedding, logo, car — and matching resources appear instantly.") + f"""
+<section class="sec"><div class="wrap">
+<div class="trend lib-quick" id="lib-quick"><span>Popular:</span><button class="chip" data-lib-tag="islamic">Islamic</button><button class="chip" data-lib-tag="wedding">Wedding</button><button class="chip" data-lib-tag="logo">Logo</button><button class="chip" data-lib-tag="car">Car</button><button class="chip" data-lib-tag="background">Background</button><button class="chip" data-lib-tag="social media">Social Media</button><button class="chip" data-lib-tag="nature">Nature</button><button class="chip" data-lib-tag="food">Food</button><button class="chip" data-lib-tag="template">Templates</button></div>
+<div class="stock-layout">
 <aside class="filter-box">
 <h3>File Type</h3><div class="chips col" id="lib-chips">
 <button class="chip on" data-lib-filter="All">All</button><button class="chip" data-lib-filter="PNG">PNG</button><button class="chip" data-lib-filter="Vector">Vector</button><button class="chip" data-lib-filter="Template">Templates</button>
 </div>
 <h3>Categories</h3><div id="lib-cats" class="filter-list"></div>
 <h3>Styles</h3><div id="lib-styles" class="filter-list"></div>
+<h3>Your Library</h3><label class="check"><input type="checkbox" id="lib-favonly"> Favourites only</label>
 </aside>
 <div>
-<div class="toolbar"><input class="input grow" id="lib-search" placeholder="Search 2,000 resources…"></div>
+<div class="toolbar"><input class="input grow" id="lib-search" placeholder="Search 2,000 resources…">
+<select class="input" id="lib-sort" style="max-width:180px"><option value="featured">Featured</option><option value="az">Title A–Z</option><option value="za">Title Z–A</option><option value="type">File type</option></select>
+<div class="chips"><button class="chip on" data-lib-view="grid">Grid</button><button class="chip" data-lib-view="compact">Compact</button></div></div>
 <p class="muted small" id="lib-count" style="margin:6px 0 18px"></p>
 <div class="grid g3" id="lib-grid"></div>
 <p class="center" style="margin-top:28px"><button class="btn ghost" id="lib-more">Load More Resources</button></p>
@@ -555,6 +626,14 @@ legal_body = phead("Legal & Policies","Trust, privacy and terms","Plain-language
 </div></section>
 """
 
+projects_body = phead("Projects","Your creative projects","Create projects, save creations from the studio, and organise reference images. This preview stores projects locally in your browser; production sync uses the connected database.") + """
+<section class="sec"><div class="wrap">
+<div class="toolbar"><input class="input grow" id="proj-name" placeholder="New project name…"><button class="btn" id="proj-create">Create Project</button></div>
+<div class="grid g3" id="projects-grid"></div>
+<div class="notice" style="margin-top:26px"><b>Local workspace:</b> projects and uploaded reference images are saved in this browser only until the production database is connected.</div>
+</div></section>
+"""
+
 PAGES = {
  "index.html": page("index.html","Home","Creative Hub — AI-powered graphic designer digital hub, creative marketplace and earning platform.", home_body),
  "about.html": page("about.html","About Us","About Creative Hub Creative Hub.", about_body),
@@ -572,6 +651,7 @@ PAGES = {
  "contact.html": page("contact.html","Contact Us","Contact Creative Hub for design services.", contact_body),
  "login.html": page("login.html","Login","Login or register at Creative Hub.", login_body),
  "legal.html": page("legal.html","Legal & Policies","Creative Hub privacy, terms and licensing.", legal_body),
+ "projects.html": page("projects.html","Projects","Creative Hub projects workspace.", projects_body),
 }
 for name, html in PAGES.items():
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(html)

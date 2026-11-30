@@ -323,23 +323,36 @@ function previewSVG(it,forDownload){var p=palette(it);var key=artKey(it);var art
  var defs='<defs><linearGradient id="g'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+(it.type==="Vector"?p.bg1:p.a)+'"/><stop offset="1" stop-color="'+(it.type==="Vector"?p.bg2:p.b)+'"/></linearGradient><pattern id="ck'+uid+'" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#EDF0F7"/><rect width="12" height="12" fill="#D7DCEA"/><rect x="12" y="12" width="12" height="12" fill="#D7DCEA"/></pattern></defs>';
  if(forDownload){return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 400 300">'+defs+bg+(it.type==="Template"?"":'<text x="200" y="288" font-family="Arial" font-size="13" fill="'+p.dark+'" text-anchor="middle">'+esc(it.title)+' · Creative Hub sample asset</text>')+'</svg>'}
  return '<svg viewBox="0 0 400 300" role="img" aria-label="'+esc(it.title)+'">'+defs+bg+'</svg>'}
-var filter="All",query="",shown=48,catFilter="All",styleFilter="All";
-function matches(it){if(filter!=="All"&&it.type!==filter)return false;if(catFilter!=="All"&&it.cat!==catFilter)return false;if(styleFilter!=="All"&&it.style!==styleFilter)return false;if(!query)return true;return query.split(/\s+/).every(function(w){return it.kw.indexOf(w)>-1})}
-function card(it){var idx=items.indexOf(it);return '<div class="card"><div class="lib-art">'+previewSVG(it,false)+'</div><div class="between"><span class="pill">'+esc(it.type)+'</span><span class="small muted">'+esc(it.cat)+'</span></div><h3 style="margin-top:10px">'+esc(it.title)+'</h3><div class="meta"><span>'+esc(it.format)+'</span><span>'+esc(it.size)+'</span><span>Creative Hub sample asset</span></div><div class="chips"><button class="btn sm" data-lib-dl="svg" data-idx="'+idx+'">SVG</button><button class="btn sm ghost" data-lib-dl="png" data-idx="'+idx+'">PNG</button><button class="btn sm ghost" data-fav="'+esc(it.title)+'">♡ Save</button></div></div>'}
-function render(){var list=items.filter(matches);grid.innerHTML=list.slice(0,shown).map(card).join("")||'<p class="muted">No resources match your search. Try another word.</p>';var c=$("#lib-count");if(c)c.textContent=list.length.toLocaleString()+" resources"+(query?' for "'+query+'"':"")+" — showing "+Math.min(shown,list.length).toLocaleString();var m=$("#lib-more");if(m)m.style.display=shown<list.length?"":"none"}
+var filter="All",query="",shown=48,catFilter="All",styleFilter="All",sortMode="featured",viewMode="grid",favOnly=false;
+function matches(it){if(filter!=="All"&&it.type!==filter)return false;if(catFilter!=="All"&&it.cat!==catFilter)return false;if(styleFilter!=="All"&&it.style!==styleFilter)return false;if(favOnly&&lsGet("favs",[]).indexOf(it.title)===-1)return false;if(!query)return true;return query.split(/\s+/).every(function(w){return it.kw.indexOf(w)>-1})}
+function sortedLib(list){var l=list.slice();if(sortMode==="az")l.sort(function(a,b){return a.title.localeCompare(b.title)});else if(sortMode==="za")l.sort(function(a,b){return b.title.localeCompare(a.title)});else if(sortMode==="type")l.sort(function(a,b){return a.type.localeCompare(b.type)||a.title.localeCompare(b.title)});return l}
+function dlItem(it,fmt){if(!it)return;var svg=previewSVG(it,true);var name=it.title.replace(/[^a-z0-9]+/gi,"-");
+ if(fmt==="svg"){download(name+".svg",new Blob([svg],{type:"image/svg+xml"}));toast("SVG downloaded")}
+ else{var img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=1200;c.height=900;c.getContext("2d").drawImage(img,0,0,1200,900);c.toBlob(function(bl){download(name+".png",bl);toast("PNG downloaded")})};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+ var h=lsGet("downloads",[]);h.unshift({title:it.title,at:new Date().toISOString()});lsSet("downloads",h)}
+function toggleFav(title){var f=lsGet("favs",[]),i=f.indexOf(title);if(i>-1){f.splice(i,1);toast("Removed from favourites")}else{f.push(title);toast("Saved to favourites")}lsSet("favs",f);if(favOnly)render()}
+function card(it){var idx=items.indexOf(it);return '<div class="card lib-card"><div class="lib-art">'+previewSVG(it,false)+'<div class="lib-actions"><button class="btn sm" data-lib-open="'+idx+'">Preview</button><button class="btn sm ghost" data-lib-dl="svg" data-idx="'+idx+'">SVG</button><button class="btn sm ghost" data-lib-dl="png" data-idx="'+idx+'">PNG</button><button class="btn sm ghost" data-fav="'+esc(it.title)+'">♡</button></div></div><div class="between"><span class="pill">'+esc(it.type)+'</span><span class="pill green">Free sample</span></div><h3 class="lib-title">'+esc(it.title)+'</h3><div class="meta"><span>'+esc(it.cat)+'</span><span>SVG · PNG</span><span>1200 × 900</span></div></div>'}
+function openDetail(idx){var it=items[idx];if(!it)return;var rel=items.filter(function(x){return x.cat===it.cat&&x!==it}).slice(0,4);
+ nxModal('<div class="between"><span class="pill">'+esc(it.type)+'</span><span class="pill green">Free sample</span></div><h2 style="margin:12px 0 6px">'+esc(it.title)+'</h2><div class="lib-detail-art">'+previewSVG(it,false)+'</div><div class="meta" style="margin-top:14px"><span><b>Category:</b> '+esc(it.cat)+'</span><span><b>Style:</b> '+esc(it.style)+'</span><span><b>Export:</b> SVG · PNG</span><span><b>Size:</b> 1200 × 900 px</span></div><p class="small muted"><b>Licence:</b> Creative Hub-generated sample asset for this demo build. Production uploads carry a per-asset licence and source record in the admin panel.</p><div class="chips" style="margin-top:14px"><button class="btn sm" data-detail-dl="svg">Download SVG</button><button class="btn sm ghost" data-detail-dl="png">Download PNG</button><button class="btn sm ghost" data-detail-fav>♡ Save</button><button class="btn sm ghost" onclick="nxCloseModal()">Close</button></div><h3 style="margin-top:18px">Related resources</h3><div class="chips">'+rel.map(function(r){return '<button class="chip" data-rel="'+items.indexOf(r)+'">'+esc(r.title)+'</button>'}).join("")+'</div>');
+ $$("[data-detail-dl]").forEach(function(b){b.addEventListener("click",function(){dlItem(it,b.getAttribute("data-detail-dl"))})});
+ var fb=$("[data-detail-fav]");if(fb)fb.addEventListener("click",function(){toggleFav(it.title)});
+ $$("[data-rel]").forEach(function(b){b.addEventListener("click",function(){openDetail(parseInt(b.getAttribute("data-rel"),10))})})}
+function render(){var list=sortedLib(items.filter(matches));grid.className="grid "+(viewMode==="compact"?"g4 compact":"g3");grid.innerHTML=list.slice(0,shown).map(card).join("")||'<p class="muted">No resources match your search. Try another word or clear filters.</p>';var c=$("#lib-count");if(c)c.textContent=list.length.toLocaleString()+" resources"+(query?' for "'+query+'"':"")+" — showing "+Math.min(shown,list.length).toLocaleString();var m=$("#lib-more");if(m)m.style.display=shown<list.length?"":"none"}
 var inp=$("#lib-search");if(inp)inp.addEventListener("input",function(){query=inp.value.trim().toLowerCase();shown=48;render()});
+$$("[data-lib-tag]").forEach(function(b){b.addEventListener("click",function(){var q=b.getAttribute("data-lib-tag");query=q.toLowerCase();if(inp)inp.value=q;shown=48;render()})});
 $$("#lib-chips [data-lib-filter]").forEach(function(ch){ch.addEventListener("click",function(){$$("#lib-chips .chip").forEach(function(x){x.classList.remove("on")});ch.classList.add("on");filter=ch.getAttribute("data-lib-filter");shown=48;render()})});
+var sortSel=$("#lib-sort");if(sortSel)sortSel.addEventListener("change",function(){sortMode=sortSel.value;shown=48;render()});
+$$("[data-lib-view]").forEach(function(b){b.addEventListener("click",function(){viewMode=b.getAttribute("data-lib-view");$$("[data-lib-view]").forEach(function(x){x.classList.toggle("on",x===b)});render()})});
+var favT=$("#lib-favonly");if(favT)favT.addEventListener("change",function(){favOnly=favT.checked;shown=48;render()});
 var more=$("#lib-more");if(more)more.addEventListener("click",function(){shown+=48;render()});
 function buildFilterList(el,values,attr,setter){if(!el)return;el.innerHTML=values.map(function(v,i){return '<button class="fbtn'+(i===0?" on":"")+'" data-val="'+esc(v)+'">'+esc(v)+'</button>'}).join("");el.addEventListener("click",function(e){var b=e.target.closest("[data-val]");if(!b)return;$$(".fbtn",el).forEach(function(x){x.classList.remove("on")});b.classList.add("on");setter(b.getAttribute("data-val"));shown=48;render()})}
 buildFilterList($("#lib-cats"),["All"].concat(CATS.map(function(c){return c[0]})),"cat",function(v){catFilter=v});
 buildFilterList($("#lib-styles"),["All"].concat(STYLES),"style",function(v){styleFilter=v});
 var qp=new URLSearchParams(location.search).get("q");if(qp){query=qp.trim().toLowerCase();if(inp)inp.value=qp}
-grid.addEventListener("click",function(e){var b=e.target.closest("[data-lib-dl],[data-fav]");if(!b)return;
- if(b.hasAttribute("data-lib-dl")){var it=items[parseInt(b.getAttribute("data-idx"),10)];if(!it)return;var svg=previewSVG(it,true);var name=it.title.replace(/[^a-z0-9]+/gi,"-");
-  if(b.getAttribute("data-lib-dl")==="svg"){download(name+".svg",new Blob([svg],{type:"image/svg+xml"}));toast("SVG downloaded")}
-  else{var img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=1200;c.height=900;c.getContext("2d").drawImage(img,0,0,1200,900);c.toBlob(function(bl){download(name+".png",bl);toast("PNG downloaded")})};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
-  var h=lsGet("downloads",[]);h.unshift({title:it.title,at:new Date().toISOString()});lsSet("downloads",h)}
- else{var f=lsGet("favs",[]),t3=b.getAttribute("data-fav"),i=f.indexOf(t3);if(i>-1){f.splice(i,1);toast("Removed from favourites")}else{f.push(t3);toast("Saved to favourites")}lsSet("favs",f)}});
+grid.addEventListener("click",function(e){var b=e.target.closest("[data-lib-dl],[data-lib-open],[data-fav]");if(!b)return;
+ if(b.hasAttribute("data-lib-open")){openDetail(parseInt(b.getAttribute("data-lib-open"),10));return}
+ if(b.hasAttribute("data-lib-dl")){dlItem(items[parseInt(b.getAttribute("data-idx"),10)],b.getAttribute("data-lib-dl"));return}
+ toggleFav(b.getAttribute("data-fav"))});
 render();
 })();
 
@@ -532,4 +545,60 @@ if(chatForm){function renderChat(){var box=$("#chat-box");var msgs=lsGet("chat",
 
 /* ---------- Referral wallet ---------- */
 var ptsEl=$("#points-balance");if(ptsEl){var tx=lsGet("wallet",[{type:"Welcome bonus",amount:50,status:"Approved"}]);var bal=tx.filter(function(x){return x.status==="Approved"}).reduce(function(a,x){return a+x.amount},0);ptsEl.textContent=bal+" pts";var txBox=$("#wallet-tx");if(txBox)txBox.innerHTML=tx.map(function(x){return '<div class="kv"><span>'+x.type+'</span><span>'+x.amount+' pts · <span class="pill green">'+x.status+'</span></span></div>'}).join("")}
+})();
+
+/* ---------- Workspace settings, studio save, projects ---------- */
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function lsGet(k,f){try{var v=localStorage.getItem("nx_"+k);return v?JSON.parse(v):f}catch(e){return f}}
+function lsSet(k,v){try{localStorage.setItem("nx_"+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){if(window.nxToast)window.nxToast(m)}
+function getProjects(){return lsGet("projects",[])}
+function setProjects(p){lsSet("projects",p)}
+function projectThumb(p){return p.files&&p.files.length?p.files[0].data:""}
+
+/* Activate studio panel from URL hash (#ai, #logo) */
+if(location.hash){var target=$(location.hash);if(target&&target.classList.contains("panel")){var box=target.closest("[data-tabs]");if(box){var panels=$$(".panel",box),tabs=$$(".tab",box);var i=panels.indexOf(target);if(i>-1&&tabs[i])tabs[i].click()}}}
+
+/* Workspace settings sync with image editor */
+function syncPair(a,b){var x=$(a),y=$(b);if(!x||!y)return;x.addEventListener("input",function(){y.value=x.value});y.addEventListener("input",function(){x.value=y.value})}
+syncPair("#ws-w","#img-w");syncPair("#ws-fmt","#img-fmt");syncPair("#ws-q","#img-q");
+var proc=$("#ws-process");if(proc)proc.addEventListener("click",function(){var b=$("#img-apply");if(b)b.click()});
+var dl=$("#ws-download");if(dl)dl.addEventListener("click",function(){var b=$("#img-dl");if(b)b.click()});
+function renderWsSide(){var rec=$("#ws-recent"),sav=$("#ws-saved");var ps=getProjects();
+ if(rec)rec.innerHTML=ps.length?ps.slice(0,5).map(function(p){return '<p class="small" style="margin:6px 0"><a href="projects.html">'+esc(p.name)+'</a> <span class="muted">· '+(p.files?p.files.length:0)+' files</span></p>'}).join(""):'<p class="small muted">No projects yet.</p>';
+ if(sav){var withFiles=ps.filter(function(p){return p.files&&p.files.length});sav.innerHTML=withFiles.length?withFiles.slice(0,4).map(function(p){return '<p class="small" style="margin:6px 0"><a href="projects.html">'+esc(p.name)+'</a></p>'}).join(""):'<p class="small muted">Saved work appears in Projects.</p>'}}
+renderWsSide();
+var saveBtn=$("#ws-save");
+if(saveBtn)saveBtn.addEventListener("click",function(){var file=$("#img-file"),canvas=$("#img-canvas");
+ if(!file||!file.files.length||!canvas){toast("Upload an image first, then save it");return}
+ var apply=$("#img-apply");if(apply)apply.click();
+ var scale=Math.min(1,800/canvas.width);var c=document.createElement("canvas");c.width=Math.round(canvas.width*scale);c.height=Math.round(canvas.height*scale);c.getContext("2d").drawImage(canvas,0,0,c.width,c.height);
+ var data=c.toDataURL("image/jpeg",0.78);var ps=getProjects();var proj=ps.filter(function(p){return p.name==="Studio Creations"})[0];
+ if(!proj){proj={id:"p"+Date.now(),name:"Studio Creations",files:[],updated:new Date().toISOString()};ps.unshift(proj)}
+ proj.files=proj.files||[];proj.files.unshift({name:"Studio image "+new Date().toLocaleTimeString(),data:data});proj.updated=new Date().toISOString();setProjects(ps);renderWsSide();toast("Saved to Projects")});
+
+/* Projects page */
+var grid=$("#projects-grid");if(!grid)return;
+function renderProjects(){var ps=getProjects();
+ grid.innerHTML=ps.length?ps.map(function(p){var th=projectThumb(p);return '<div class="card proj-card">'+(th?'<img src="'+th+'" alt="'+esc(p.name)+'">':'<div class="proj-thumb">'+esc((p.name||"P").charAt(0).toUpperCase())+'</div>')+'<h3>'+esc(p.name)+'</h3><div class="meta"><span>'+(p.files?p.files.length:0)+' files</span><span>Updated '+new Date(p.updated||Date.now()).toLocaleDateString()+'</span></div><div class="chips"><button class="btn sm" data-proj-open="'+p.id+'">Open</button><label class="btn sm ghost">Upload<input type="file" accept="image/*" multiple hidden data-proj-upload="'+p.id+'"></label><button class="btn sm ghost" data-proj-del="'+p.id+'">Delete</button></div></div>'}).join(""):'<div class="notice proj-empty"><b>No projects yet.</b> Create your first project above, or save an image from the AI Studio.</div>';
+ $$("[data-proj-open]",grid).forEach(function(b){b.addEventListener("click",function(){openProject(b.getAttribute("data-proj-open"))})});
+ $$("[data-proj-del]",grid).forEach(function(b){b.addEventListener("click",function(){confirmDelete(b.getAttribute("data-proj-del"))})});
+ $$("[data-proj-upload]",grid).forEach(function(inp){inp.addEventListener("change",function(){uploadFiles(inp.getAttribute("data-proj-upload"),inp.files)})})}
+function uploadFiles(id,files){if(!files||!files.length)return;var ps=getProjects();var p=ps.filter(function(x){return x.id===id})[0];if(!p)return;p.files=p.files||[];var pending=files.length;
+ Array.prototype.forEach.call(files,function(f){var img=new Image();img.onload=function(){var scale=Math.min(1,800/img.width);var c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);p.files.unshift({name:f.name,data:c.toDataURL("image/jpeg",0.78)});p.updated=new Date().toISOString();if(--pending===0){setProjects(ps);renderProjects();toast("Images added to project")}};img.onerror=function(){if(--pending===0){setProjects(ps);renderProjects()}};img.src=URL.createObjectURL(f)})}
+function openProject(id){var ps=getProjects();var p=ps.filter(function(x){return x.id===id})[0];if(!p)return;
+ nxModal('<h2 style="margin-bottom:12px">Project</h2><div class="field"><label class="f">Project name</label><input class="input" id="proj-edit-name" value="'+esc(p.name)+'"></div><div class="chips"><button class="btn sm" id="proj-save-name">Save Name</button><label class="btn sm ghost">Upload Images<input type="file" accept="image/*" multiple hidden id="proj-modal-upload"></label><button class="btn sm ghost" onclick="nxCloseModal()">Close</button></div><h3 style="margin-top:18px">Files ('+(p.files?p.files.length:0)+')</h3>'+(p.files&&p.files.length?'<div class="proj-files">'+p.files.map(function(f,i){return '<div><img src="'+f.data+'" alt="'+esc(f.name)+'"><p class="small muted">'+esc(f.name)+'</p><button class="btn sm ghost" data-proj-rmfile="'+i+'">Remove</button></div>'}).join("")+'</div>':'<p class="muted">No files yet. Upload reference images or save work from the studio.</p>'));
+ var sn=$("#proj-save-name");if(sn)sn.addEventListener("click",function(){var v=$("#proj-edit-name").value.trim();if(!v){toast("Enter a project name");return}p.name=v;p.updated=new Date().toISOString();setProjects(ps);renderProjects();toast("Project renamed")});
+ var up=$("#proj-modal-upload");if(up)up.addEventListener("change",function(){uploadFiles(id,up.files);setTimeout(function(){openProject(id)},600)});
+ $$("[data-proj-rmfile]").forEach(function(b){b.addEventListener("click",function(){p.files.splice(parseInt(b.getAttribute("data-proj-rmfile"),10),1);p.updated=new Date().toISOString();setProjects(ps);renderProjects();openProject(id)})})}
+function confirmDelete(id){var ps=getProjects();var p=ps.filter(function(x){return x.id===id})[0];if(!p)return;
+ nxModal('<h2 style="margin-bottom:10px">Delete project?</h2><p class="muted">“'+esc(p.name)+'” and its '+(p.files?p.files.length:0)+' local files will be removed from this browser.</p><div class="chips" style="margin-top:16px"><button class="btn sm" id="proj-confirm-del">Delete Project</button><button class="btn sm ghost" onclick="nxCloseModal()">Cancel</button></div>');
+ var b=$("#proj-confirm-del");if(b)b.addEventListener("click",function(){setProjects(ps.filter(function(x){return x.id!==id}));nxCloseModal();renderProjects();toast("Project deleted")})}
+var createBtn=$("#proj-create");
+if(createBtn)createBtn.addEventListener("click",function(){var inp=$("#proj-name");var name=inp.value.trim();if(!name){toast("Enter a project name");return}var ps=getProjects();ps.unshift({id:"p"+Date.now(),name:name,files:[],updated:new Date().toISOString()});setProjects(ps);inp.value="";renderProjects();toast("Project created")});
+renderProjects();
 })();
