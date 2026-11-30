@@ -484,3 +484,4 @@ header.site{box-shadow:none;border-bottom:1px solid rgba(255,255,255,.08)}
 .mg-hero-list{height:280px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
 .mg-hero-track{display:grid;gap:14px;animation:mgUp 16s linear infinite}
 @keyframes mgUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.mg-hero{background:linear-gradient(90deg,rgba(24,8,18,.62),rgba(24,8,18,.18) 55%,rgba(24,8,18,.28)),url('img/hero-cinematic.jpg') 80% center/cover}
