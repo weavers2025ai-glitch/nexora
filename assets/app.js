@@ -666,3 +666,20 @@ document.querySelectorAll("[data-tool-filter]").forEach(function(b){b.addEventLi
 (function(){var ms=[].slice.call(document.querySelectorAll(".mg-model"));if(!ms.length)return;var i=0;function cyc(){ms.forEach(function(m,k){m.classList.toggle("on",k===i)});i=(i+1)%ms.length}cyc();setInterval(cyc,2600)})();
 (function(){var sh=[].slice.call(document.querySelectorAll(".mg-show"));if(!sh.length)return;var dots=[].slice.call(document.querySelectorAll(".mg-dots span")),i=0;setInterval(function(){i=(i+1)%sh.length;sh.forEach(function(s,k){s.classList.toggle("on",k===i)});dots.forEach(function(d,k){d.classList.toggle("on",k===i)})},4500)})();
 (function(){var sh=[].slice.call(document.querySelectorAll(".mg-show"));if(!sh.length)return;var t=document.getElementById("mgShowTitle"),d=document.getElementById("mgShowDesc");setInterval(function(){var cur=sh.findIndex(function(s){return s.classList.contains("on")});if(t)t.textContent=sh[cur].dataset.title;if(d)d.textContent=sh[cur].dataset.desc},4500)})();
+
+/* Login page: rotating cinematic media + provider status */
+(function(){
+var slides=document.querySelectorAll(".auth-slide");
+if(slides.length){
+var tabs=document.querySelectorAll(".auth-media-tabs span"),ct=document.getElementById("auth-cap-t"),cs=document.getElementById("auth-cap-s"),i=0;
+function show(n){slides.forEach(function(sl,k){sl.classList.toggle("on",k===n);var v=sl.querySelector("video");if(v){if(k===n){v.play().catch(function(){})}else{v.pause()}}});tabs.forEach(function(t,k){t.classList.toggle("on",k===n)});if(ct)ct.textContent=slides[n].getAttribute("data-t");if(cs)cs.textContent=slides[n].getAttribute("data-s");i=n}
+show(0);setInterval(function(){show((i+1)%slides.length)},4200);
+tabs.forEach(function(t,k){t.addEventListener("click",function(){show(k)})});
+}
+var st=document.getElementById("provider-status");
+document.querySelectorAll("[data-provider]").forEach(function(b){b.addEventListener("click",function(){var n=b.getAttribute("data-provider");if(st)st.textContent=n+" sign-in is not connected yet. Connect the "+n+" OAuth provider to enable it.";if(window.nxToast)nxToast(n+" sign-in is not connected yet")})});
+var ea=document.getElementById("email-auth");
+function showEmail(reg){if(ea){ea.hidden=false;ea.scrollIntoView({behavior:"smooth",block:"center"})}if(reg){var t=document.getElementById("auth-reg-tab");if(t)t.click()}}
+var eb=document.getElementById("auth-email-btn");if(eb)eb.addEventListener("click",function(){showEmail(false)});
+var sl=document.getElementById("auth-signup-link");if(sl)sl.addEventListener("click",function(){showEmail(true)});
+})();

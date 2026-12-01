@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=39">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=40">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -124,7 +124,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=39"></script><script src="assets/app.js?v=39"></script>
+<script src="assets/data.js?v=40"></script><script src="assets/app.js?v=40"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -626,9 +626,31 @@ contact_body = phead("Contact Us","Tell us about your project","Send an enquiry 
 """
 
 # ---------------- LOGIN ----------------
-login_body = phead("Account","Login or create your account","This preview stores accounts locally in your browser. Production launch uses secure server authentication with email verification.") + """
-<section class="sec"><div class="wrap" style="max-width:560px"><div data-tabs>
-<div class="tabs"><button class="tab on">Login</button><button class="tab">Register</button></div>
+login_body = """
+<section class="auth-split">
+<div class="auth-media" id="auth-media">
+<div class="auth-slide on" data-t="From idea to final design" data-s="Generate, edit and refine visuals with professional control."><video src="assets/img/clip-hero.mp4" muted loop playsinline autoplay></video></div>
+<div class="auth-slide" data-t="Motion that sells the story" data-s="Cinematic clips and campaign visuals, made in one workspace."><video src="assets/img/clip-motorcycle.mp4" muted loop playsinline></video></div>
+<div class="auth-slide" data-t="Product shots with presence" data-s="Turn a simple product photo into a campaign-ready scene."><video src="assets/img/clip-car.mp4" muted loop playsinline></video></div>
+<div class="auth-slide" data-t="Brands built to be remembered" data-s="Logos, fonts and layouts that stay consistent everywhere."><img src="assets/img/case-magazine.jpg" alt="Creative Hub brand work"></div>
+<div class="auth-slide" data-t="Create in 3D and beyond" data-s="Explore new dimensions for products, spaces and stories."><img src="assets/img/panel-3d.jpg" alt="Creative Hub 3D work"></div>
+<div class="auth-media-cap"><h2 id="auth-cap-t">From idea to final design</h2><p id="auth-cap-s">Generate, edit and refine visuals with professional control.</p>
+<div class="auth-media-tabs"><span class="on">IMAGE</span><span>VIDEO</span><span>PRODUCT</span><span>BRAND</span><span>3D</span></div></div>
+</div>
+<div class="auth-panel">
+<p class="auth-top">Don't have an account? <button type="button" class="auth-link" id="auth-signup-link">Sign up</button></p>
+<div class="auth-panel-in">
+<div class="auth-logo-big">C</div>
+<h1>Welcome to Creative Hub</h1>
+<button class="provider-btn" type="button" data-provider="Google"><span class="gmark">G</span> Continue with Google</button>
+<button class="provider-btn" type="button" data-provider="Apple"> Continue with Apple</button>
+<button class="provider-btn" type="button" data-provider="Microsoft"> Continue with Microsoft</button>
+<button class="provider-btn" type="button" id="auth-email-btn">✉ Continue with email</button>
+<button class="provider-btn" type="button" data-provider="SSO"> Continue with SSO</button>
+<p class="auth-status" id="provider-status">Google, Apple, Microsoft and SSO activate after their OAuth providers are connected. Email login below works in this preview.</p>
+<div id="email-auth" hidden>
+<div data-tabs>
+<div class="tabs"><button class="tab on">Login</button><button class="tab" id="auth-reg-tab">Register</button></div>
 <div class="panel on"><form class="work" id="login-form"><h3>Welcome back</h3>
 <div class="field" style="margin-top:14px"><label class="f">Email</label><input class="input" type="email" id="li-email" required></div>
 <div class="field"><label class="f">Password</label><input class="input" type="password" id="li-pass" required></div>
@@ -640,8 +662,11 @@ login_body = phead("Account","Login or create your account","This preview stores
 <div class="field"><label class="f">Password</label><input class="input" type="password" id="reg-pass" required></div>
 <div class="field"><label class="f">I am a…</label><select class="input" id="reg-type"><option>Graphic Designer</option><option>Web Designer</option><option>Illustrator</option><option>Video Editor</option><option>Content Writer</option><option>Business Owner</option><option>Client</option><option>General User</option></select></div>
 <button class="btn block" type="submit">Create Account</button>
-<p class="small muted" style="margin-top:10px">Phone OTP and optional identity verification activate with the production backend.</p></form></div>
-</div></div></section>
+<p class="small muted" style="margin-top:10px">Preview accounts are stored locally in this browser. Production launch uses secure server authentication with email verification.</p></form></div>
+</div></div>
+<p class="auth-note">Create. Design. Connect. Grow.</p>
+</div></div>
+</section>
 """
 
 # ---------------- LEGAL ----------------
