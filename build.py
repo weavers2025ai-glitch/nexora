@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=36">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=38">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -85,10 +85,11 @@ def header(active, title, desc, extra=""):
 
 def footer():
     cols = {
-      "Products": [("Image Tools","studio.html"),("Video Tools","illusion.html"),("Audio Tools","studio.html#ai"),("3D Tools","studio.html#ai"),("Creative Workspaces","projects.html"),("Stock Library","library.html")],
-      "AI Tools": [("Image Generator","studio.html#ai"),("Image Editor","studio.html"),("Upscaler","studio.html#ai"),("Background Remover","studio.html#ai"),("Video Generator","studio.html#ai"),("AI Models","models.html")],
-      "Resources": [("Fonts","fonts.html"),("Templates","library.html?q=template"),("Vectors","library.html?q=vector"),("PNG Assets","library.html?q=png"),("Documentation","docs.html"),("Blog","blog.html"),("Help Centre","help.html")],
-      "Company": [("About","about.html"),("Contact","contact.html"),("Pricing","pricing.html"),("Terms","legal.html"),("Privacy","legal.html"),("Affiliate Programme","rewards.html")],
+      "Products": [("Creative Workspaces","projects.html"),("AI Assistant","studio.html#ai"),("AI Image Generator","studio.html#ai"),("AI Video Generator","illusion.html"),("AI Voice Generator","studio.html#ai"),("Stock Library","library.html"),("Font Studio","fonts.html"),("Logo Maker","studio.html#logo"),("Website Builder","builders.html"),("CV Builder","builders.html"),("API","api.html"),("All Creative Hub tools","studio.html")],
+      "AI Tools": [("Image Generator","studio.html#ai"),("Image Editor","studio.html"),("Video Generator","studio.html#ai"),("Illusion Video","illusion.html"),("Upscaler","studio.html#ai"),("Background Remover","studio.html#ai"),("3D Generator","studio.html#ai"),("Text to Speech","studio.html#ai"),("AI Models","models.html")],
+      "Get started": [("Documentation","docs.html"),("Support","help.html"),("Terms of use","legal.html"),("Privacy policy","legal.html"),("Originals","portfolio.html"),("Cookies policy","legal.html"),("Trust centre","legal.html"),("Affiliates","rewards.html"),("Enterprise","contact.html")],
+      "Company": [("Pricing","pricing.html"),("About us","about.html"),("Reviews","portfolio.html"),("Careers","contact.html"),("Search trends","library.html"),("Blog","blog.html"),("Events","blog.html"),("Sell content","marketplace.html"),("Press room","about.html")],
+      "Get in touch": [("Customer support","help.html"),("Contact","contact.html"),("WhatsApp","https://wa.me/971582145708"),("Email us","mailto:gr8weavers@gmail.com"),("Community","community.html"),("Sitemap","sitemap.html")],
     }
     colhtml = "".join("<div><h4>"+k+"</h4>"+"".join(f'<a href="{u}">{n}</a>' for n,u in v)+"</div>" for k,v in cols.items())
     return f"""<footer class="site"><div class="wrap">
@@ -106,7 +107,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=36"></script><script src="assets/app.js?v=36"></script>
+<script src="assets/data.js?v=38"></script><script src="assets/app.js?v=38"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -158,7 +159,7 @@ toolcards = "".join(f'<a class="card reveal" href="{u}"><img class="card-img" sr
 
 home_body = f"""
 <section class="mg-hero"><div class="wrap mg-hero-grid">
-<div class="mg-hero-copy reveal"><h1>The creative platform for your best work</h1><p>Every tool for image, video and design. Intelligent workflows, professional control and collaboration in one place.</p><div class="hero-cta"><a class="btn lg light" href="studio.html">Start creating</a><a class="btn lg ghost light" href="#suite">Why Creative Hub</a></div><form class="promptbar mg-search" id="hero-search-form"><input id="hero-q" type="search" placeholder="Search PNGs, vectors, templates, fonts…"><button class="btn sm" type="submit">Search</button></form></div>
+<div class="mg-hero-copy reveal"><h1>The creative platform for your best work</h1><p>Every tool for image, video and design. Intelligent workflows, professional control and collaboration in one place.</p><div class="hero-cta"><a class="btn lg dark" href="studio.html">Start creating →</a><a class="btn lg ghost light" href="#suite">Why Creative Hub</a></div><form class="promptbar mg-search" id="hero-search-form"><input id="hero-q" type="search" placeholder="Search PNGs, vectors, templates, fonts…"><button class="btn sm" type="submit">Search</button></form></div>
 <div class="mg-hero-list reveal"><div class="mg-hero-track"><span>Generate images</span><span>Create cinematic videos</span><span>Build workflows</span><b>Video upscaling</b><span>Direct campaigns</span><span>Design brands</span><span>Stay consistent</span><span>Generate images</span><span>Create cinematic videos</span><span>Build workflows</span><b>Video upscaling</b><span>Direct campaigns</span><span>Design brands</span><span>Stay consistent</span></div></div>
 </div><div class="wrap mg-trust reveal"><span>Built for creators, teams, agencies and studios</span></div></section>
 
@@ -179,9 +180,9 @@ home_body = f"""
 <div class="mg-row-head reveal"><div><h2>Start simple.<br>Scale when you're ready</h2><p>From a single tool to a complete workflow, at your pace.</p></div><a class="btn sm dark" href="studio.html">Start creating →</a></div>
 <div class="mg-bento mg-cine-bento">
 <div class="mg-bento-card tall reveal mg-gallery-card"><h3>Every tool, ready to go</h3><p>Image, video, audio and design tools in one studio.</p><div class="mg-gal-tabs"><span class="on">ALL</span><span>IMAGE</span><span>VIDEO</span><span>AUDIO</span></div><div class="mg-gal"><a href="studio.html#ai"><img src="assets/img/ai-art.jpg" alt="Image tools"><span>IMAGE GENERATOR</span></a><a href="illusion.html"><img src="assets/img/panel-motorcycle.jpg" alt="Video tools"><span>VIDEO</span></a><a href="library.html"><img src="assets/img/library.jpg" alt="Library"><span>LIBRARY</span></a><a href="fonts.html"><img src="assets/img/fonts.jpg" alt="Fonts"><span>FONTS</span></a></div></div>
-<a class="mg-bento-card wide dark reveal mg-canvas-card" href="projects.html"><h3>Your entire creative process on one canvas</h3><p>Organise projects, references and exports together.</p><div class="mg-nodes"><video class="mg-canvas-video" src="assets/img/clip-motorcycle.mp4" autoplay muted loop playsinline></video><span class="mg-node-line"></span><img class="mg-node-img n1" src="assets/img/branding.jpg" alt="Project visual"><span class="mg-tag t1">Design</span><img class="mg-node-img n2" src="assets/img/motion.jpg" alt="Motion visual"><span class="mg-tag t2">Motion</span></div></a>
-<a class="mg-bento-card red reveal mg-team-card" href="projects.html"><h3>One place, whole team</h3><p>Keep brand assets and projects organised.</p><div class="mg-thumbs"><img src="assets/img/branding.jpg" alt="Brand project"><img src="assets/img/social.jpg" alt="Campaign assets"></div></a>
-<a class="mg-bento-card blue reveal mg-flow-card" href="illusion.html"><h3>Workflow in one click</h3><p>Open Illusion and export transformed video.</p><img src="assets/img/panel-motorcycle.jpg" alt="Workflow"><span class="mg-run">RUN APP</span></a>
+<div class="mg-bento-right"><a class="mg-bento-card wide dark reveal mg-canvas-card" href="projects.html"><h3>Your entire creative process on one canvas</h3><p>Organise projects, references and exports together.</p><div class="mg-nodes"><video class="mg-canvas-video" src="assets/img/clip-motorcycle.mp4" autoplay muted loop playsinline></video><span class="mg-node-line"></span><img class="mg-node-img n1" src="assets/img/branding.jpg" alt="Project visual"><span class="mg-tag t1">Design</span><img class="mg-node-img n2" src="assets/img/motion.jpg" alt="Motion visual"><span class="mg-tag t2">Motion</span></div></a>
+<div class="mg-bento-row"><a class="mg-bento-card red reveal mg-team-card" href="projects.html"><h3>One place, whole team</h3><p>Keep brand assets and projects organised.</p><div class="mg-thumbs"><img src="assets/img/branding.jpg" alt="Brand project"><img src="assets/img/social.jpg" alt="Campaign assets"></div></a>
+<a class="mg-bento-card blue reveal mg-flow-card" href="illusion.html"><h3>Workflow in one click</h3><p>Open Illusion and export transformed video.</p><img src="assets/img/panel-motorcycle.jpg" alt="Workflow"><span class="mg-run">RUN APP</span></a></div></div>
 </div></div></section>
 
 <section class="mg-sec"><div class="wrap">
@@ -241,7 +242,7 @@ home_body = f"""
 <details><summary>Who owns the content I create?</summary><p>Check each asset or font licence before commercial use.</p></details>
 </div></div></section>
 
-<section class="mg-final"><div class="wrap reveal"><h2>Be Creative Hub</h2><a class="btn lg light" href="studio.html">Start creating</a></div></section>
+<section class="mg-final"><div class="wrap reveal"><h2>Be Creative Hub</h2><a class="btn lg dark" href="studio.html">Start creating →</a></div></section>
 """
 
 
