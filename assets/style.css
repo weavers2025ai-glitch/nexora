@@ -806,3 +806,28 @@ body.auth-lock{overflow:hidden}
 .ba-slider img{display:block;width:100%;height:420px;object-fit:cover}
 .ba-slider .ba-after{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
 .ba-slider input[type=range]{position:absolute;left:0;right:0;bottom:14px;width:92%;margin:0 auto;display:block;accent-color:#7047eb}
+.lib-cat-row{margin:26px 0}
+.lib-mini img{width:100%;height:150px;object-fit:cover;border-radius:10px}
+.lib-mini b{display:block;margin-top:8px}
+.lib-mini span{color:#8a7f72;font-size:13px}
+.card:hover{transform:translateY(-6px)!important}
+.cv-sheet{transition:transform .3s ease,box-shadow .3s ease}
+.cv-sheet:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(16,20,38,.18)}
+.cv-templates{margin:0 0 22px}
+.cv-tpl{border:2px solid #ece5dc;border-radius:12px;padding:10px;cursor:pointer;background:#fff;text-align:left}
+.cv-tpl.on{border-color:#7047eb;box-shadow:0 10px 24px rgba(112,71,235,.18)}
+.cv-tpl .mini{height:110px;border-radius:8px;padding:10px;font-size:9px;line-height:1.5;overflow:hidden}
+.cv-tpl b{display:block;margin-top:8px;font-size:13px}
+.cv-sheet{transition:all .3s ease}
+.cv-sheet.cv-t2{background:#101426;color:#f4f1ea}.cv-sheet.cv-t2 h2{color:#fff}.cv-sheet.cv-t2 h4{color:#19c8d8}
+.cv-sheet.cv-t3{border-top:10px solid #7047eb;font-family:Georgia,serif}
+.cv-sheet.cv-t4{background:#f7f2e9;border-left:10px solid #b7791f}.cv-sheet.cv-t4 h4{color:#b7791f}
+.cv-sheet.cv-t5{border:2px solid #101426}.cv-sheet.cv-t5 h2{text-transform:uppercase;letter-spacing:.06em}
+.cv-sheet.cv-t6{background:linear-gradient(180deg,#7047eb 0 120px,#fff 120px);padding-top:140px}.cv-sheet.cv-t6 h2{color:#101426}
+.cv-sheet.cv-t7{font-family:Georgia,serif;background:#fdfbf7}.cv-sheet.cv-t7 h2{font-style:italic}
+.cv-sheet.cv-t8{border-top:6px solid #19c8d8;background:#f4fbfc}.cv-sheet.cv-t8 h4{color:#0e7c86}
+.cv-sheet.cv-t9{background:#1d1d22;color:#eee}.cv-sheet.cv-t9 h2{color:#ffd166}.cv-sheet.cv-t9 h4{color:#ffd166}
+.cv-sheet.cv-t10{border-left:6px solid #e4572e}.cv-sheet.cv-t10 h4{color:#e4572e}
+.cv-sheet.cv-t11{background:#eef4ea;border-top:8px solid #4c7c4c}.cv-sheet.cv-t11 h4{color:#4c7c4c}
+.cv-sheet.cv-t12{background:#fff;border:1px solid #d8cfc2;box-shadow:inset 0 0 0 6px #f3ece2}.cv-sheet.cv-t12 h2{letter-spacing:.12em;text-transform:uppercase}
+@media print{.cv-sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

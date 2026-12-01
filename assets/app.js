@@ -697,3 +697,38 @@ track.innerHTML+=track.innerHTML;
 row.appendChild(track);
 })();
 (function(){var b=document.querySelector(".ba-slider");if(!b)return;var r=b.querySelector("input"),a=b.querySelector(".ba-after");function u(){a.style.clipPath="inset(0 "+(100-r.value)+"% 0 0)";}r.addEventListener("input",u);u();})();
+/* Library category rows with See all */
+(function(){
+var host=document.getElementById("lib-cat-rows");if(!host)return;
+var D=(typeof NEXORA_DATA!=="undefined"?NEXORA_DATA:{});var items=D.resources||[];if(!items.length)return;
+var counts={};items.forEach(function(r){counts[r.cat]=(counts[r.cat]||0)+1});
+var cats=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).slice(0,6);
+var imgs={"Branding":"branding.jpg","Social Media":"social.jpg","Packaging":"packaging.jpg","Web Design":"page-earn.jpg","Print":"print.jpg","Advertising":"studio-photo.jpg","Business Objects":"studio-photo.jpg","Islamic Elements":"page-marketplace.jpg","Wedding Elements":"page-community.jpg","Technology":"page-earn.jpg","Social Media Templates":"social.jpg","Backgrounds":"studio-photo.jpg","Furniture":"print.jpg","Logo Templates":"logo.jpg"};
+host.innerHTML=cats.map(function(c){
+ var sample=items.filter(function(r){return r.cat===c}).slice(0,4);
+ return '<div class="lib-cat-row"><div class="between"><h3>'+c+'</h3><button class="btn sm ghost" data-seeall="'+c+'">See all</button></div><div class="grid g4">'+sample.map(function(r){return '<div class="card lib-mini"><img src="assets/img/'+(imgs[c]||"page-marketplace.jpg")+'" alt=""><b>'+r.title+'</b><span>'+r.type+' · Free sample</span></div>'}).join("")+'</div></div>';
+}).join("");
+host.addEventListener("click",function(e){
+ var b=e.target.closest("[data-seeall]");if(!b)return;
+ var cat=b.getAttribute("data-seeall");
+ document.querySelectorAll("#lib-cats button").forEach(function(x){if(x.textContent.trim()===cat)x.click()});
+ var g=document.getElementById("lib-grid");if(g)g.scrollIntoView({behavior:"smooth"});
+});
+})();
+/* Keep cinematic clips playing when visible */
+(function(){
+var vids=document.querySelectorAll("video[autoplay]");if(!vids.length)return;
+vids.forEach(function(v){v.muted=true;v.playbackRate=1.5;var p=v.play();if(p&&p.catch)p.catch(function(){})});
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var p=en.target.play();if(p&&p.catch)p.catch(function(){})}else en.target.pause()})},{threshold:.15});vids.forEach(function(v){io.observe(v)})}
+})();
+/* CV template picker */
+(function(){
+var grid=document.getElementById("cv-tpl-grid");if(!grid)return;
+var names=["Classic","Midnight","Royal Serif","Golden","Bold Frame","Gradient Top","Editorial","Teal Fresh","Charcoal Gold","Coral Edge","Botanical","Minimal Frame"];
+var sheet=document.getElementById("cv-sheet");
+var saved="cv-t1";try{saved=localStorage.getItem("nx_cv_tpl")||"cv-t1"}catch(e){}
+grid.innerHTML=names.map(function(n,i){var t="cv-t"+(i+1);return '<button type="button" class="cv-tpl'+(t===saved?" on":"")+'" data-tpl="'+t+'"><span class="mini cv-sheet '+t+'"><b>Your Name</b><br>Graphic Designer<br><br>Summary · Experience<br>Education · Skills</span><b>'+n+'</b></button>'}).join("");
+function apply(t){if(sheet){sheet.className="cv-sheet "+t}try{localStorage.setItem("nx_cv_tpl",t)}catch(e){}grid.querySelectorAll(".cv-tpl").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-tpl")===t)})}
+grid.addEventListener("click",function(e){var b=e.target.closest("[data-tpl]");if(b)apply(b.getAttribute("data-tpl"))});
+apply(saved);
+})();
