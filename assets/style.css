@@ -689,3 +689,5 @@ img{max-width:100%}
 .mg-node-img{z-index:6}
 .mg-tag{z-index:7}
 @media(max-width:900px){.mg-gallery-card,.mg-canvas-card,.mg-team-card,.mg-flow-card{grid-column:1/2;grid-row:auto}}
+.mg-feats li.no{color:#b0a294}
+.mg-feats li{line-height:1.55}

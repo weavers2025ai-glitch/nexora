@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=35">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=36">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -106,7 +106,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=35"></script><script src="assets/app.js?v=35"></script>
+<script src="assets/data.js?v=36"></script><script src="assets/app.js?v=36"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -227,8 +227,8 @@ home_body = f"""
 <section class="mg-sec"><div class="wrap">
 <div class="mg-head reveal"><h2>Start free. Upgrade when ready.</h2><p>Paid plans activate only when payments and credits are connected.</p></div>
 <div class="mg-price">
-<div class="mg-price-card reveal"><span class="pill green">Active</span><h3>Free</h3><div class="price">€0<span>/month</span></div><p>Browser tools, library previews, font downloads and local projects.</p><ul class="mg-feats"><li>✓ Browser image tools — resize, convert, compress</li><li>✓ 2,100+ fonts with direct downloads</li><li>✓ Stock library previews and downloads</li><li>✓ Logo maker with SVG export</li><li>✓ Local projects in your browser</li><li>✓ Community access</li></ul><a class="btn sm dark" href="studio.html">Start Free</a></div>
-<div class="mg-price-card reveal"><span class="pill amber">Checkout soon</span><h3>Creator</h3><div class="price">€6<span>/month</span></div><p>Cloud credits and expanded storage when checkout opens.</p><ul class="mg-feats"><li>✓ Everything in Free</li><li>✓ Cloud AI credits when checkout opens</li><li>✓ Expanded project storage</li><li>✓ Website builder ZIP exports</li><li>✓ CV and portfolio builder</li><li>✓ Priority feature access</li></ul><a class="btn sm ghost" href="pricing.html">View Plan</a></div>
+<div class="mg-price-card reveal"><span class="pill green">Active</span><h3>Free</h3><div class="price">€0<span>/month</span></div><p>Browser tools, library previews, font downloads and local projects.</p><ul class="mg-feats"><li>✓ Browser image tools — resize, convert, compress</li><li>✓ 2,100+ fonts with direct downloads</li><li>✓ Stock library previews and downloads</li><li>✓ Logo maker with SVG export</li><li>✓ Local projects in your browser</li><li>✓ Community access</li><li class="no">✗ Cloud AI credits — soon</li><li class="no">✗ Team workspaces</li></ul><a class="btn sm dark" href="studio.html">Start Free</a></div>
+<div class="mg-price-card reveal"><span class="pill amber">Checkout soon</span><h3>Creator</h3><div class="price">€6<span>/month</span></div><p>Cloud credits and expanded storage when checkout opens.</p><ul class="mg-feats"><li>✓ Everything in Free</li><li>✓ Cloud AI credits when checkout opens</li><li>✓ Expanded project storage</li><li>✓ Website builder ZIP exports</li><li>✓ CV and portfolio builder</li><li>✓ Priority feature access</li><li class="no">✗ Team workspaces</li><li class="no">✗ Admin controls</li></ul><a class="btn sm ghost" href="pricing.html">View Plan</a></div>
 <div class="mg-price-card reveal"><span class="pill amber">Checkout soon</span><h3>Professional</h3><div class="price">€27<span>/month</span></div><p>Advanced workflows and team features when checkout opens.</p><ul class="mg-feats"><li>✓ Everything in Creator</li><li>✓ Team workspaces and shared projects</li><li>✓ Brand asset organisation</li><li>✓ Admin controls</li><li>✓ Priority support</li><li>✓ Early access to new tools</li></ul><a class="btn sm ghost" href="pricing.html">View Plan</a></div>
 </div></div></section>
 
@@ -704,7 +704,7 @@ illusion_body = phead("Illusion","Change what's in your video","Upload a video, 
 pricing_body = phead("Pricing","Start free. Upgrade when ready.","Paid plans are not active until payments, credits and cloud providers are connected. No fake prices are shown.") + """
 <section class="sec"><div class="wrap"><div class="grid g4">
 <div class="card"><span class="pill green">Active</span><h3>Free</h3><div class="price">€0<span>/month</span></div><p>Browser tools, library previews, font downloads, local projects and builders.</p><a class="btn sm" href="studio.html">Start Free</a></div>
-<div class="card"><span class="pill amber">Checkout soon</span><h3>Creator</h3><div class="price">€6<span>/month</span></div><p>Cloud credits and expanded storage when checkout opens.</p><ul class="mg-feats"><li>✓ Everything in Free</li><li>✓ Cloud AI credits when checkout opens</li><li>✓ Expanded project storage</li><li>✓ Website builder ZIP exports</li><li>✓ CV and portfolio builder</li><li>✓ Priority feature access</li></ul></div>
+<div class="card"><span class="pill amber">Checkout soon</span><h3>Creator</h3><div class="price">€6<span>/month</span></div><p>Cloud credits and expanded storage when checkout opens.</p><ul class="mg-feats"><li>✓ Everything in Free</li><li>✓ Cloud AI credits when checkout opens</li><li>✓ Expanded project storage</li><li>✓ Website builder ZIP exports</li><li>✓ CV and portfolio builder</li><li>✓ Priority feature access</li><li class="no">✗ Team workspaces</li><li class="no">✗ Admin controls</li></ul></div>
 <div class="card"><span class="pill amber">Checkout soon</span><h3>Professional</h3><div class="price">€27<span>/month</span></div><p>Advanced workflows when checkout opens.</p></div>
 <div class="card"><span class="pill amber">Checkout soon</span><h3>Team</h3><div class="price">€66<span>/month</span></div><p>Shared workspaces when checkout opens.</p></div>
 </div><p class="notice" style="margin-top:22px">Administrators manage plan status from the admin panel. Subscriptions open only when payment integration is live.</p></div></section>
