@@ -323,6 +323,7 @@ function previewSVG(it,forDownload){var p=palette(it);var key=artKey(it);var art
  var defs='<defs><linearGradient id="g'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+(it.type==="Vector"?p.bg1:p.a)+'"/><stop offset="1" stop-color="'+(it.type==="Vector"?p.bg2:p.b)+'"/></linearGradient><pattern id="ck'+uid+'" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#EDF0F7"/><rect width="12" height="12" fill="#D7DCEA"/><rect x="12" y="12" width="12" height="12" fill="#D7DCEA"/></pattern></defs>';
  if(forDownload){return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 400 300">'+defs+bg+(it.type==="Template"?"":'<text x="200" y="288" font-family="Arial" font-size="13" fill="'+p.dark+'" text-anchor="middle">'+esc(it.title)+' · Creative Hub sample asset</text>')+'</svg>'}
  return '<svg viewBox="0 0 400 300" role="img" aria-label="'+esc(it.title)+'">'+defs+bg+'</svg>'}
+window.__nxPreviewSVG=previewSVG;window.__nxLibItems=items;
 var filter="All",query="",shown=48,catFilter="All",styleFilter="All",sortMode="featured",viewMode="grid",favOnly=false;
 function matches(it){if(filter!=="All"&&it.type!==filter)return false;if(catFilter!=="All"&&it.cat!==catFilter)return false;if(styleFilter!=="All"&&it.style!==styleFilter)return false;if(favOnly&&lsGet("favs",[]).indexOf(it.title)===-1)return false;if(!query)return true;return query.split(/\s+/).every(function(w){return it.kw.indexOf(w)>-1})}
 function sortedLib(list){var l=list.slice();if(sortMode==="az")l.sort(function(a,b){return a.title.localeCompare(b.title)});else if(sortMode==="za")l.sort(function(a,b){return b.title.localeCompare(a.title)});else if(sortMode==="type")l.sort(function(a,b){return a.type.localeCompare(b.type)||a.title.localeCompare(b.title)});return l}
@@ -700,13 +701,14 @@ row.appendChild(track);
 /* Library category rows with See all */
 (function(){
 var host=document.getElementById("lib-cat-rows");if(!host)return;
-var D=(typeof NEXORA_DATA!=="undefined"?NEXORA_DATA:{});var items=D.resources||[];if(!items.length)return;
+var items=window.__nxLibItems||[];if(!items.length)return;
+var preview=window.__nxPreviewSVG;
 var counts={};items.forEach(function(r){counts[r.cat]=(counts[r.cat]||0)+1});
 var cats=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).slice(0,6);
-var imgs={"Branding":"branding.jpg","Social Media":"social.jpg","Packaging":"packaging.jpg","Web Design":"page-earn.jpg","Print":"print.jpg","Advertising":"studio-photo.jpg","Business Objects":"studio-photo.jpg","Islamic Elements":"page-marketplace.jpg","Wedding Elements":"page-community.jpg","Technology":"page-earn.jpg","Social Media Templates":"social.jpg","Backgrounds":"studio-photo.jpg","Furniture":"print.jpg","Logo Templates":"logo.jpg"};
 host.innerHTML=cats.map(function(c){
- var sample=items.filter(function(r){return r.cat===c}).slice(0,4);
- return '<div class="lib-cat-row"><div class="between"><h3>'+c+'</h3><button class="btn sm ghost" data-seeall="'+c+'">See all</button></div><div class="grid g4">'+sample.map(function(r){return '<div class="card lib-mini"><img src="assets/img/'+(imgs[c]||"page-marketplace.jpg")+'" alt=""><b>'+r.title+'</b><span>'+r.type+' · Free sample</span></div>'}).join("")+'</div></div>';
+ var seen={},sample=[];
+ items.forEach(function(r){var k=r.subj||r.title;if(r.cat===c&&sample.length<4&&!seen[k]){seen[k]=1;sample.push(r)}});
+ return '<div class="lib-cat-row"><div class="between"><h3>'+c+'</h3><button class="btn sm ghost" data-seeall="'+c+'">See all</button></div><div class="grid g4">'+sample.map(function(r){return '<div class="card lib-mini"><div class="lib-mini-art">'+(preview?preview(r,false):"")+'</div><b>'+r.title+'</b><span>'+r.type+' · Free sample</span></div>'}).join("")+'</div></div>';
 }).join("");
 host.addEventListener("click",function(e){
  var b=e.target.closest("[data-seeall]");if(!b)return;
