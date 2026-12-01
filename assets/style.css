@@ -868,3 +868,10 @@ body.auth-lock{overflow:auto}
 #auth-form{display:none;margin-top:10px}
 #auth-form.open{display:block}
 @media(max-width:560px){.auth-modal{top:70px;bottom:auto;right:12px}}
+/* Blog page: white background, black boxes, clear banner name */
+body:has(.blog-white){background:#fff}
+.blog-white{background:#fff}
+.blog-white .card{background:#101426;color:#fff;border-color:#101426}
+.blog-white .card p{color:#d8dbe8}
+.blog-white .card .muted{color:#aeb4c8}
+.blog-hero .eyebrow{font-size:22px;font-weight:900;letter-spacing:.14em;color:#fff;background:rgba(255,255,255,.18);padding:8px 16px;border-radius:999px;display:inline-block}

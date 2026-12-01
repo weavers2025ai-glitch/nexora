@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=60">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=61">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -124,7 +124,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=60"></script><script src="assets/app.js?v=60"></script>
+<script src="assets/data.js?v=61"></script><script src="assets/app.js?v=61"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -617,8 +617,8 @@ def post_card(p, i):
 <h3 style="margin-top:10px">{p["title"]}</h3><p>{p["body"][:110]}…</p>
 <div class="between" style="margin-top:14px"><span class="small muted">{p["mins"]} min read</span><button class="btn sm ghost" data-post="{i}">Read Article</button></div></div>'''
 post_cards = "".join(post_card(p, i) for i, p in enumerate(D["posts"]))
-blog_body = phead("Blog & Tutorials","Learn, design, grow","Tutorials and guides on branding, typography, tools and freelancing.") + f"""
-<section class="sec"><div class="wrap"><div data-search-scope>
+blog_body = phead("Blog & Tutorials","Learn, design, grow","Tutorials and guides on branding, typography, tools and freelancing.").replace('class="page-hero cine-hero"','class="page-hero cine-hero blog-hero"') + f"""
+<section class="sec blog-white"><div class="wrap"><div data-search-scope>
 <div class="toolbar"><input class="input" style="max-width:320px" placeholder="Search articles…" data-live-search></div>
 <div class="grid g2">{post_cards}</div></div></div></section>
 """
