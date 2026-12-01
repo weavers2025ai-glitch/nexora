@@ -687,3 +687,12 @@ if(f)f.addEventListener("submit",function(e){e.preventDefault();var name=(docume
 var dis=false;try{dis=sessionStorage.getItem("nx_auth_dismissed")==="1"}catch(e){}
 if(!sess()&&!dis&&!/login\.html$/.test(location.pathname)){setTimeout(open,700)}
 })();
+
+/* Tools row: continuous right-to-left marquee, hover pauses + lifts */
+(function(){
+var row=document.querySelector(".mg-tools");if(!row)return;
+var track=document.createElement("div");track.className="mg-tools-track";
+while(row.firstChild)track.appendChild(row.firstChild);
+track.innerHTML+=track.innerHTML;
+row.appendChild(track);
+})();

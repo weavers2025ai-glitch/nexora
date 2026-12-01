@@ -772,3 +772,9 @@ body.auth-lock{overflow:hidden}
 .res-card b{display:block;padding:12px 14px 2px;font-size:15px}
 .res-card small{display:block;padding:0 14px 14px;color:#a7a7b3;font-size:12.5px}
 @media(max-width:900px){.mega{grid-template-columns:1fr 1fr}.res-cols{grid-template-columns:1fr}}
+.mg-tools{overflow:hidden!important;scroll-snap-type:none!important}
+.mg-tools-track{display:flex;gap:16px;width:max-content;animation:mgToolsMove 36s linear infinite}
+.mg-tools:hover .mg-tools-track{animation-play-state:paused}
+.mg-tools .mg-tool{transition:transform .25s ease,box-shadow .25s ease}
+.mg-tools .mg-tool:hover{transform:translateY(-10px);box-shadow:0 22px 44px rgba(16,20,38,.22)}
+@keyframes mgToolsMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
