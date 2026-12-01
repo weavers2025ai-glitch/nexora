@@ -538,21 +538,6 @@ var session=lsGet("session",null);
 document.querySelectorAll("[data-user-name]").forEach(function(el){el.textContent=session?session.name:"Guest"});
 document.querySelectorAll("[data-logout]").forEach(function(b){b.addEventListener("click",function(){lsSet("session",null);toast("Logged out");setTimeout(function(){location.href="login.html"},700)})});
 
-/* Auth popup: one Start Creating entry point. Google account chooser needs real OAuth/Supabase connection. */
-var authModal=$("#auth-modal");
-function authSession(){return lsGet("session",null)}
-function openAuthModal(){if(!authModal)return;authModal.classList.add("open");authModal.setAttribute("aria-hidden","false");document.body.classList.add("auth-lock");var em=$("#auth-email");if(em)setTimeout(function(){em.focus()},80)}
-function closeAuthModal(dismiss){if(!authModal)return;authModal.classList.remove("open");authModal.setAttribute("aria-hidden","true");document.body.classList.remove("auth-lock");if(dismiss){try{sessionStorage.setItem("nx_auth_dismissed","1")}catch(e){}}}
-window.nxOpenAuth=openAuthModal;
-$$("[data-auth-close]").forEach(function(b){b.addEventListener("click",function(){closeAuthModal(true)})});
-$$("[data-start-creating]").forEach(function(a){a.addEventListener("click",function(e){if(!authSession()){e.preventDefault();openAuthModal()}})});
-var googleAuthBtn=$("#google-auth-btn");
-if(googleAuthBtn){googleAuthBtn.addEventListener("click",function(){var st=$("#google-auth-status");if(st)st.textContent="Google sign-in is not connected yet. Connect Google/Supabase OAuth to show the real Google account chooser.";toast("Google sign-in is not connected yet")})}
-var authForm=$("#auth-form");
-if(authForm){authForm.addEventListener("submit",function(e){e.preventDefault();var name=($("#auth-name").value||"").trim();var email=$("#auth-email").value.trim().toLowerCase();var pass=$("#auth-pass").value;var users=lsGet("users",[]);var u=users.filter(function(x){return x.email===email})[0];if(u){if(u.pass!==pass){toast("Password does not match this email");return}lsSet("session",{email:u.email,name:u.name});toast("Welcome back, "+u.name)}else{if(!name){toast("Please enter your name to create an account");$("#auth-name").focus();return}users.push({name:name,username:email.split("@")[0],email:email,pass:pass,type:"General User",at:new Date().toISOString()});lsSet("users",users);lsSet("session",{email:email,name:name});toast("Account created (local demo). Welcome!")}closeAuthModal(false);setTimeout(function(){location.href="studio.html"},500)})}
-var authDismissed=false;try{authDismissed=sessionStorage.getItem("nx_auth_dismissed")==="1"}catch(e){}
-if(!authSession()&&!authDismissed&&!/login\.html$/.test(location.pathname)){setTimeout(openAuthModal,700)}
-
 /* ---------- Marketplace ---------- */
 var jobForm=$("#job-form");
 if(jobForm){jobForm.addEventListener("submit",function(e){e.preventDefault();var jobs=lsGet("jobs",[]);jobs.unshift({title:$("#job-title").value,cat:$("#job-cat").value,budget:$("#job-budget").value,desc:$("#job-desc").value,status:"Open"});lsSet("jobs",jobs);toast("Job posted locally — visible below");renderJobs()});function renderJobs(){var box=$("#my-jobs");if(!box)return;var jobs=lsGet("jobs",[]);box.innerHTML=jobs.length?jobs.map(function(j){return '<div class="card"><div class="between"><h3>'+j.title.replace(/</g,"&lt;")+'</h3><span class="pill green">'+j.status+'</span></div><p>'+j.desc.replace(/</g,"&lt;")+'</p><div class="meta"><span>'+j.cat+'</span><span>'+j.budget+'</span></div></div>'}).join(""):'<p class="muted">No jobs posted yet in this browser.</p>'}renderJobs()}
@@ -682,4 +667,23 @@ var ea=document.getElementById("email-auth");
 function showEmail(reg){if(ea){ea.hidden=false;ea.scrollIntoView({behavior:"smooth",block:"center"})}if(reg){var t=document.getElementById("auth-reg-tab");if(t)t.click()}}
 var eb=document.getElementById("auth-email-btn");if(eb)eb.addEventListener("click",function(){showEmail(false)});
 var sl=document.getElementById("auth-signup-link");if(sl)sl.addEventListener("click",function(){showEmail(true)});
+})();
+
+/* Auth popup (standalone so it always runs): one Start Creating entry point. */
+(function(){
+function g(k,f){try{var v=localStorage.getItem("nx_"+k);return v?JSON.parse(v):f}catch(e){return f}}
+function s(k,v){try{localStorage.setItem("nx_"+k,JSON.stringify(v))}catch(e){}}
+var m=document.getElementById("auth-modal");if(!m)return;
+function sess(){return g("session",null)}
+function open(){m.classList.add("open");m.setAttribute("aria-hidden","false");document.body.classList.add("auth-lock");var em=document.getElementById("auth-email");if(em)setTimeout(function(){em.focus()},80)}
+function close(d){m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.classList.remove("auth-lock");if(d){try{sessionStorage.setItem("nx_auth_dismissed","1")}catch(e){}}}
+window.nxOpenAuth=open;
+document.querySelectorAll("[data-auth-close]").forEach(function(b){b.addEventListener("click",function(){close(true)})});
+document.querySelectorAll("[data-start-creating]").forEach(function(a){a.addEventListener("click",function(e){if(!sess()){e.preventDefault();open()}})});
+var gb=document.getElementById("google-auth-btn");
+if(gb)gb.addEventListener("click",function(){var st=document.getElementById("google-auth-status");if(st)st.textContent="Google sign-in is not connected yet. Connect Google/Supabase OAuth to show the real Google account chooser.";if(window.nxToast)nxToast("Google sign-in is not connected yet")});
+var f=document.getElementById("auth-form");
+if(f)f.addEventListener("submit",function(e){e.preventDefault();var name=(document.getElementById("auth-name").value||"").trim();var email=document.getElementById("auth-email").value.trim().toLowerCase();var pass=document.getElementById("auth-pass").value;var users=g("users",[]);var u=users.filter(function(x){return x.email===email})[0];if(u){if(u.pass!==pass){if(window.nxToast)nxToast("Password does not match this email");return}s("session",{email:u.email,name:u.name});if(window.nxToast)nxToast("Welcome back, "+u.name)}else{if(!name){if(window.nxToast)nxToast("Please enter your name to create an account");document.getElementById("auth-name").focus();return}users.push({name:name,username:email.split("@")[0],email:email,pass:pass,type:"General User",at:new Date().toISOString()});s("users",users);s("session",{email:email,name:name});if(window.nxToast)nxToast("Account created (local demo). Welcome!")}close(false);setTimeout(function(){location.href="studio.html"},500)});
+var dis=false;try{dis=sessionStorage.getItem("nx_auth_dismissed")==="1"}catch(e){}
+if(!sess()&&!dis&&!/login\.html$/.test(location.pathname)){setTimeout(open,700)}
 })();
