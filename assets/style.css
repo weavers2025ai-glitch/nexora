@@ -485,3 +485,62 @@ header.site{box-shadow:none;border-bottom:1px solid rgba(255,255,255,.08)}
 .mg-hero-track{display:grid;gap:14px;animation:mgUp 16s linear infinite}
 @keyframes mgUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 .mg-hero{background:linear-gradient(90deg,rgba(24,8,18,.62),rgba(24,8,18,.18) 55%,rgba(24,8,18,.28)),url('img/hero-cinematic.jpg') 80% center/cover}
+html{scroll-behavior:smooth}
+::selection{background:#e5484d;color:#fff}
+.mg-hero{animation:mgDrift 26s ease-in-out infinite alternate}
+@keyframes mgDrift{from{background-position:80% 42%}to{background-position:74% 58%}}
+.mg-sec h2,.mg-final h2{letter-spacing:-.02em}
+.mg-sec h2::after{content:"";display:block;width:72px;height:4px;border-radius:99px;margin:14px auto 0;background:linear-gradient(90deg,#e5484d,#f76b15,#7047eb)}
+.mg-dark,.mg-team{background:radial-gradient(900px 420px at 15% 0%,rgba(229,72,77,.22),transparent 60%),radial-gradient(900px 420px at 85% 100%,rgba(112,71,235,.28),transparent 60%),#101426}
+.mg-bento-card,.mg-tool,.mg-price,.mg-case{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.mg-bento-card:hover,.mg-tool:hover,.mg-case:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(16,20,38,.22)}
+.mg-bento-card img,.mg-tool img,.mg-case img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mg-bento-card:hover img,.mg-tool:hover img,.mg-case:hover img{transform:scale(1.07)}
+.mg-final{background:linear-gradient(rgba(16,20,38,.45),rgba(16,20,38,.45)),url('img/hero-cinematic.jpg') center/cover}
+.mg-btn-dark,.mg-btn-white{transition:transform .3s,box-shadow .3s}
+.mg-btn-dark:hover,.mg-btn-white:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(16,20,38,.3)}
+.reveal{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+/* Mobile cinematic fix v25 */
+html,body{overflow-x:hidden}
+img{max-width:100%}
+@media(max-width:900px){
+ .mg-hero-grid,.mg-panel,.mg-team,.mg-faq{grid-template-columns:1fr}
+ .mg-bento,.mg-use,.mg-price{grid-template-columns:1fr}
+ .mg-tools{grid-template-columns:1fr 1fr}
+ .mg-hero{padding:64px 0 28px;min-height:0}
+ .mg-hero h1{font-size:34px;line-height:1.12}
+ .mg-hero p{font-size:16px}
+ .mg-hero-list{height:190px;justify-self:start;margin-top:8px}
+ .mg-sec,.mg-dark{padding:48px 0}
+ .mg-head h2,.mg-row-head h2,.mg-sec h2{font-size:27px;line-height:1.2}
+ .mg-bento-card,.mg-tool,.mg-price-card,.mg-ent{padding:18px;min-height:0}
+ .mg-bento-card h3,.mg-tool h3{font-size:19px;line-height:1.3}
+ .mg-bento-card p,.mg-tool p{font-size:15px;line-height:1.55}
+ .mg-bento-card img,.mg-tool img,.mg-case img{width:100%;height:auto;border-radius:14px}
+ .mg-final{padding:64px 0}
+ .mg-final h2{font-size:30px}
+ .mg-tabs{flex-wrap:wrap}
+}
+@media(max-width:560px){
+ .mg-tools{grid-template-columns:1fr}
+ .mg-hero h1{font-size:30px}
+ .mg-search{max-width:100%}
+ .mg-btn-dark,.mg-btn-white{width:100%;text-align:center}
+}
+.mg-cine{grid-template-columns:.8fr 1.25fr .75fr;align-items:stretch}
+.mg-cats{display:grid;gap:6px;margin-top:18px}
+.mg-cat{background:none;border:0;color:#fff;text-align:left;font-weight:700;font-size:17px;padding:10px 12px;border-radius:12px;cursor:pointer;opacity:.55}
+.mg-cat span{display:block;font-weight:400;font-size:13px;color:rgba(255,255,255,.65);margin-top:2px}
+.mg-cat.on{opacity:1;background:rgba(255,255,255,.07);box-shadow:inset 2px 0 0 #e5484d}
+.mg-stage{position:relative;border-radius:18px;overflow:hidden;min-height:380px}
+.mg-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.mg-slide.on{opacity:1;animation:mgKen 6s ease-in-out infinite alternate}
+@keyframes mgKen{from{transform:scale(1)}to{transform:scale(1.09)}}
+.mg-tools-side{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px}
+.mg-tool-list{display:none}
+.mg-tool-list.on{display:grid;gap:4px}
+.mg-tool-list a{color:#fff;text-decoration:none;padding:10px;border-radius:10px}
+.mg-tool-list a:hover{background:rgba(255,255,255,.07)}
+.mg-tool-list b{display:block;font-size:14px}
+.mg-tool-list span{font-size:12px;color:rgba(255,255,255,.6)}
+@media(max-width:900px){.mg-cine{grid-template-columns:1fr}.mg-stage{min-height:240px}}
