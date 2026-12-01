@@ -696,3 +696,4 @@ while(row.firstChild)track.appendChild(row.firstChild);
 track.innerHTML+=track.innerHTML;
 row.appendChild(track);
 })();
+(function(){var b=document.querySelector(".ba-slider");if(!b)return;var r=b.querySelector("input"),a=b.querySelector(".ba-after");function u(){a.style.clipPath="inset(0 "+(100-r.value)+"% 0 0)";}r.addEventListener("input",u);u();})();
