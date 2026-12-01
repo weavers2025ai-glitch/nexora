@@ -40,7 +40,7 @@ def header(active, title, desc, extra=""):
 <div class="mega-col"><h4>3D</h4><a href="studio.html#ai">3D Scene Generator</a><a href="studio.html#ai">3D Asset Generator</a><a href="studio.html#ai">360 Visuals</a></div>
 <div class="mega-col"><h4>Workspaces</h4><a href="projects.html">Creative Projects</a><a href="studio.html">Design Workspace</a><a href="projects.html">AI Workflow Studio</a><a href="login.html">Team Collaboration</a></div>
 <div class="mega-col"><h4>Ecosystem</h4><a href="models.html">AI Agents</a><a href="api.html">Integrations</a><a href="api.html">Plugins</a><a href="api.html">API</a><a href="docs.html">Documentation</a></div>
-</div>"""
+<a class="mega-card" href="illusion.html"><video src="assets/img/clip-motorcycle.mp4" muted loop playsinline autoplay></video><b>Illusion Video</b><small>Cinematic motion, made locally</small></a></div>"""
     def drop(name, url, items):
         sub = "".join(f'<a href="{su}">{sn}</a>' for sn, su in items)
         cls = "active" if url == active else ""
@@ -49,7 +49,7 @@ def header(active, title, desc, extra=""):
     links = (
         f'<div class="nav-item has-mega"><a href="studio.html" class="{cls_studio}">Creative Suite<span class="caret">▾</span></a>{mega}</div>'
         + drop("Stock", "library.html", [("All Images","library.html"),("Photos","library.html?q=photo"),("Vectors","library.html?q=vector"),("Illustrations","library.html?q=illustration"),("Icons","library.html?q=icon"),("3D Assets","library.html?q=3d"),("Videos","illusion.html"),("Video Templates","library.html?q=template"),("Motion Graphics","library.html?q=motion"),("Sound Effects","studio.html#ai"),("Music","studio.html#ai"),("Templates","library.html?q=template"),("Mockups","portfolio.html"),("Fonts","fonts.html"),("PSD Resources","library.html?q=template")])
-        + drop("Resources", "blog.html", [("About","about.html"),("Blog","blog.html"),("Tutorials","blog.html"),("Help Centre","help.html"),("Contact","contact.html")])
+        + '<div class="nav-item has-drop"><a href="blog.html" class="">Resources<span class="caret">▾</span></a><div class="drop-menu res-menu"><div class="res-cols"><div class="res-col"><h5>COMPANY</h5><a class="res-item" href="about.html"><span class="res-ic">i</span><span><b>About us</b><small>Meet the Creative Hub team</small></span></a><a class="res-item" href="rewards.html"><span class="res-ic">◍</span><span><b>Creative Partners</b><small>Designers and affiliates program</small></span></a><a class="res-item" href="blog.html"><span class="res-ic">▦</span><span><b>Blog</b><small>Creativity news and tips</small></span></a><a class="res-item" href="help.html"><span class="res-ic">?</span><span><b>Get help</b><small>Get support from our team</small></span></a><a class="res-item" href="contact.html"><span class="res-ic">✉</span><span><b>Contact us</b><small>Press and partnerships</small></span></a></div><div class="res-col"><h5>MORE</h5><a href="docs.html">Academy</a><a href="portfolio.html">Creative Originals</a><a href="docs.html">Documentation</a><a href="api.html">API for developers</a><a href="models.html">AI Models</a><a href="api.html">Plugins <span class="new-badge">New</span></a><a href="studio.html">Desktop Studio <span class="new-badge">New</span></a><a href="sitemap.html">Mobile App</a></div><a class="res-card" href="blog.html"><img src="assets/img/menu-events.jpg" alt="Creative Hub events"><b>Events ›</b><small>Workshops and creative showcases</small></a></div></div></div>'
         + f'<div class="nav-item"><a href="illusion.html" class="{"active" if active=="illusion.html" else ""}">Illusion</a></div>'
         + f'<div class="nav-item"><a href="pricing.html" class="{"active" if active=="pricing.html" else ""}">Pricing</a></div>'
     )
@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=41">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=42">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -124,7 +124,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=41"></script><script src="assets/app.js?v=41"></script>
+<script src="assets/data.js?v=42"></script><script src="assets/app.js?v=42"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
