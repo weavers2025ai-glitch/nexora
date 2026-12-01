@@ -836,3 +836,5 @@ body.auth-lock{overflow:hidden}
 .cine-hero p{font-size:18px;max-width:620px}
 .cine-hero-shade{background:linear-gradient(90deg,rgba(8,8,14,.72),rgba(8,8,14,.28) 55%,rgba(8,8,14,.05)),linear-gradient(0deg,rgba(8,8,14,.35),transparent 45%)}
 @media(max-width:700px){.cine-hero{min-height:420px}}
+#lib-grid .card{border-radius:18px}
+#lib-grid .card:hover{transform:translateY(-6px)!important;box-shadow:0 22px 46px rgba(16,20,38,.2)}
