@@ -544,3 +544,14 @@ img{max-width:100%}
 .mg-tool-list b{display:block;font-size:14px}
 .mg-tool-list span{font-size:12px;color:rgba(255,255,255,.6)}
 @media(max-width:900px){.mg-cine{grid-template-columns:1fr}.mg-stage{min-height:240px}}
+.mg-models{overflow:hidden;padding:10px 0}
+.mg-model-track{display:flex;gap:14px;width:max-content;animation:mgScroll 36s linear infinite}
+.mg-models:hover .mg-model-track{animation-play-state:paused}
+.mg-model{position:relative;flex:0 0 230px;height:300px;background:#fff;border:1px solid #e8dfd7;border-radius:6px;display:grid;place-items:center;text-decoration:none;color:#17120f;overflow:hidden}
+.mg-model img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s ease,transform .8s ease}
+.mg-model:hover img,.mg-model.on img{opacity:1;transform:scale(1)}
+.mg-model-name{position:relative;z-index:1;font-weight:700;font-size:16px;transition:color .4s}
+.mg-model-status{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#8a7a6d;z-index:1}
+.mg-model:hover .mg-model-name,.mg-model.on .mg-model-name{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.mg-model:hover .mg-model-status,.mg-model.on .mg-model-status{color:rgba(255,255,255,.85)}
+@media(max-width:900px){.mg-model{flex-basis:180px;height:240px}}
