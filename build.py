@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=38">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=39">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -71,15 +71,32 @@ def header(active, title, desc, extra=""):
 <div class="nav-cta">
 <div class="searchbar"><span class="si">⌕</span><input type="search" placeholder="Search or create…" aria-label="Search"><div class="search-results"></div></div>
 <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">◐</button>
-<a class="btn sm ghost light" href="login.html">Login</a>
-<a class="btn sm" href="login.html">Start Creating</a>
+<a class="btn sm" href="studio.html" data-start-creating>Start Creating</a>
 <button class="icon-btn burger" data-drawer-open aria-label="Menu">☰</button>
 </div></div></div>
 </header>
 <div class="drawer" id="drawer"><div class="drawer-bg" data-drawer-close></div><div class="drawer-panel">
 <div class="between"><b>Menu</b><button class="icon-btn" data-drawer-close>✕</button></div>
 <div style="margin-top:14px">{drawer}</div>
-<p style="margin-top:18px"><a class="btn block" href="login.html">Login / Register</a></p>
+<p style="margin-top:18px"><a class="btn block" href="studio.html" data-start-creating>Start Creating</a></p>
+</div></div>
+<div class="auth-modal" id="auth-modal" aria-hidden="true">
+<div class="auth-bg" data-auth-close></div>
+<div class="auth-box" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+<button class="auth-close" type="button" data-auth-close aria-label="Close">×</button>
+<div class="auth-logo"><span class="logo-mark">C</span><span>CREATIVE HUB</span></div>
+<h2 id="auth-title">Start creating</h2>
+<p class="auth-sub">Sign up or log in to continue to Creative Hub.</p>
+<button class="google-btn" id="google-auth-btn" type="button"><span class="gmark">G</span><span>Continue with Google</span></button>
+<p class="auth-status" id="google-auth-status">Google sign-in is not connected yet. Connect Google/Supabase OAuth to show the real Google account chooser.</p>
+<div class="auth-or"><span>or continue with email</span></div>
+<form id="auth-form">
+<div class="field"><label class="f" for="auth-name">Full name</label><input class="input" id="auth-name" autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label class="f" for="auth-email">Email</label><input class="input" id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+<div class="field"><label class="f" for="auth-pass">Password</label><input class="input" id="auth-pass" type="password" autocomplete="current-password" required placeholder="Password"></div>
+<button class="btn block" type="submit">Continue</button>
+</form>
+<p class="auth-note">Preview accounts are stored locally in this browser until production authentication is connected.</p>
 </div></div>
 """
 
@@ -107,7 +124,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=38"></script><script src="assets/app.js?v=38"></script>
+<script src="assets/data.js?v=39"></script><script src="assets/app.js?v=39"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
