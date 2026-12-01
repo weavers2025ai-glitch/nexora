@@ -638,3 +638,11 @@ img{max-width:100%}
 .mg-tag{animation:mgFloat 4s ease-in-out infinite}
 .mg-tag.t2{animation-delay:1s}
 @keyframes mgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mg-original{height:560px;overflow:hidden}
+.mg-show{object-position:center}
+.mg-show-copy{position:absolute;left:28px;bottom:44px;z-index:2;color:#fff;max-width:480px}
+.mg-show-copy small{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:rgba(255,255,255,.8)}
+.mg-show-copy h3{font-size:34px;margin:6px 0}
+.mg-show-copy p{color:rgba(255,255,255,.88)}
+.mg-original::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));z-index:1}
+@media(max-width:900px){.mg-original{height:380px}.mg-show-copy h3{font-size:24px}}

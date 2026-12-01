@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=31">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=32">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -106,7 +106,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=31"></script><script src="assets/app.js?v=31"></script>
+<script src="assets/data.js?v=32"></script><script src="assets/app.js?v=32"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -208,7 +208,7 @@ home_body = f"""
 
 <section class="mg-sec"><div class="wrap">
 <div class="mg-row-head reveal"><div><h2>Made with Creative Hub</h2><p>Original demonstration projects created with Creative Hub tools.</p></div><a class="btn sm dark" href="portfolio.html">Explore Originals →</a></div>
-<div class="mg-original reveal"><video class="mg-show on" src="assets/img/clip-hero.mp4" autoplay muted loop playsinline></video><img class="mg-show" src="assets/img/branding.jpg" alt="Brand identity project"><img class="mg-show" src="assets/img/case-magazine.jpg" alt="Campaign project"><div><small>Creative Hub Originals</small><h3>Brand Identity System</h3><p>A demonstration project showing logo, colour and campaign direction.</p><a class="btn sm light" href="portfolio.html">View project</a></div><div class="mg-dots"><span class="on"></span><span></span><span></span></div></div>
+<div class="mg-original reveal"><video class="mg-show on" data-title="Brand Identity System" data-desc="Logo, colour and campaign direction in one system." src="assets/img/clip-hero.mp4" autoplay muted loop playsinline></video><video class="mg-show" data-title="Motion Campaign" data-desc="Cinematic motion concepts for social and film." src="assets/img/clip-motorcycle.mp4" autoplay muted loop playsinline></video><video class="mg-show" data-title="Product Film" data-desc="Studio-grade product presentation for every channel." src="assets/img/clip-car.mp4" autoplay muted loop playsinline></video><img class="mg-show" data-title="Editorial Campaign" data-desc="Magazine-style visuals with a consistent identity." src="assets/img/case-magazine.jpg" alt="Editorial campaign"><div class="mg-show-copy"><small>Creative Hub Originals</small><h3 id="mgShowTitle">Brand Identity System</h3><p id="mgShowDesc">Logo, colour and campaign direction in one system.</p><a class="btn sm light" href="portfolio.html">View project</a></div><div class="mg-dots"><span class="on"></span><span></span><span></span><span></span></div></div></div>
 </div></section>
 
 <section class="mg-dark"><div class="wrap">
