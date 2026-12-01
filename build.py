@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=57">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=58">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -124,7 +124,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=57"></script><script src="assets/app.js?v=57"></script>
+<script src="assets/data.js?v=58"></script><script src="assets/app.js?v=58"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -411,7 +411,7 @@ studio_body = phead("AI Tools","Your creative workspace","Browser-powered tools 
 
 # ---------------- LIBRARY ----------------
 res_all = "".join(resource_card(r) for r in D["resources"])
-lib_body = phead("Design Assets","PNG, vector & template library","3,200 searchable Creative Hub design resources with real SVG/PNG downloads. Type any word — Islamic, wedding, logo, car — and matching resources appear instantly.") + f"""
+lib_body = phead("Design Assets","PNG, vector & template library","5,300 searchable Creative Hub design resources with real SVG/PNG downloads. Type any word — Islamic, wedding, logo, car — and matching resources appear instantly.") + f"""
 <section class="sec"><div class="wrap">
 <div class="trend lib-quick" id="lib-quick"><span>Popular:</span><button class="chip" data-lib-tag="islamic">Islamic</button><button class="chip" data-lib-tag="wedding">Wedding</button><button class="chip" data-lib-tag="logo">Logo</button><button class="chip" data-lib-tag="car">Car</button><button class="chip" data-lib-tag="background">Background</button><button class="chip" data-lib-tag="social media">Social Media</button><button class="chip" data-lib-tag="nature">Nature</button><button class="chip" data-lib-tag="food">Food</button><button class="chip" data-lib-tag="template">Templates</button><button class="chip" data-lib-tag="business card">Business Cards</button><button class="chip" data-lib-tag="flyer">Flyers</button><button class="chip" data-lib-tag="mockup">Mockups</button><button class="chip" data-lib-tag="resume">Resumes</button></div>
 <div id="lib-cat-rows"></div>
@@ -426,7 +426,7 @@ lib_body = phead("Design Assets","PNG, vector & template library","3,200 searcha
 <h3>Your Library</h3><label class="check"><input type="checkbox" id="lib-favonly"> Favourites only</label>
 </aside>
 <div>
-<div class="toolbar"><input class="input grow" id="lib-search" placeholder="Search 3,200 resources…">
+<div class="toolbar"><input class="input grow" id="lib-search" placeholder="Search 5,300 resources…">
 <select class="input" id="lib-sort" style="max-width:180px"><option value="featured">Featured</option><option value="az">Title A–Z</option><option value="za">Title Z–A</option><option value="type">File type</option></select>
 <div class="chips"><button class="chip on" data-lib-view="grid">Grid</button><button class="chip" data-lib-view="compact">Compact</button></div></div>
 <p class="muted small" id="lib-count" style="margin:6px 0 18px"></p>
