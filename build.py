@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=32">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=33">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -106,7 +106,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=32"></script><script src="assets/app.js?v=32"></script>
+<script src="assets/data.js?v=33"></script><script src="assets/app.js?v=33"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -213,9 +213,12 @@ home_body = f"""
 
 <section class="mg-dark"><div class="wrap">
 <div class="mg-head left reveal"><h2>Team plans built for creative work at scale</h2></div>
-<div class="mg-team"><div><h3>Business</h3><p>For creative teams and agencies ready to move faster and produce more.</p><a class="btn sm light" href="pricing.html">Learn more</a></div><div><h3>Enterprise</h3><p>For organisations where creative output is mission-critical.</p><a class="btn sm ghost light" href="contact.html">Talk to the team</a></div></div>
-<div class="mg-team-cards"><div><h3>All the AI tools in a single place</h3><p>Access multiple tools from one workspace. Provider status stays visible.</p></div><div><h3>Projects, organised</h3><p>Keep files, references and exports together for every project.</p></div></div>
-<div class="mg-ent"><h3>Enterprise features built for scale</h3><div class="grid g3"><p><b>Admin control</b><br>Manage content and integration status.</p><p><b>Security first</b><br>Production auth activates with the database.</p><p><b>Dedicated support</b><br>Contact Creative Hub for team help.</p></div></div>
+<div class="mg-team mg-team-cine">
+<div class="mg-team-plan reveal"><img src="assets/img/team-business.jpg" alt="Creative team at work"><div><h3>Business</h3><p>For creative teams and agencies ready to move faster and produce more.</p><a class="btn sm light" href="pricing.html">Learn more</a></div></div>
+<div class="mg-team-plan reveal"><img src="assets/img/team-enterprise.jpg" alt="Enterprise office"><div><h3>Enterprise</h3><p>For organisations where creative output is mission-critical.</p><a class="btn sm ghost light" href="contact.html">Talk to the team</a></div></div>
+</div>
+<div class="mg-team-cards mg-team-cine-cards"><div class="reveal"><span class="mg-ico">✦</span><h3>All the AI tools in a single place</h3><p>Access multiple tools from one workspace. Provider status stays visible.</p></div><div class="reveal"><span class="mg-ico">▣</span><h3>Projects, organised</h3><p>Keep files, references and exports together for every project.</p></div></div>
+<div class="mg-ent mg-ent-cine reveal"><h3>Enterprise features built for scale</h3><div class="grid g3"><p><b>Admin control</b><br>Manage content and integration status.</p><p><b>Security first</b><br>Production auth activates with the database.</p><p><b>Dedicated support</b><br>Contact Creative Hub for team help.</p></div></div>
 </div></section>
 
 <section class="mg-sec"><div class="wrap">
