@@ -709,7 +709,7 @@ function g(k,f){try{var v=localStorage.getItem("nx_"+k);return v?JSON.parse(v):f
 function s(k,v){try{localStorage.setItem("nx_"+k,JSON.stringify(v))}catch(e){}}
 var m=document.getElementById("auth-modal");if(!m)return;
 function sess(){return g("session",null)}
-function open(){m.classList.add("open");m.setAttribute("aria-hidden","false");document.body.classList.add("auth-lock");var em=document.getElementById("auth-email");if(em)setTimeout(function(){em.focus()},80)}
+function open(){m.classList.add("open");m.setAttribute("aria-hidden","false");document.body.classList.add("auth-lock");}
 function close(d){m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.classList.remove("auth-lock");if(d){try{sessionStorage.setItem("nx_auth_dismissed","1")}catch(e){}}}
 window.nxOpenAuth=open;
 document.querySelectorAll("[data-auth-close]").forEach(function(b){b.addEventListener("click",function(){close(true)})});
@@ -719,7 +719,7 @@ if(gb)gb.addEventListener("click",function(){var st=document.getElementById("goo
 var f=document.getElementById("auth-form");
 if(f)f.addEventListener("submit",function(e){e.preventDefault();var name=(document.getElementById("auth-name").value||"").trim();var email=document.getElementById("auth-email").value.trim().toLowerCase();var pass=document.getElementById("auth-pass").value;var users=g("users",[]);var u=users.filter(function(x){return x.email===email})[0];if(u){if(u.pass!==pass){if(window.nxToast)nxToast("Password does not match this email");return}s("session",{email:u.email,name:u.name});if(window.nxToast)nxToast("Welcome back, "+u.name)}else{if(!name){if(window.nxToast)nxToast("Please enter your name to create an account");document.getElementById("auth-name").focus();return}users.push({name:name,username:email.split("@")[0],email:email,pass:pass,type:"General User",at:new Date().toISOString()});s("users",users);s("session",{email:email,name:name});if(window.nxToast)nxToast("Account created (local demo). Welcome!")}close(false);setTimeout(function(){location.href="studio.html"},500)});
 var dis=false;try{dis=sessionStorage.getItem("nx_auth_dismissed")==="1"}catch(e){}
-if(!sess()&&!dis&&!/login\.html$/.test(location.pathname)){setTimeout(open,700)}
+if(!sess()&&!dis&&!/login\.html$/.test(location.pathname)){setTimeout(open,1200)}
 })();
 
 /* Tools row: continuous right-to-left marquee, hover pauses + lifts */
