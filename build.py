@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=49">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=50">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -124,7 +124,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=49"></script><script src="assets/app.js?v=49"></script>
+<script src="assets/data.js?v=50"></script><script src="assets/app.js?v=50"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -703,6 +703,12 @@ projects_body = phead("Projects","Your creative projects","Create projects, save
 """
 
 illusion_body = phead("Illusion","Change what's in your video","Upload a video, add a reference image, and create a new version — free in your browser. Full AI character swap activates when a video AI provider is connected.") + """
+<section class="sec"><div class="wrap"><div class="sec-head"><h2>See Illusion in motion</h2><p>Real clips from the Creative Hub studio. Your own results export as WebM from the tool below.</p></div>
+<div class="grid g3">
+<div class="card"><video src="assets/img/clip-motorcycle.mp4" muted loop playsinline autoplay style="width:100%;height:220px;object-fit:cover;border-radius:12px"></video><h3>Motion scenes</h3><p>Give moving footage a new cinematic look.</p></div>
+<div class="card"><video src="assets/img/clip-car.mp4" muted loop playsinline autoplay style="width:100%;height:220px;object-fit:cover;border-radius:12px"></video><h3>Product films</h3><p>Restyle product shots with a reference look.</p></div>
+<div class="card"><video src="assets/img/clip-film.mp4" muted loop playsinline autoplay style="width:100%;height:220px;object-fit:cover;border-radius:12px"></video><h3>Film sets</h3><p>Match colour and mood from a reference frame.</p></div>
+</div></div></section>
 <section class="sec"><div class="wrap"><div class="ws">
 <aside class="ws-side">
 <h3>How it works</h3>
@@ -763,6 +769,25 @@ pricing_body = phead("Pricing","Start free. Upgrade when ready.","Paid plans are
 <div class="card"><span class="pill amber">Checkout soon</span><h3>Professional</h3><div class="price">€27<span>/month</span></div><p>Advanced workflows when checkout opens.</p></div>
 <div class="card"><span class="pill amber">Checkout soon</span><h3>Team</h3><div class="price">€66<span>/month</span></div><p>Shared workspaces when checkout opens.</p></div>
 </div><p class="notice" style="margin-top:22px">Administrators manage plan status from the admin panel. Subscriptions open only when payment integration is live.</p></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head"><h2>Compare plans in detail</h2><p>Every plan starts with the same Creative Hub tools. Paid features unlock when checkout and cloud providers go live.</p></div>
+<div class="card" style="overflow-x:auto"><table class="cmp-table"><thead><tr><th>Feature</th><th>Free</th><th>Creator</th><th>Professional</th><th>Team</th></tr></thead><tbody>
+<tr><td>Stock library previews & downloads</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Font studio & direct font downloads</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Logo maker & image tools</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>CV & website builders</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Illusion video studio (local)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Cloud AI credits</td><td>—</td><td>Soon</td><td>Soon</td><td>Soon</td></tr>
+<tr><td>Expanded project storage</td><td>Local</td><td>Soon</td><td>Soon</td><td>Soon</td></tr>
+<tr><td>Team workspaces</td><td>—</td><td>—</td><td>Soon</td><td>Soon</td></tr>
+<tr><td>Admin controls</td><td>—</td><td>—</td><td>Soon</td><td>Soon</td></tr>
+<tr><td>Priority support</td><td>—</td><td>—</td><td>Soon</td><td>Soon</td></tr>
+</tbody></table></div></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head"><h2>Pricing questions</h2></div><div class="grid g2">
+<div class="card"><h3>Can I start free?</h3><p>Yes. The Free plan is active now with browser tools, library previews, font downloads, local projects and builders.</p></div>
+<div class="card"><h3>When do paid plans open?</h3><p>Paid plans open when payment checkout and cloud providers are connected. Until then they stay clearly marked Checkout soon.</p></div>
+<div class="card"><h3>What are cloud credits?</h3><p>Credits meter connected AI provider usage per tool. They activate only with a live provider connection.</p></div>
+<div class="card"><h3>Can teams share projects?</h3><p>Team workspaces and shared projects arrive with the database connection and the Team plan.</p></div>
+</div></div></section>
 """
 
 help_body = phead("Help Centre","Get help with Creative Hub","Guides for tools, downloads, projects, accounts and support.") + """
