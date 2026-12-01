@@ -555,3 +555,28 @@ img{max-width:100%}
 .mg-model:hover .mg-model-name,.mg-model.on .mg-model-name{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)}
 .mg-model:hover .mg-model-status,.mg-model.on .mg-model-status{color:rgba(255,255,255,.85)}
 @media(max-width:900px){.mg-model{flex-basis:180px;height:240px}}
+.mg-cine-bento{grid-template-columns:1fr 1.6fr;grid-template-rows:auto auto}
+.mg-gallery-card{grid-row:span 2;background:#f3efe9}
+.mg-gal-tabs{display:flex;gap:14px;margin:14px 0;font-size:13px;font-weight:700;color:#8a7a6d}
+.mg-gal-tabs .on{background:#17120f;color:#fff;padding:6px 14px;border-radius:8px}
+.mg-gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mg-gal a{position:relative;border-radius:14px;overflow:hidden;display:block}
+.mg-gal img{width:100%;height:150px;object-fit:cover;display:block;transition:transform .7s ease}
+.mg-gal a:hover img{transform:scale(1.08)}
+.mg-gal span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:700;padding:5px 9px;border-radius:99px}
+.mg-canvas-card{background:#0d0d12!important;color:#fff;position:relative;overflow:hidden}
+.mg-nodes{position:relative;height:170px;margin-top:14px}
+.mg-node-line{position:absolute;left:6%;top:38%;width:70%;height:5px;border-radius:99px;background:linear-gradient(90deg,#7047eb,#19c8d8);transform:rotate(6deg)}
+.mg-node-img{position:absolute;width:120px;height:84px;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.25)}
+.mg-node-img.n1{right:16%;top:0}
+.mg-node-img.n2{right:2%;bottom:0}
+.mg-tag{position:absolute;font-size:11px;font-weight:700;color:#fff;padding:4px 10px;border-radius:8px}
+.mg-tag.t1{right:2%;top:6%;background:#7047eb}
+.mg-tag.t2{right:26%;bottom:8%;background:#e5484d}
+.mg-team-card{background:#5c1a1e!important;color:#fff}
+.mg-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mg-thumbs img{width:100%;height:110px;object-fit:cover;border-radius:12px}
+.mg-flow-card{background:#14506e!important;color:#fff;position:relative;overflow:hidden}
+.mg-flow-card img{width:100%;height:150px;object-fit:cover;border-radius:14px;margin-top:12px}
+.mg-run{position:absolute;right:16px;bottom:26px;border:2px solid #ff5da2;color:#fff;font-weight:800;padding:10px 22px;border-radius:99px;background:rgba(0,0,0,.25)}
+@media(max-width:900px){.mg-cine-bento{grid-template-columns:1fr}.mg-gallery-card{grid-row:auto}}

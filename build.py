@@ -63,7 +63,7 @@ def header(active, title, desc, extra=""):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=27">{extra}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=28">{extra}</head><body>
 <header class="site">
 <div class="brand-row"><div class="wrap brand-in">
 <a class="logo" href="index.html"><span class="logo-mark">C</span><span class="logo-word">CREATIVE <em>HUB</em></span></a>
@@ -106,7 +106,7 @@ def footer():
 </div></footer>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z"/></svg></a>
 <nav class="bottomnav"><a href="index.html"><span class="bi">⌂</span>Home</a><a href="studio.html"><span class="bi">✦</span>Studio</a><a href="library.html"><span class="bi">▦</span>Library</a><a href="earn.html"><span class="bi">◎</span>Earn</a><a href="#" data-drawer-open><span class="bi">☰</span>Menu</a></nav>
-<script src="assets/data.js?v=27"></script><script src="assets/app.js?v=27"></script>
+<script src="assets/data.js?v=28"></script><script src="assets/app.js?v=28"></script>
 <script>if("serviceWorker" in navigator){{navigator.serviceWorker.register("sw.js").catch(function(){{}})}}</script>
 </body></html>"""
 
@@ -177,11 +177,11 @@ home_body = f"""
 
 <section class="mg-sec"><div class="wrap">
 <div class="mg-row-head reveal"><div><h2>Start simple.<br>Scale when you're ready</h2><p>From a single tool to a complete workflow, at your pace.</p></div><a class="btn sm dark" href="studio.html">Start creating →</a></div>
-<div class="mg-bento">
-<a class="mg-bento-card tall reveal" href="studio.html"><h3>Every tool, ready to go</h3><p>Image, video, audio and design tools in one studio.</p><img src="assets/img/studio.jpg" alt="Tools"></a>
-<a class="mg-bento-card wide dark reveal" href="projects.html"><h3>Your entire creative process on one canvas</h3><p>Organise projects, references and exports together.</p><img src="assets/img/web.jpg" alt="Canvas"></a>
-<a class="mg-bento-card red reveal" href="projects.html"><h3>One place, whole team</h3><p>Keep brand assets and projects organised.</p><img src="assets/img/branding.jpg" alt="Team"></a>
-<a class="mg-bento-card blue reveal" href="illusion.html"><h3>Workflow in one click</h3><p>Open Illusion and export transformed video.</p><img src="assets/img/motion.jpg" alt="Workflow"></a>
+<div class="mg-bento mg-cine-bento">
+<div class="mg-bento-card tall reveal mg-gallery-card"><h3>Every tool, ready to go</h3><p>Image, video, audio and design tools in one studio.</p><div class="mg-gal-tabs"><span class="on">ALL</span><span>IMAGE</span><span>VIDEO</span><span>AUDIO</span></div><div class="mg-gal"><a href="studio.html#ai"><img src="assets/img/ai-art.jpg" alt="Image tools"><span>IMAGE GENERATOR</span></a><a href="illusion.html"><img src="assets/img/panel-motorcycle.jpg" alt="Video tools"><span>VIDEO</span></a><a href="library.html"><img src="assets/img/library.jpg" alt="Library"><span>LIBRARY</span></a><a href="fonts.html"><img src="assets/img/fonts.jpg" alt="Fonts"><span>FONTS</span></a></div></div>
+<a class="mg-bento-card wide dark reveal mg-canvas-card" href="projects.html"><h3>Your entire creative process on one canvas</h3><p>Organise projects, references and exports together.</p><div class="mg-nodes"><span class="mg-node-line"></span><img class="mg-node-img n1" src="assets/img/branding.jpg" alt="Project visual"><span class="mg-tag t1">Design</span><img class="mg-node-img n2" src="assets/img/motion.jpg" alt="Motion visual"><span class="mg-tag t2">Motion</span></div></a>
+<a class="mg-bento-card red reveal mg-team-card" href="projects.html"><h3>One place, whole team</h3><p>Keep brand assets and projects organised.</p><div class="mg-thumbs"><img src="assets/img/branding.jpg" alt="Brand project"><img src="assets/img/social.jpg" alt="Campaign assets"></div></a>
+<a class="mg-bento-card blue reveal mg-flow-card" href="illusion.html"><h3>Workflow in one click</h3><p>Open Illusion and export transformed video.</p><img src="assets/img/panel-motorcycle.jpg" alt="Workflow"><span class="mg-run">RUN APP</span></a>
 </div></div></section>
 
 <section class="mg-sec"><div class="wrap">
